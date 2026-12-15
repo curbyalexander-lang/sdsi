@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skibbereen, 1846–1848: The Sands Family</title>
+<style>
+:root{
+  --paper:#f1ead8; --ink:#2b2b2b; --green:#3e6b48;
+  --grey:#5c5a55; --line:#b9ae94; --paper2:#e8dfc8; --brick:#7a2e22;
+  --head:"Didot","Bodoni 72","Bodoni MT","Playfair Display","Hoefler Text",Georgia,serif;
+  --body:Georgia,"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+button{font-family:var(--body);font-size:1rem}
+.hidden{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;margin:.2em 0 .4em}
+.small{font-size:.85rem}
+.muted{color:var(--grey)}
+.caps{text-transform:uppercase;letter-spacing:.12em}
+
+/* masthead */
+.mast{border-bottom:3px double var(--ink);padding:10px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mast .title{font-family:var(--head);font-size:1.5rem;letter-spacing:.04em}
+.mast .date{font-family:var(--head);font-size:1rem}
+.btn{background:var(--green);color:#fff;border:2px solid var(--green);padding:.6em 1.1em;border-radius:3px;cursor:pointer;font-weight:bold}
+.btn:hover,.btn:focus-visible{background:#2f5437;outline:3px solid var(--ink);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--paper2)}
+.btn.big{font-size:1.15rem;padding:.8em 1.6em}
+
+/* title & opening */
+.screen{min-height:100vh}
+.titlecard{max-width:720px;margin:0 auto;padding:40px 16px;text-align:center}
+.titlecard .masthead{font-family:var(--head);font-size:2.6rem;border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:.3em 0;margin-bottom:.3em}
+.notice{border:1px solid var(--ink);background:var(--paper2);padding:12px 14px;text-align:left;margin:18px 0}
+.dark{background:#2b2b2b;color:var(--paper)}
+.dark .wrap{max-width:760px;padding:30px 16px 50px}
+.dark p{font-size:1.15rem}
+.fieldart{width:100%;max-width:700px;display:block;margin:0 auto 20px}
+.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.fam{border:1px solid var(--paper);padding:10px;text-align:center;opacity:0;animation:fadein 1s forwards}
+.fam b{display:block;font-family:var(--head);font-size:1.1rem}
+@keyframes fadein{to{opacity:1}}
+.dark .btn{border-color:var(--paper)}
+
+/* game layout */
+.game{display:grid;grid-template-columns:300px 1fr;gap:22px;padding:16px 0 120px}
+@media (max-width:820px){.game{grid-template-columns:1fr}}
+.panel{border:1px solid var(--ink);background:var(--paper);padding:12px 14px}
+.panel h3{font-size:1.05rem;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.meter{margin:8px 0}
+.meter .lab{display:flex;justify-content:space-between;font-size:.95rem}
+.meter .lab b{font-family:var(--head)}
+.bar{height:12px;border:1px solid var(--ink);background:var(--paper2);margin-top:3px}
+.bar > i{display:block;height:100%;background:var(--green);transition:width .6s}
+.bar.risk > i{background:var(--brick)}
+.member{margin:7px 0}
+.member .lab{font-size:.9rem}
+.member.dead .lab{color:var(--grey);font-style:italic}
+.member.dead .bar{border-style:dashed}
+.ward{font-size:.75rem;color:var(--grey)}
+.cabin-art{width:100%;max-width:260px;display:block;margin:6px auto}
+
+/* news */
+.news{border:1px solid var(--ink);padding:0;margin-bottom:16px;background:var(--paper)}
+.news .dateline{font-family:var(--head);border-bottom:1px solid var(--ink);padding:6px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.95rem}
+.news .body{padding:10px 14px}
+.news h2{font-size:1.6rem}
+.letterhead{border-bottom:3px double var(--ink);text-align:center;padding:8px 12px 6px}
+.letterhead .crest{font-family:var(--head);letter-spacing:.2em;font-size:.95rem}
+.sig{font-style:italic;font-family:"Snell Roundhand","Brush Script MT","Apple Chancery",cursive;font-size:1.3rem;text-align:right;padding:0 14px}
+.sigsub{text-align:right;padding:0 14px 8px;font-size:.78rem;color:var(--grey)}
+.rumour{font-size:.9rem;color:var(--grey);font-style:italic;margin-top:6px}
+
+/* choices */
+.choices{display:grid;gap:10px}
+.choice{display:block;text-align:left;background:var(--paper);border:2px solid var(--green);border-radius:3px;padding:12px 14px;cursor:pointer;color:var(--ink);width:100%}
+.choice:hover,.choice:focus-visible{background:var(--paper2);outline:3px solid var(--ink);outline-offset:1px}
+.choice b{font-family:var(--head);font-size:1.12rem;color:var(--green)}
+.choice .odds{display:block;font-size:.9rem;margin-top:4px}
+.choice .rtag{font-size:.78rem;color:var(--grey);display:block;margin-top:4px}
+.oddsnote{border-left:4px solid var(--green);padding:4px 10px;margin:8px 0 12px;font-size:.92rem;background:var(--paper2)}
+
+/* results */
+.results h2{font-size:1.4rem}
+table.chg{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:.95rem}
+table.chg td,table.chg th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.up{color:var(--green);font-weight:bold}
+.down{color:var(--brick);font-weight:bold}
+.event{border:1px solid var(--ink);padding:10px 12px;margin:10px 0;background:var(--paper)}
+.event .rule{font-family:var(--head);font-size:1rem;color:var(--green);text-transform:uppercase;letter-spacing:.06em}
+.event.blight .rule,.event.disease .rule{color:var(--ink)}
+.policy{margin-top:6px;font-size:.95rem}
+.policy b{font-family:var(--head)}
+blockquote{margin:8px 0 0;padding:6px 12px;border-left:3px solid var(--ink);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:.82rem;color:var(--grey);margin-top:3px}
+.roll{font-size:.9rem;background:var(--paper2);padding:4px 8px;margin-top:6px;border:1px dashed var(--grey)}
+.voices{border:3px double var(--ink);padding:12px 16px;margin:16px 0;background:var(--paper2)}
+.voices h3{font-size:1rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 4px}
+.voices p{font-size:1.1rem;font-style:italic;margin:.2em 0}
+.voices cite{font-size:.82rem;color:var(--grey);font-style:normal}
+
+/* props */
+.prop{display:flex;gap:12px;align-items:center;border:1px dashed var(--ink);padding:8px 10px;margin:8px 0;background:#f6f0e2}
+.prop svg{flex:0 0 auto}
+.prop .t{font-family:var(--head);text-transform:uppercase;letter-spacing:.1em;font-size:.9rem}
+
+/* ticker */
+.ticker{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);border-top:3px double var(--paper);z-index:5}
+.ticker .in{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;gap:12px;align-items:center}
+.ticker .lbl{font-family:var(--head);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;white-space:nowrap}
+.ticker .line{font-size:.9rem;flex:1 1 auto;min-width:0}
+@media (max-width:600px){.ticker .in{flex-wrap:wrap;gap:4px 10px;padding:5px 12px}.ticker svg{display:none}.ticker .line{order:3;flex-basis:100%;font-size:.82rem;line-height:1.35}.ticker .lbl{flex:1}}
+.ticker button{background:transparent;color:var(--paper);border:1px solid var(--paper);padding:3px 8px;cursor:pointer;font-size:.8rem;white-space:nowrap}
+.ledger li{margin:6px 0}
+.ledger .per{font-family:var(--head)}
+.newline{animation:flash 2s}
+@keyframes flash{from{background:var(--green)}to{background:transparent}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(43,43,43,.75);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+.modal .box{background:var(--paper);max-width:860px;width:100%;border:2px solid var(--ink);padding:16px 20px;position:relative}
+.modal .close{position:sticky;top:0;float:right}
+.rulecard{border-top:1px solid var(--ink);padding:10px 0}
+.rulecard h3{font-size:1.1rem}
+.conf{display:inline-block;border:1px solid var(--ink);padding:0 6px;font-size:.8rem;margin-left:6px}
+
+/* ending */
+.ending .outcome{font-size:1.15rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.compare{grid-template-columns:1fr}}
+.log li{margin:4px 0}
+textarea{width:100%;min-height:170px;font-family:var(--body);font-size:1rem;padding:10px;border:1px solid var(--ink);background:#fbf8f0;color:var(--ink)}
+.ticket{border:2px solid var(--ink);padding:12px;background:#f6f0e2;max-width:420px;margin:10px 0;position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transform:translateY(-50%)}
+.ticket:before{left:-10px}.ticket:after{right:-10px}
+@media print{.ticker,.mast button,#notesBtn2{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ TITLE ============ -->
+<section id="sTitle" class="screen">
+  <div class="titlecard">
+    <div class="small caps">A History Simulation · Skibbereen, County Cork</div>
+    <div class="masthead">The Hungry Season</div>
+    <h2 style="font-size:1.4rem">The Sands Family, October 1846 – January 1848</h2>
+    <p>You are Pádraig Sands, head of a cottier family. You rent about two acres from a landlord who lives far away. The potato crop has failed again. You cannot change what London decides. You can only decide how your family responds.</p>
+    <div class="notice small">
+      <b>Please note:</b> The Sands family is <b>fictional</b>. They are a composite family based on real accounts from the Skibbereen area. The laws, policies, events, quotations, and statistics in this game come from historical sources, which are listed in the Designer’s Notes.
+    </div>
+    <p class="small muted">About 10–15 minutes. Some results depend on chance, and the odds are always shown.</p>
+    <p><button class="btn big" id="startBtn">Begin</button></p>
+    <p><button class="btn ghost" id="notesBtn1">Designer’s Notes</button></p>
+    <p class="small muted">Simulation design and research: Patrick Burke (History lens).</p>
+  </div>
+</section>
+
+<!-- ============ OPENING ============ -->
+<section id="sOpen" class="screen dark hidden">
+  <div class="wrap">
+    <svg class="fieldart" viewBox="0 0 700 220" role="img" aria-label="Blackened potato stalks in a field">
+      <rect width="700" height="220" fill="#2b2b2b"/>
+      <path d="M0 150 Q175 135 350 148 T700 142 L700 220 L0 220Z" fill="#3a3530"/>
+      <path d="M0 175 Q175 165 350 176 T700 170" stroke="#4a443d" stroke-width="2" fill="none"/>
+      <path d="M0 198 Q175 190 350 200 T700 194" stroke="#4a443d" stroke-width="2" fill="none"/>
+      <g stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" id="stalks"></g>
+      <g fill="#6b6b6b" opacity=".35">
+        <line x1="40" y1="0" x2="30" y2="60" stroke="#8a8a8a" stroke-width="1"/>
+        <line x1="210" y1="0" x2="200" y2="70" stroke="#8a8a8a" stroke-width="1"/>
+        <line x1="420" y1="0" x2="410" y2="55" stroke="#8a8a8a" stroke-width="1"/>
+        <line x1="610" y1="0" x2="600" y2="65" stroke="#8a8a8a" stroke-width="1"/>
+      </g>
+    </svg>
+    <p class="caps small" style="color:#d8cfb8">October 1846 · A field near Skibbereen</p>
+    <p>The potatoes have failed again. Last year you lost a third of the crop. This year it is nearly all of it. The rent is due on the first of November. In Cork harbor, ships are being loaded with oats, butter, and cattle for England.</p>
+    <div id="openFamily" class="hidden">
+      <p>This is your family. All five are alive. All five are depending on your choices.</p>
+      <div class="family-grid" id="famGrid"></div>
+      <p style="text-align:center"><button class="btn big" id="toGameBtn">Face the rent day</button></p>
+    </div>
+    <p id="openNextWrap" style="text-align:center"><button class="btn big" id="openNext">Continue</button></p>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="sGame" class="hidden">
+  <div class="wrap">
+    <div class="mast">
+      <div class="title">The Hungry Season</div>
+      <div class="date" id="mastDate"></div>
+      <button class="btn ghost" id="notesBtn2">Designer’s Notes</button>
+    </div>
+    <div class="game">
+      <aside>
+        <div class="panel" id="meters"></div>
+      </aside>
+      <main>
+        <div id="newsArea"></div>
+        <div id="choiceArea"></div>
+        <div id="resultArea" class="results" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENDING ============ -->
+<section id="sEnd" class="hidden ending">
+  <div class="wrap" style="padding-bottom:120px">
+    <div class="mast"><div class="title">The Hungry Season</div><div class="date">January 1848</div>
+      <button class="btn ghost" id="notesBtn3">Designer’s Notes</button></div>
+    <div id="endArea"></div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker hidden" id="ticker">
+  <div class="in">
+    <svg width="54" height="34" viewBox="0 0 54 34" aria-hidden="true">
+      <path d="M3 22 L51 22 L45 31 L9 31Z" fill="#f1ead8"/>
+      <line x1="20" y1="22" x2="20" y2="2" stroke="#f1ead8" stroke-width="2"/>
+      <line x1="34" y1="22" x2="34" y2="5" stroke="#f1ead8" stroke-width="2"/>
+      <path d="M21 4 L31 12 L21 18Z" fill="#f1ead8" opacity=".8"/>
+      <rect x="8" y="15" width="7" height="7" fill="#f1ead8"/><rect x="38" y="16" width="6" height="6" rx="3" fill="#f1ead8"/>
+    </svg>
+    <span class="lbl">Leaving Ireland</span>
+    <span class="line" id="tickerLine">Ships are loading at Cork harbour.</span>
+    <button id="ledgerBtn">See all</button>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal hidden" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesH">
+  <div class="box"><button class="btn close" data-close="notesModal">Close</button><div id="notesBody"></div></div>
+</div>
+<div class="modal hidden" id="ledgerModal" role="dialog" aria-modal="true" aria-labelledby="ledgerH">
+  <div class="box"><button class="btn close" data-close="ledgerModal">Close</button>
+    <h2 id="ledgerH">Leaving Ireland: Documented Shipments</h2>
+    <p>Food and livestock that left Ireland while the Sands family went hungry. Each figure covers the time period shown. No historian has published season-by-season totals, so the game shows each documented figure when its period arrives instead of making up a running sum.</p>
+    <ul class="ledger" id="ledgerList"></ul>
+    <p class="small"><b>Policy:</b> The government refused to ban food exports, as had been done in earlier food crises. <b>Historians’ debate:</b> Historians disagree about how far keeping this food in Ireland would have closed the food gap, especially once grain imports rose in 1847.</p>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA: rules (Patrick Burke's Part 3), quotes, sources
+   ========================================================= */
+const RULES = {
+  1:{name:"Selling food to pay the rent",
+     ifThen:"If the family sells its oats or pig to pay the rent, then the family keeps its land, but the Food meter drops sharply. The “Leaving Ireland” ticker shows the grain loaded onto a ship in Cork harbor bound for Britain.",
+     claim:"Poor tenants often had to sell the food they grew to pay rent, and that food was frequently exported while the people who grew it went hungry.",
+     evidence:"Christine Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (1997); Kinealy, This Great Calamity (1994).", conf:"High",
+     policy:"Rent was due twice a year, and tenants at will could be evicted for missing it. The government would not stop food from being sold abroad. It believed the market, not the state, should decide where food went (laissez-faire).",
+     quote:{t:"the selfish, perverse and turbulent character of the people.",c:"Charles Trevelyan, in October 1846, describing what he saw as the real evil in Ireland (letter to Lord Monteagle, 9 October 1846)"}},
+  2:{name:"Holding back the rent",
+     ifThen:"If the family keeps its food and does not pay the rent, then Food stays up for now, but Eviction Risk jumps. Each later turn rolls for eviction using the odds shown on screen.",
+     claim:"Landlords and their agents evicted tenants who fell behind on rent, and evictions rose as the famine went on.",
+     evidence:"Timothy P. O’Neill, “Famine Evictions,” in Carla King, ed., Famine, Land and Culture in Ireland (UCD Press, 2000); Ó Gráda, Black ’47 and Beyond (1999).", conf:"Medium",
+     policy:"Cottiers were tenants at will. The law let the landlord’s agent evict any tenant who fell behind on rent, even during a famine.",
+     quote:{t:"until this is given, neither landlord or mortgagee is entitled to rent or interest.",c:"Joseph Sturge, a Quaker, arguing in 1847 that people must be fed before any rent is owed (preface to Elihu Burritt, A Journal of a Visit of Three Days to Skibbereen, 1847)"}},
+  3:{name:"The public works",
+     ifThen:"If the father works on the public works during the winter of 1846–47, then Money rises a little, but not enough to keep up with food prices. Health drops for the worker because of cold, hunger, and hard labor.",
+     claim:"The public works paid by the task, so the weakest, hungriest workers earned the least, and wages did not cover the cost of food. More than 700,000 people were on the works by March 1847.",
+     evidence:"Peter Gray, “A policy to disaster,” RTÉ History (2020); “This land of sorrows,” RTÉ History (2020); House of Commons debate, 5 March 1847 (Hansard).", conf:"High",
+     policy:"Labour Rate Act (1846): relief came as road-building work run by the Board of Works, paid by the task. The Treasury wanted to avoid making the Irish “dependent” on aid.",
+     quote:{t:"Men, once athletic labourers, were trying to eke out a few miserable days to their existence, by toiling upon these works.",c:"Elihu Burritt, American visitor to Skibbereen, February 1847 (A Journal of a Visit of Three Days to Skibbereen, 1847)"}},
+  4:{name:"The soup kitchen",
+     ifThen:"If the family goes to the soup kitchen (March–August 1847), then Food stabilizes and Health stops falling. A message notes that at the peak, more than 3 million people across Ireland were being fed every day.",
+     claim:"When the government handed out food directly, it could keep huge numbers of people alive, which shows that effective relief was possible.",
+     evidence:"Temporary Relief Act (“Soup Kitchen Act”), February 1847; “This land of sorrows,” RTÉ History (2020), citing The Times; Ó Gráda, Black ’47 and Beyond (1999).", conf:"High",
+     policy:"Temporary Relief Act (“Soup Kitchen Act”), February 1847: for a few months, the government handed out food directly. It was temporary by design.",
+     quote:{t:"3,020,712 persons received separate rations",c:"Charles Trevelyan, The Irish Crisis (1848), describing the highest point of the soup kitchens, in July 1847"}},
+  5:{name:"The soup kitchens close",
+     ifThen:"When the calendar reaches September 1847 (this happens no matter what the player chooses), the soup kitchen closes. A Treasury notice says relief will now come only through the local Poor Law, and Food begins falling again.",
+     claim:"The government chose to end direct food aid in the late summer of 1847, even though the potato harvest was far too small, and shifted the cost to local taxpayers.",
+     evidence:"Irish Times series, “Relief kitchens to cease giving out soup,” 27 September 1847; Trevelyan, The Irish Crisis (1848); Gray, Famine, Land and Politics (1999).", conf:"High",
+     policy:"The Treasury ended direct food aid and moved all relief onto the local Poor Law, paid by local taxes, so that “Irish property” would “support Irish poverty.”",
+     quote:{t:"the issues to the remaining unions entirely ceased on the 12th September.",c:"Charles Trevelyan, The Irish Crisis (1848), on the end of soup kitchen rations"}},
+  6:{name:"The Gregory clause (quarter-acre clause)",
+     ifThen:"If the family applies for Poor Law relief while holding more than a quarter acre of land (after June 1847), then relief is refused unless the family gives up its land. If they give it up, the Land meter drops to zero, and there is a chance the agent levels the cabin.",
+     claim:"The Gregory clause forced starving families to choose between food and their land, and landlords used it to clear tenants.",
+     evidence:"“Poor Law Amendment Act of 1847 and the Gregory Clause,” Encyclopedia of Irish History and Culture; House of Commons debate on the Quarter-Acre Clause, 9 March 1848 (Hansard).", conf:"High",
+     policy:"Poor Law Extension Act, June 1847: no relief for anyone holding more than a quarter acre of land (the “Gregory clause”). Landlords now paid taxes for every poor tenant, so clearing small tenants saved them money.",
+     quote:{t:"absolutely doomed by that clause to starvation.",c:"Hansard, House of Commons, 9 March 1848, reporting the Member for Rochdale (William Sharman Crawford) on a destitute man holding more than a quarter acre"}},
+  7:{name:"The workhouse",
+     ifThen:"If the family enters the Skibbereen workhouse, then Food is guaranteed, but the family is split up (men, women, and children were housed separately) and each member faces a fever roll.",
+     claim:"Workhouses fed people but were badly overcrowded, and infectious disease killed many of those inside.",
+     evidence:"Kinealy, This Great Calamity (1994); Ó Gráda, Black ’47 and Beyond (1999); Skibbereen Heritage Centre records.", conf:"Medium",
+     policy:"Under the Irish Poor Law, the workhouse was the main form of relief. Families were split into separate wards, which made it something families feared and saw as shameful.",
+     quote:{t:"It is said that the servants in the Workhouse in Skibbereen used to give meal to the starved people twice a day in the famine times.",c:"Folklore account, An Sciobairín (Skibbereen) school, National Folklore Collection, Schools’ Collection (1937–39), duchas.ie"}},
+  8:{name:"Emigration",
+     ifThen:"If the family emigrates (by raising the fare or accepting a landlord’s offer), then the game moves to the voyage, with a roll for deaths at sea. Survivors arrive in an American port (New York or Boston), which ends the game.",
+     claim:"Famine drove more than a million Irish people to emigrate, mostly to North America, and the voyage itself was deadly on overcrowded “coffin ships.”",
+     evidence:"Ó Gráda, Black ’47 and Beyond (1999); Atlas of the Great Irish Famine (2012).", conf:"Medium",
+     policy:"The government did not organize or protect emigration. Some landlords paid tenants’ passage to clear them off the land. Families crossed on crowded ships.",
+     quote:{t:"Before the emigrant is a week at sea, he is an altered man.",c:"Stephen de Vere, who crossed to Canada in steerage in 1847 to witness emigrants’ suffering (his report, 1847)"}},
+  9:{name:"Charity arrives",
+     ifThen:"If a charity event happens (random, more likely after January 1847), then Food goes up for one turn, and a card explains who sent the help: Quakers, the British Relief Association, or donors abroad such as the Choctaw Nation.",
+     claim:"Private charity rose after eyewitness reports like Cummins’s letter about Skibbereen, but it could not replace government action.",
+     evidence:"Kinealy, Charity and the Great Hunger in Ireland (2013); The Southern Star article on the Cummins letter; Cummins, letter in The Times, 24 December 1846.", conf:"High",
+     policy:"Private charity filled some of the gaps left by government policy, but it never had enough money to replace the state.",
+     quote:{t:"There are many noble instances of individual sacrifices by personal attention to the sufferers",c:"Joseph Sturge, Quaker, 1847 (preface to Burritt, A Journal of a Visit of Three Days to Skibbereen)"}},
+  10:{name:"Leaving Ireland",
+     ifThen:"When any turn ends, the “Leaving Ireland” ticker updates with food shipped out of Ireland that season. The player can never stop it. A note explains that the government refused to ban exports, as had been done in earlier food crises.",
+     claim:"Large amounts of food left Ireland throughout the famine because the government would not interfere with trade. (Historians debate how far exports alone could have closed the food gap, especially once grain imports rose in 1847.)",
+     evidence:"Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (1997); Kinealy reports over 3 million live animals exported from Ireland between 1846 and 1850; Ó Gráda, Black ’47 and Beyond (1999), on imports in 1847.", conf:"High",
+     policy:"The government refused to ban food exports, as had been done in earlier food crises.",
+     quote:null}
+};
+
+const VOICES = {
+  0:{t:"other farmers had to boil “swedes” and “praiseach bhuidhe” when the potatoes had failed.",c:"Folklore account from near Skibbereen (Tráigh Omna school), National Folklore Collection, Schools’ Collection (1937–39), vol. 0298, duchas.ie"},
+  1:{t:"the scenes which presented themselves were such as no tongue or pen can convey the slightest idea of.",c:"Nicholas Cummins, Cork magistrate, after visiting Skibbereen. Letter to the Duke of Wellington, printed in The Times (London), 24 December 1846"},
+  2:{t:"I’d rather go to Jail, / Than breaking stones upon the road, / For a pound Indian Male.",c:"Verse remembered from a poor man in Skibbereen, recorded in the Durrus school folklore account, National Folklore Collection, Schools’ Collection (1937–39), vol. 0285, duchas.ie. (“Indian Male” is the original spelling of Indian meal.)"},
+  3:{t:"There was a soup-house in this district… The soup was made in large pots and given out gratis to the needy.",c:"Folklore account, Durrus school (near Bantry), “The Famine Times,” National Folklore Collection, Schools’ Collection (1937–39), vol. 0285, duchas.ie"},
+  4:{t:"Monetary help came from America and Spain and food came in boats from England.",c:"Folklore account, Durrus school, “The Famine Times,” National Folklore Collection, Schools’ Collection (1937–39), vol. 0285, duchas.ie"},
+  5:{t:"It is said that the servants in the Workhouse in Skibbereen used to give meal to the starved people twice a day in the famine times.",c:"Folklore account, An Sciobairín (Skibbereen) school, National Folklore Collection, Schools’ Collection (1937–39), duchas.ie"},
+  6:{t:"Many of them were flat-roofed hovels, half buried in the earth, or built up against the rocks",c:"Elihu Burritt, describing cabins near Skibbereen, February 1847 (A Journal of a Visit of Three Days to Skibbereen, 1847)"}
+};
+
+/* Export ledger. Only figures whose source was confirmed are switched on.
+   VERIFY_FIRST entries were found only in secondary sources that cite Kinealy's
+   1997 article; set "on:true" after checking them against the article itself. */
+const LEDGER = {
+  0:[{per:"Autumn 1846",txt:"Cork harbour: ships are loaded with oats, butter, and cattle for England.",src:"Patrick Burke’s design (opening scene)",on:true}],
+  1:[{per:"1846–1850",txt:"Over 3 million live animals are exported from Ireland.",src:"Kinealy, as cited in Patrick Burke’s design (Rule 10)",on:true}],
+  2:[{per:"1847",txt:"Nearly 4,000 ships carry food from Ireland to Bristol, Glasgow, Liverpool, and London.",src:"Attributed to Kinealy, History Ireland (1997). VERIFY_FIRST",on:false}],
+  3:[{per:"1847",txt:"9,992 calves are exported from Ireland to Britain, 33% more than the year before.",src:"Attributed to Kinealy, History Ireland (1997). VERIFY_FIRST",on:false}],
+  4:[{per:"January–September 1847",txt:"56,557 firkins (small casks) of butter are shipped to Bristol.",src:"Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (1997)",on:true}],
+  5:[{per:"January–September 1847",txt:"34,852 firkins of butter are shipped to Liverpool.",src:"Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (1997)",on:true},
+     {per:"January–September 1847",txt:"1,336,220 gallons of grain-made alcohol are exported.",src:"Attributed to Kinealy, History Ireland (1997). VERIFY_FIRST",on:false},
+     {per:"January–September 1847",txt:"75 ships sail from Tralee to Liverpool, most carrying grain.",src:"Attributed to Kinealy, History Ireland (1997). VERIFY_FIRST",on:false}],
+  6:[{per:"January–September 1847",txt:"3,435 poultry are shipped to Liverpool and 2,375 to Bristol.",src:"Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (1997)",on:true}]
+};
+const LEDGER_FALLBACK = {per:"This season",txt:"Ships keep loading food at Cork harbour.",src:"Rule 10 (Patrick Burke’s design)"};
+
+/* =========================================================
+   GAME VALUES (added by the programmer to make the rules run; listed in the build report)
+   ========================================================= */
+const V = {
+  startFood:14, eatPerTurn:8, oatsWeeks:10, rent:40, wage:30, pawn:15, belongings:2,
+  fare:150, workerHealth:12, hungerPerWeek:3, homeless:8, fever:35,
+  feverWorks:10, feverWorkhouse:15, feverHungry:8, voyageDeath:15,
+  evictBase:5, evictPerArrear:30, evictGregory:10, levelCabin:50, offerChance:25,
+  harvestWeeks:3, reliefEat:2, charityWeeks:4
+};
+
+const TURNS = [
+ {date:"October 1846", season:"Autumn 1846", price:5, charity:10, rent:"November",
+  news:{kind:"local", head:"The Potatoes Have Failed Again", place:"Skibbereen, County Cork",
+   body:"Rent is due on the first of November. The landlord’s agent will come to collect it. The family’s oats and its pig are the only things of value left. In Cork harbour, ships are loading oats, butter, and cattle for England.",
+   rumour:"The agent’s notice is in English. Your neighbor, who can read it, tells you what it says."}},
+ {date:"December 1846", season:"Winter 1846–47", price:6, charity:10,
+  news:{kind:"treasury", head:"Treasury order: public works will now pay by the task",
+   body:"Under the Labour Rate Act (1846), relief will come as road-building jobs run by the Board of Works. Workers will be paid for how much stone they break or earth they move, not by the day. Food prices keep rising.",
+   rumour:"The order is posted in English at the courthouse. The news reaches your townland by word of mouth."}},
+ {date:"February 1847", season:"Late winter 1847", price:8, charity:30,
+  news:{kind:"local", head:"A Letter About Skibbereen Shocks London", place:"From The Times of London",
+   body:"On Christmas Eve, The Times printed a letter from Nicholas Cummins, a Cork magistrate, describing what he saw in Skibbereen. Donations are starting to arrive. Parliament has passed the Temporary Relief Act, or “Soup Kitchen Act,” but the kitchens are not open yet. By March, more than 700,000 people across Ireland will be working on the public works.",
+   rumour:"The parish priest reads parts of the letter aloud after Mass."}},
+ {date:"April 1847", season:"Spring 1847", price:8, charity:30, rent:"May",
+  news:{kind:"treasury", head:"Government soup kitchens open",
+   body:"Under the Temporary Relief Act, the government is now handing out food directly. Each person must come in person for a daily ration. The May rent will soon be due.",
+   rumour:"Word spreads that the kitchen gives out a ticket you must show for each ration."}},
+ {date:"July 1847", season:"Summer 1847", price:7, charity:30,
+  news:{kind:"treasury", head:"New Poor Law: no relief for anyone holding more than a quarter acre",
+   body:"The Poor Law Extension Act (June 1847) makes local taxpayers pay for relief. Its “Gregory clause” says no one holding more than a quarter acre of land can get relief. Landlords now pay taxes for every poor tenant. Meanwhile, the soup kitchens are still open.",
+   rumour:"Neighbors argue about what the new law means. Few have seen it written down."}},
+ {date:"September 1847", season:"Autumn 1847", price:7, charity:30,
+  news:{kind:"treasury", head:"Treasury notice: the soup kitchens will close",
+   body:"The soup kitchens are shutting down. From now on, relief will come only through the local Poor Law, paid for by local taxes. The 1847 harvest has little blight, but very few potatoes were planted.",
+   rumour:"The last rations are handed out. People ask what will replace them."}},
+ {date:"November 1847", season:"Winter 1847–48", price:8, charity:30, rent:"November",
+  news:{kind:"local", head:"Rent Day Again", place:"Skibbereen, County Cork",
+   body:"The agent is collecting the November rent. Under the new Poor Law, landlords must pay taxes for every small tenant, and many are clearing their estates.",
+   rumour:"News of evictions in nearby townlands travels fast."}}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let S;
+function newGame(){
+  S = {turn:0, food:V.startFood, money:0, land:2, arrears:0, pig:true, oats:true,
+       belongings:V.belongings, cabin:true, inWH:false, onRelief:false, offer:false,
+       emigrated:false, port:null, log:[], ledger:[], shownLedger:0,
+       members:[
+         {name:"Onóra Sands", role:"Grandmother", h:75, alive:true, ward:"Women’s ward"},
+         {name:"Pádraig Sands", role:"Father", h:75, alive:true, ward:"Men’s ward"},
+         {name:"Bridget Sands", role:"Mother", h:75, alive:true, ward:"Women’s ward"},
+         {name:"Mary Sands", role:"Daughter (eldest child)", h:75, alive:true, ward:"Children’s ward"},
+         {name:"Eógan Sands", role:"Son (youngest child)", h:75, alive:true, ward:"Children’s ward"}
+       ]};
+}
+const alive = () => S.members.filter(m=>m.alive);
+const pct = n => Math.max(0,Math.min(100,Math.round(n)));
+function evictRisk(t){
+  if(S.land<=0 || S.emigrated) return 0;
+  let r = V.evictBase + S.arrears*V.evictPerArrear;
+  if(t>=4 && S.land>0.25 && S.arrears>0) r += V.evictGregory;
+  return Math.min(90,r);
+}
+function roll(p){ return Math.random()*100 < p; }
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function fmtLand(a){ return a<=0 ? "0 acres" : (a+" acres"); }
+
+/* =========================================================
+   SVG PROPS (drawn in code, no outside images)
+   ========================================================= */
+const ART = {
+ cabin:(smoke=true,ruined=false)=>`<svg class="cabin-art" viewBox="0 0 260 120" role="img" aria-label="${ruined?'A levelled cabin':'A cottier’s cabin'}">
+  <rect width="260" height="120" fill="#e8dfc8"/>
+  <path d="M0 100 Q130 92 260 100 L260 120 L0 120Z" fill="#3e6b48" opacity=".55"/>
+  ${ruined?`<path d="M70 100 L80 82 L95 90 L110 78 L130 92 L150 80 L170 100Z" fill="#8a8170"/><line x1="90" y1="100" x2="150" y2="84" stroke="#2b2b2b" stroke-width="3"/>`:
+  `<rect x="70" y="58" width="120" height="42" fill="#d9d0bb" stroke="#2b2b2b" stroke-width="2"/>
+  <path d="M60 60 L130 25 L200 60Z" fill="#8a8170" stroke="#2b2b2b" stroke-width="2"/>
+  <rect x="118" y="72" width="22" height="28" fill="#2b2b2b"/><rect x="84" y="70" width="16" height="12" fill="#2b2b2b"/>
+  <rect x="160" y="22" width="10" height="20" fill="#5c5a55"/>
+  ${smoke?`<path d="M165 20 q-8 -8 0 -12 q8 -6 0 -14" stroke="#5c5a55" stroke-width="2" fill="none" opacity=".7"/>`:""}`}
+ </svg>`,
+ ladle:`<svg width="70" height="60" viewBox="0 0 70 60" aria-hidden="true"><path d="M8 12 Q30 8 52 22" stroke="#2b2b2b" stroke-width="4" fill="none"/><path d="M44 22 Q46 46 58 46 Q68 46 66 26Z" fill="#5c5a55" stroke="#2b2b2b" stroke-width="2"/></svg>`,
+ ticket:(title,sub)=>`<svg width="78" height="50" viewBox="0 0 78 50" aria-hidden="true"><rect x="2" y="2" width="74" height="46" fill="#f1ead8" stroke="#2b2b2b" stroke-width="2" stroke-dasharray="4 2"/><line x1="10" y1="18" x2="68" y2="18" stroke="#2b2b2b"/><line x1="10" y1="28" x2="60" y2="28" stroke="#2b2b2b"/><line x1="10" y1="38" x2="50" y2="38" stroke="#2b2b2b"/></svg>`,
+ notice:`<svg width="60" height="72" viewBox="0 0 60 72" aria-hidden="true"><rect x="3" y="3" width="54" height="66" fill="#f1ead8" stroke="#2b2b2b" stroke-width="2"/><rect x="10" y="10" width="40" height="8" fill="#2b2b2b"/><line x1="10" y1="28" x2="50" y2="28" stroke="#2b2b2b"/><line x1="10" y1="36" x2="50" y2="36" stroke="#2b2b2b"/><line x1="10" y1="44" x2="42" y2="44" stroke="#2b2b2b"/><circle cx="44" cy="58" r="6" fill="#7a2e22"/></svg>`,
+ quarter:`<svg width="150" height="90" viewBox="0 0 150 90" role="img" aria-label="Map of a two-acre holding divided into eight quarter-acre squares, with the quarter-acre line marked">
+   <rect x="5" y="5" width="140" height="70" fill="#e8dfc8" stroke="#2b2b2b" stroke-width="2"/>
+   ${[1,2,3].map(i=>`<line x1="${5+i*35}" y1="5" x2="${5+i*35}" y2="75" stroke="#b9ae94"/>`).join("")}
+   <line x1="5" y1="40" x2="145" y2="40" stroke="#b9ae94"/>
+   <rect x="5" y="5" width="35" height="35" fill="#3e6b48" opacity=".45"/>
+   <path d="M40 5 L40 40 L5 40" stroke="#7a2e22" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+   <text x="8" y="86" font-size="10" font-family="Georgia" fill="#2b2b2b">Shaded = ¼ acre. Your holding: 2 acres.</text></svg>`,
+ ship:`<svg width="90" height="60" viewBox="0 0 90 60" aria-hidden="true"><path d="M5 38 L85 38 L76 54 L14 54Z" fill="#2b2b2b"/><line x1="35" y1="38" x2="35" y2="4" stroke="#2b2b2b" stroke-width="2"/><line x1="58" y1="38" x2="58" y2="8" stroke="#2b2b2b" stroke-width="2"/><path d="M36 6 L52 18 L36 30Z" fill="#5c5a55"/><rect x="12" y="28" width="10" height="10" fill="#8a8170"/><rect x="62" y="30" width="9" height="8" rx="4" fill="#8a8170"/><rect x="72" y="30" width="9" height="8" rx="4" fill="#8a8170"/></svg>`
+};
+function prop(svg,title,text){return `<div class="prop">${svg}<div><div class="t">${title}</div><div class="small">${text}</div></div></div>`;}
+
+/* =========================================================
+   RENDER: meters
+   ========================================================= */
+function renderMeters(){
+  const t = Math.min(S.turn, TURNS.length-1);
+  const risk = evictRisk(S.turn);
+  const where = S.emigrated ? "At sea" : S.inWH ? "Skibbereen workhouse (family split up)" : (!S.cabin ? "No home: the cabin is gone" : (S.land>0 ? "Your cabin and holding" : "In the cabin, but the land is given up"));
+  let h = `<h3>The Sands Family</h3>
+   <div class="small muted">${where}</div>
+   ${S.inWH?"":ART.cabin(S.food>0, !S.cabin)}
+   <div class="meter"><div class="lab"><span>Food</span><b>${S.food} weeks left</b></div><div class="bar"><i style="width:${pct(S.food/20*100)}%"></i></div></div>
+   <div class="meter"><div class="lab"><span>Money</span><b>${S.money} shillings</b></div><div class="bar"><i style="width:${pct(S.money/V.fare*100)}%"></i></div></div>
+   <div class="meter"><div class="lab"><span>Land</span><b>${fmtLand(S.land)}</b></div><div class="bar"><i style="width:${pct(S.land/2*100)}%"></i></div></div>
+   <div class="meter"><div class="lab"><span>Eviction Risk</span><b>${risk}%</b></div><div class="bar risk"><i style="width:${risk}%"></i></div>
+     <div class="small muted">${S.land>0? (S.arrears? `Rent unpaid ${S.arrears} time${S.arrears>1?"s":""}. Rolled each season.`:"Rent is paid up. Rolled each season."):"No land left to be evicted from."}</div></div>
+   <h3 style="margin-top:14px">Health</h3>`;
+  S.members.forEach(m=>{
+    h += `<div class="member ${m.alive?"":"dead"}"><div class="lab"><b>${esc(m.name)}</b> · ${m.role} ${m.alive?`<span style="float:right">${m.h}</span>`:""}</div>
+      ${m.alive?`<div class="bar"><i style="width:${m.h}%"></i></div>`:`<div class="small">${esc(m.died)}</div>`}
+      ${S.inWH&&m.alive?`<div class="ward">${m.ward}</div>`:""}</div>`;
+  });
+  h += `<div class="small muted" style="margin-top:8px">Rent: ${V.rent} shillings · Fare to America: ${V.fare} shillings for the family · A week of food costs ${TURNS[t].price} shillings this season.</div>
+   <div class="small muted">Valuables: ${S.pig?"a pig, ":""}${S.belongings} item${S.belongings===1?"":"s"} to pawn</div>`;
+  $("meters").innerHTML = h;
+}
+
+/* =========================================================
+   CHOICES
+   ========================================================= */
+function opt(id,label,odds,rules,apply){return {id,label,odds,rules,apply};}
+
+function buildChoices(t){
+  const T = TURNS[t], list=[];
+  const canEmigrate = S.offer || S.money>=V.fare;
+  const emig = canEmigrate ? opt("emigrate", S.offer?"Accept the landlord’s offer: passage to America":"Pay the fare and sail for America",
+      `${S.offer?"The agent pays the fare if you give up the land.":`Costs ${V.fare} shillings.`} On the voyage, each person has a ${V.voyageDeath}% chance of dying at sea. The game ends when you land.`,[8], ev=>doEmigrate(ev)) : null;
+
+  if(S.inWH){
+    list.push(opt("stayWH","Stay in the workhouse",`Food is guaranteed. Each family member has a ${V.feverWorkhouse}% chance of catching fever this season.`,[7],ev=>workhouseSeason(ev)));
+    if(S.land>0 && S.cabin) list.push(opt("leaveWH","Leave the workhouse and go home to the holding",`You keep the land, but you must feed yourselves. Eviction risk: ${evictRisk(t)}%.`,[2],ev=>{S.inWH=false; ev.push({rule:2,title:"The family walks home together",text:"You leave the workhouse and return to the cabin. The family is together again, but there is no guaranteed food."});}));
+    if(emig) list.push(emig);
+    return list;
+  }
+
+  const workhouseOpt = () => {
+    const gregory = t>=4 && S.land>0.25;
+    return opt("workhouse", gregory?"Give up the land and enter the Skibbereen workhouse":"Enter the Skibbereen workhouse",
+      `Food is guaranteed, but the family is split into separate wards. Each person has a ${V.feverWorkhouse}% chance of catching fever each season.${gregory?` Under the Gregory clause you must first give up the land; there is a ${V.levelCabin}% chance the agent levels the cabin.`:""}`,
+      gregory?[6,7]:[7], ev=>enterWorkhouse(ev,t));
+  };
+  const pawnOpt = () => opt("pawn","Pawn belongings and walk to town looking for charity",
+      `+${V.pawn} shillings from the pawnbroker. The usual chance of charity this season is ${T.charity}%.`,[],ev=>{S.belongings--;S.money+=V.pawn;ev.push({rule:null,kind:"self",title:"Pawning and searching for help",text:`Bridget pawns the family’s good clothes for ${V.pawn} shillings, and the family walks into Skibbereen to look for charity.`,quote:{t:"a crowd of haggard creatures pressed upon us, and, with agonizing prayers for bread, followed us to the soup-house.",c:"Elihu Burritt, Skibbereen, 20 February 1847 (A Journal of a Visit of Three Days to Skibbereen, 1847)"}});});
+  const workOpt = (n) => opt(n===1?"work1":"work2", n===1?"Send Pádraig to the public works":"Send Pádraig and Mary to the public works",
+      `+${V.wage*n} shillings in wages (about ${Math.floor(V.wage*n/T.price)} weeks of food at this season’s prices). Each worker loses ${V.workerHealth} health and has a ${V.feverWorks}% chance of catching fever in the crowded work gangs.`,[3],ev=>doWorks(ev,n));
+  const soupOpt = (label,extra,rules,fn) => opt("soup"+label.length,label,`The family is fed this season: Food stays level and no one loses health to hunger. ${extra}`,rules,ev=>{doSoup(ev);fn&&fn(ev);});
+
+  if(t===0){
+    list.push(opt("sellOats","Sell the oats to pay the rent",`Food drops by ${V.oatsWeeks} weeks. The rent is paid, so eviction risk stays at ${V.evictBase}%.`,[1],ev=>{S.oats=false;S.food-=V.oatsWeeks;payRentEvent(ev,"oats",t);}));
+    list.push(opt("keepOats","Keep the oats and hold back the rent",`Food stays up for now. Eviction risk jumps to ${V.evictBase+V.evictPerArrear}%, and the agent rolls for eviction every season after this.`,[2],ev=>holdRent(ev,t)));
+  }
+  else if(t===1){
+    list.push(workOpt(1)); list.push(workOpt(2));
+    if(S.belongings>0) list.push(pawnOpt());
+    list.push(opt("stay","Stay at the cabin and stretch the food",`No wages and no risks from the works. The family eats ${V.eatPerTurn} weeks of food this season.`,[],ev=>ev.push({rule:null,kind:"self",title:"Stretching the food",text:"The family stays home, gathers what it can, and makes the food last as long as possible.",quote:VOICES[0]})));
+  }
+  else if(t===2){
+    list.push(workOpt(1)); list.push(workOpt(2));
+    if(S.belongings>0) list.push(pawnOpt());
+    list.push(workhouseOpt());
+  }
+  else if(t===3){
+    if(S.land>0){
+      if(S.pig) list.push(soupOpt("Go to the soup kitchen, and sell the pig to pay the May rent","The pig goes to market; the rent is paid.",[4,1],ev=>{S.pig=false;payRentEvent(ev,"pig",t);}));
+      if(S.money>=V.rent) list.push(soupOpt("Go to the soup kitchen, and pay the May rent with saved money",`Costs ${V.rent} shillings.`,[4],ev=>{S.money-=V.rent;ev.push({rule:null,kind:"self",title:"Rent paid in cash",text:`You pay ${V.rent} shillings to the agent. The land is safe for now.`});}));
+      list.push(soupOpt("Go to the soup kitchen, and hold back the May rent",`Eviction risk rises by ${V.evictPerArrear} points.`,[4,2],ev=>holdRent(ev,t)));
+    } else list.push(soupOpt("Go to the soup kitchen","",[4],null));
+    list.push(workhouseOpt());
+  }
+  else if(t===4){
+    list.push(soupOpt("Go to the soup kitchen","",[4],null));
+    if(S.belongings>0) list.push(soupOpt("Go to the soup kitchen, and pawn belongings to save toward the fare",`+${V.pawn} shillings.`,[4],ev=>{S.belongings--;S.money+=V.pawn;ev.push({rule:null,kind:"self",title:"Saving for a ticket",text:`You pawn belongings for ${V.pawn} shillings and put the money aside.`});}));
+    list.push(workhouseOpt());
+  }
+  else { // t 5 and 6
+    if(t===6 && S.land>0){
+      if(S.pig) list.push(opt("payPig","Sell the pig to pay the November rent",`The rent is paid. Food is not affected, but the family loses its last animal.`,[1],ev=>{S.pig=false;payRentEvent(ev,"pig",t);}));
+      else if(S.money>=V.rent) list.push(opt("payMoney","Pay the November rent with saved money",`Costs ${V.rent} shillings.`,[1],ev=>{S.money-=V.rent;ev.push({rule:null,kind:"self",title:"Rent paid in cash",text:`You pay ${V.rent} shillings. Food that could have been bought with it is not.`});}));
+      list.push(opt("holdNov","Hold back the November rent",`Eviction risk rises by ${V.evictPerArrear} points (plus ${V.evictGregory} more because landlords now pay taxes for small tenants).`,[2],ev=>holdRent(ev,t)));
+    }
+    if(S.onRelief){
+      list.push(opt("relief","Stay on Poor Law relief",`The relief ration covers most of the family’s needs: Food falls by only ${V.reliefEat} weeks.`,[6],ev=>ev.push({rule:6,title:"Poor Law relief continues",text:"The family keeps receiving relief. It no longer has any land to fall back on."})));
+    } else if(S.land>0.25){
+      list.push(opt("reliefKeep","Apply for Poor Law relief but keep the land",`Under the Gregory clause, relief will be refused. Food falls by ${V.eatPerTurn} weeks as usual.`,[6],ev=>ev.push({rule:6,title:"Relief refused",text:"The relieving officer turns you away. You hold more than a quarter acre, so the law says you cannot have relief.",prop:prop(ART.quarter,"The quarter-acre line","Anyone holding more than the shaded square is refused relief.")})));
+      list.push(opt("reliefGive","Give up the land to get Poor Law relief",`Land drops to 0. There is a ${V.levelCabin}% chance the agent levels the cabin. Relief then covers most of the family’s needs.`,[6],ev=>giveUpLand(ev,true)));
+    } else {
+      list.push(opt("relief","Apply for Poor Law relief",`You hold no land, so you qualify. Food falls by only ${V.reliefEat} weeks.`,[6],ev=>{S.onRelief=true;ev.push({rule:6,title:"Relief granted",text:"You hold no land, so the relieving officer grants relief."});}));
+    }
+    list.push(workhouseOpt());
+  }
+  if(emig){ if(list.length>=4) list.pop(); list.push(emig); }
+  return list.slice(0,4);
+}
+
+/* ---------- effects ---------- */
+function payRentEvent(ev,what,t){
+  const sold = what==="oats"?"oats":"pig";
+  ev.push({rule:1,title:`The ${sold} are sold for rent`.replace("pig are","pig is"),
+    text:`The ${sold==="oats"?"oats go":"pig goes"} to a merchant, and the money goes to the agent. The family keeps its land.${sold==="oats"?" The grain is carted to Cork harbour and loaded onto a ship for Britain.":""}`,
+    prop:prop(ART.ship,"Cork harbour","Sacks of grain and barrels of butter are loaded for Britain.")});
+  if(sold==="oats") S.ledger.push({per:TURNS[t].season,txt:"The Sands family’s oats, sold to pay the rent, are loaded at Cork for Britain. (The Sands family is fictional; families like them did this.)",src:"Rule 1",fam:true});
+}
+function holdRent(ev,t){
+  S.arrears++;
+  ev.push({rule:2,title:"The rent goes unpaid",text:`You keep the food. The agent writes your name down. From now on, each season the agent may evict the family. The chance is shown on your Eviction Risk meter (now ${evictRisk(t)}%).`,
+    prop:prop(ART.notice,"Notice to quit","The agent’s notice warns that tenants who do not pay may be put out.")});
+}
+function doWorks(ev,n){
+  S.money += V.wage*n;
+  const workers = n===1?[1]:[1,3];
+  const names=[];
+  workers.forEach(i=>{const m=S.members[i]; if(!m.alive) return; m.h-=V.workerHealth; names.push(m.name.split(" ")[0]);});
+  ev.push({rule:3,title:"Breaking stones for wages",text:`${names.join(" and ")} work${names.length>1?"":"s"} on the roads in the cold. Because pay is by the task, hungry workers earn little: ${V.wage*n} shillings for the season. Food prices are rising faster than wages.`});
+  S._feverWorkers = workers;
+}
+function doSoup(ev){
+  S._fed = true;
+  ev.push({rule:4,title:"Rations at the soup kitchen",text:"Each family member lines up for a daily ration. It is thin, but it keeps everyone from getting weaker. At the peak, more than 3 million people across Ireland were being fed every day.",
+    prop:prop(ART.ladle+ART.ticket(),"Ration ticket","One ration per person per day, collected in person.")});
+}
+function giveUpLand(ev,forRelief){
+  S.land=0; S.arrears=0; S.pig=false;
+  const lev = roll(V.levelCabin);
+  if(lev) S.cabin=false;
+  ev.push({rule:6,title:forRelief?"The land is given up for relief":"The land is given up",
+    text:`You sign over the two acres to the agent. ${lev?"The agent’s men pull down the cabin roof so no one can move back in.":"The cabin is left standing, for now."}`,
+    roll:`Chance the agent levels the cabin: ${V.levelCabin}%. Result: ${lev?"the cabin is levelled.":"the cabin still stands."}`,
+    prop:prop(ART.quarter,"The quarter-acre line","Relief is refused to anyone holding more than the shaded square.")});
+  if(forRelief){ S.onRelief=true; S._relief=true; }
+}
+function enterWorkhouse(ev,t){
+  if(t>=4 && S.land>0.25) giveUpLand(ev,false);
+  S.inWH = true; S.onRelief=false;
+  ev.push({rule:7,title:"Admitted to the Skibbereen workhouse",text:"At the gate, the family is separated: Pádraig to the men’s ward, Onóra and Bridget to the women’s ward, Mary and Eógan to the children’s ward. There will be food. There is also fever. In December 1846, the Skibbereen workhouse reported that 197 people had died there since 5 November.",
+    prop:prop(ART.ticket(),"Workhouse admission ticket","Skibbereen Union. Admitted: 5 persons. Wards assigned separately.")});
+}
+function workhouseSeason(ev){
+  ev.push({rule:7,title:"Another season in the workhouse",text:"The family sees one another only at a distance. The food comes every day."});
+}
+function doEmigrate(ev){
+  if(S.offer){ S.land=0; S.arrears=0; } else S.money-=V.fare;
+  S.emigrated=true; S.inWH=false;
+  ev.push({rule:8,title:S.offer?"The family accepts the landlord’s offer":"The family buys its passage",text:"The family walks to Cork harbour and boards a crowded ship bound for America."});
+}
+
+/* =========================================================
+   TURN FLOW
+   ========================================================= */
+function startTurn(){
+  const t=S.turn, T=TURNS[t];
+  $("mastDate").textContent = T.date+" · "+T.season;
+  renderMeters();
+  // news card
+  let n;
+  if(T.news.kind==="treasury"){
+    n = `<article class="news"><div class="letterhead"><div class="crest">TREASURY CHAMBERS · WHITEHALL · LONDON</div><div class="small muted">${T.date}</div></div>
+      <div class="body"><h2>${T.news.head}</h2><p>${T.news.body}</p><div class="rumour">${T.news.rumour}</div></div>
+      <div class="sig">C. E. Trevelyan</div><div class="sigsub">Assistant Secretary to the Treasury. (Game notice summarizing Treasury policy; not the text of a real letter.)</div></article>`;
+  } else {
+    n = `<article class="news"><div class="dateline"><span>${T.news.place}</span><span>${T.date}</span></div>
+      <div class="body"><h2>${T.news.head}</h2><p>${T.news.body}</p><div class="rumour">${T.news.rumour}</div></div></article>`;
+  }
+  $("newsArea").innerHTML = n;
+  // odds note
+  const risk = evictRisk(t);
+  let odds = `<div class="oddsnote"><b>This season’s odds:</b> chance that charity reaches the family: ${S.inWH?"none (already in the workhouse)":T.charity+"%"}.`;
+  odds += t>0 && S.land>0 && !S.inWH ? ` Eviction roll after your choice: ${risk}%.` : (t===0?" (Evictions are not rolled until next season.)":"");
+  odds += ` A week of food costs ${T.price} shillings. If food runs out, the family buys what it can with its money.</div>`;
+  // choices
+  const choices = buildChoices(t);
+  S._choices = choices;
+  $("choiceArea").innerHTML = `<h2 style="font-size:1.3rem">What will the family do?</h2>${odds}<div class="choices">${choices.map((c,i)=>
+    `<button class="choice" data-i="${i}"><b>${c.label}</b><span class="odds">${c.odds}</span>${c.rules.length?`<span class="rtag">Rule${c.rules.length>1?"s":""} ${c.rules.join(" & ")}</span>`:""}</button>`).join("")}</div>`;
+  $("resultArea").innerHTML="";
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function snapshot(){ return {food:S.food,money:S.money,land:S.land,risk:evictRisk(S.turn),h:S.members.map(m=>m.alive?m.h:null)}; }
+
+function choose(i){
+  const t=S.turn, T=TURNS[t], c=S._choices[i];
+  const before = snapshot();
+  const ev=[]; S._fed=false; S._relief=false; S._feverWorkers=null;
+  c.apply(ev);
+  const logEntry = {date:T.date, choice:c.label, rules:[...c.rules], events:[]};
+
+  if(S.emigrated){ S.log.push(logEntry); renderMeters(); return voyage(ev, before, logEntry); }
+
+  // Rule 5 (automatic)
+  if(t===5){ ev.push({rule:5,title:"The soup kitchens close",text:"Whatever you choose, the soup kitchen is gone. Food will fall again unless other relief arrives."}); logEntry.rules.push(5); }
+  // Harvest (small)
+  if(t===5 && S.land>0 && !S.inWH){ S.food+=V.harvestWeeks; ev.push({rule:null,kind:"blight",title:"A small harvest",text:`The 1847 crop has little blight, but the family could plant only a few potatoes. The harvest adds ${V.harvestWeeks} weeks of food.`}); }
+
+  // Rule 9 charity
+  if(!S.inWH){
+    const got = roll(T.charity);
+    if(got){
+      S.food+=V.charityWeeks;
+      const donors = t>=3 ? ["quaker","bra","choctaw"] : ["quaker","bra"];
+      const d = donors[Math.floor(Math.random()*donors.length)];
+      const who = {quaker:"Help like this came from the Society of Friends (Quakers), whose Central Relief Committee was formed in Dublin in November 1846 and paid for large soup boilers for local committees.",
+        bra:"Help like this came from the British Relief Association, a charity organized in London that collected money across Britain after reports like Cummins’s letter.",
+        choctaw:"Help like this came from donors abroad. On 23 March 1847, at Skullyville in Indian Territory, Choctaw people, removed from their own homeland on the Trail of Tears only years before, gave $170 for Irish famine relief."}[d];
+      ev.push({rule:9,title:"Charity reaches the family",text:`A local relief committee hands out meal. Food rises by ${V.charityWeeks} weeks. ${who} Charity helped, but it could never feed everyone.`,roll:`Chance of charity this season: ${T.charity}%. Result: help arrived.`});
+      logEntry.rules.push(9);
+    } else {
+      ev.push({rule:9,kind:"minor",title:"No charity this season",text:"No outside help reaches the family this season.",roll:`Chance of charity this season: ${T.charity}%. Result: none arrived.`});
+    }
+  }
+
+  // Eating
+  const fed = S._fed || S.inWH;
+  if(!fed){
+    const eat = (S._relief||S.onRelief) ? V.reliefEat : V.eatPerTurn;
+    S.food -= eat;
+  }
+  // buying food with money
+  let hungerWeeks=0;
+  if(S.food<0){
+    const need=-S.food, can=Math.floor(S.money/T.price), buy=Math.min(need,can);
+    if(buy>0){ S.money-=buy*T.price; S.food+=buy; ev.push({rule:null,kind:"self",title:"Buying Indian meal",text:`The family spends ${buy*T.price} shillings on Indian meal: ${buy} week${buy>1?"s":""} of food at ${T.price} shillings a week.`}); }
+    if(S.food<0){ hungerWeeks=-S.food; S.food=0; }
+  }
+  if(hungerWeeks>0){
+    const loss = hungerWeeks*V.hungerPerWeek;
+    alive().forEach(m=>m.h-=loss);
+    ev.push({rule:null,kind:"blight",title:"Hunger",text:`The food ran out ${hungerWeeks} week${hungerWeeks>1?"s":""} early. Everyone loses ${loss} health. (Cause: the potato crop failed, and nothing else filled the gap.)`});
+  }
+  // Exposure if homeless
+  if(!S.cabin && !S.inWH){ alive().forEach(m=>m.h-=V.homeless); ev.push({rule:null,kind:"disease",title:"No roof",text:`Without the cabin, the family shelters wherever it can. Everyone loses ${V.homeless} health.`}); }
+
+  // Fever rolls
+  const fev=[];
+  const feverCheck=(m,p,where)=>{ if(!m.alive) return; const r=roll(p); fev.push(`${m.name.split(" ")[0]} (${where}, ${p}%): ${r?"caught fever":"stayed well"}`); if(r) m.h-=V.fever; };
+  if(S.inWH) alive().forEach(m=>feverCheck(m,V.feverWorkhouse,"workhouse"));
+  else {
+    if(S._feverWorkers) S._feverWorkers.forEach(i=>feverCheck(S.members[i],V.feverWorks,"public works"));
+    if(hungerWeeks>0) alive().forEach(m=>{ if(!(S._feverWorkers||[]).includes(S.members.indexOf(m))) feverCheck(m,V.feverHungry,"hungry at home"); });
+  }
+  if(fev.length) ev.push({rule:null,kind:"disease",title:"Famine fever",text:`Typhus and dysentery (“famine fever”) spread fastest in crowded places and among hungry people. A fever costs ${V.fever} health.`,roll:fev.join(" · ")});
+
+  // Deaths
+  alive().forEach(m=>{ if(m.h<=0){ m.h=0; m.alive=false; m.died=`Died, ${T.season}`; ev.push({rule:null,kind:"loss",title:`${m.name} has died`,text:`${m.name} did not survive ${T.season}. The family keeps going without them.`}); logEntry.events.push(`${m.name} died`);} });
+
+  // Eviction roll (from the second turn on)
+  if(t>0 && S.land>0 && !S.emigrated){
+    const risk=evictRisk(t), r=roll(risk);
+    if(r){
+      S.land=0; S.cabin=false; S.arrears=0;
+      ev.push({rule:2,title:"Evicted",text:"The agent arrives with the bailiffs. The family is put out, and the cabin is levelled so no one can move back in.",roll:`Chance of eviction this season: ${risk}%. Result: evicted.`,prop:prop(ART.notice,"Eviction notice","The holding is taken back by the landlord.")});
+      logEntry.rules.push(2); logEntry.events.push("Evicted");
+    } else ev.push({rule:2,kind:"minor",title:"No eviction this season",text:"The agent does not come for you this season.",roll:`Chance of eviction this season: ${risk}%. Result: not evicted.`});
+  }
+
+  // Landlord offer of passage (Rule 8)
+  if(t>=3 && t<TURNS.length-1 && !S.offer && alive().length && (S.arrears>0 || S.land===0)){
+    if(roll(V.offerChance)){ S.offer=true; ev.push({rule:8,title:"An offer from the agent",text:"The agent says the landlord will pay the family’s passage to America if you give up any claim to the land. You can accept next season.",roll:`Chance of an offer: ${V.offerChance}%. Result: offer made.`}); }
+  }
+
+  // Rule 10 ledger
+  const newLines = (LEDGER[t]||[]).filter(x=>x.on);
+  if(newLines.length) S.ledger.push(...newLines); else S.ledger.push(Object.assign({},LEDGER_FALLBACK,{per:T.season}));
+  logEntry.rules.push(10);
+  logEntry.events.push(...ev.filter(e=>e.kind==="blight"&&e.title==="Hunger").map(()=>"Food ran out"));
+  S.log.push(logEntry);
+
+  showResults(c, ev, before, t);
+}
+
+function changeRows(before){
+  const after=snapshot(); const rows=[];
+  const row=(lab,a,b,unit="")=>{ if(a===b) return; const d=b-a; rows.push(`<tr><td>${lab}</td><td>${a}${unit} → ${b}${unit}</td><td class="${d>0?"up":"down"}">${d>0?"+":""}${Math.round(d*100)/100}</td></tr>`); };
+  row("Food (weeks)",before.food,after.food); row("Money (shillings)",before.money,after.money);
+  row("Land (acres)",before.land,after.land);
+  const riskRow=(a,b)=>{ if(a===b) return; const d=b-a; rows.push(`<tr><td>Eviction Risk</td><td>${a}% → ${b}%</td><td class="${d>0?"down":"up"}">${d>0?"+":""}${d}</td></tr>`); };
+  riskRow(before.risk,after.risk);
+  S.members.forEach((m,i)=>{ if(before.h[i]===null) return; const b=m.alive?m.h:0; row(`Health: ${m.name.split(" ")[0]}`,before.h[i],b); });
+  return rows.length ? `<table class="chg"><tr><th>Meter</th><th>Change</th><th></th></tr>${rows.join("")}</table>` : `<p>No meters changed.</p>`;
+}
+
+function eventHTML(e){
+  const cls = e.kind==="blight"?"event blight":e.kind==="disease"||e.kind==="loss"?"event disease":"event";
+  if(e.kind==="minor") return `<div class="roll">${e.roll}</div>`;
+  let label = e.rule ? `Rule ${e.rule}: ${RULES[e.rule].name}` : e.kind==="blight" ? "Cause: the potato blight" : e.kind==="disease" ? "Cause: disease and weather" : e.kind==="loss" ? "A loss in the family" : "The family’s own effort";
+  let h = `<div class="${cls}"><div class="rule">${label}</div><h3 style="font-size:1.15rem;margin:.2em 0">${e.title}</h3><p style="margin:.2em 0">${e.text}</p>`;
+  if(e.prop) h+=e.prop;
+  if(e.rule && !e._noPolicy){ const R=RULES[e.rule]; h+=`<div class="policy"><b>British policy behind this rule:</b> ${R.policy}</div>`; if(R.quote) h+=`<blockquote>“${R.quote.t}”<cite>— ${R.quote.c}</cite></blockquote>`; }
+  else if(e.quote) h+=`<blockquote>“${e.quote.t}”<cite>— ${e.quote.c}</cite></blockquote>`;
+  if(e.roll) h+=`<div class="roll">${e.roll}</div>`;
+  return h+`</div>`;
+}
+
+function showResults(c, ev, before, t){
+  renderMeters();
+  $("choiceArea").innerHTML = `<p class="small muted">You chose: <b>${c.label}</b></p>`;
+  // show the policy and quote only the first time a rule appears in a turn
+  const seen=new Set();
+  const evHtml = ev.map(e=>{ const first = !(e.rule && seen.has(e.rule)); if(e.rule && e.kind!=="minor") seen.add(e.rule); return eventHTML(first?e:Object.assign({},e,{_noPolicy:true})); }).join("");
+  const voice = VOICES[t];
+  const newLedger = S.ledger.slice(S.shownLedger);
+  S.shownLedger = S.ledger.length;
+  updateTicker(newLedger);
+  const allDead = alive().length===0;
+  $("resultArea").innerHTML = `<h2>What happened: ${TURNS[t].season}</h2>
+    <h3 style="font-size:1rem" class="caps">What changed</h3>${changeRows(before)}
+    <h3 style="font-size:1rem" class="caps">Why it happened</h3>${evHtml}
+    <div class="voices"><h3>Voices</h3><p>“${voice.t}”</p><cite>— ${voice.c}</cite></div>
+    <div class="event"><div class="rule">Rule 10: Leaving Ireland</div>
+      ${newLedger.map(l=>`<p style="margin:.3em 0"><b>${l.per}:</b> ${l.txt} <span class="small muted">(${l.src.replace(/ VERIFY_FIRST/,"")})</span></p>`).join("")}
+      <div class="policy"><b>British policy behind this rule:</b> ${RULES[10].policy} <span class="small muted">Historians debate how much difference keeping this food would have made, especially once grain imports rose in 1847.</span></div></div>
+    <p style="text-align:center;margin:20px 0"><button class="btn big" id="nextBtn">${allDead?"See the ending":(t>=TURNS.length-1?"January 1848: see the ending":"Continue to "+TURNS[t+1].date)}</button></p>`;
+  $("nextBtn").onclick = ()=>{ if(allDead||t>=TURNS.length-1) ending(); else { S.turn++; startTurn(); } };
+  $("resultArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function updateTicker(lines){
+  if(!lines.length) return;
+  const l = lines[lines.length-1];
+  const el=$("tickerLine"); el.innerHTML = `<b>${l.per}:</b> ${esc(l.txt)}`; el.classList.remove("newline"); void el.offsetWidth; el.classList.add("newline");
+}
+function renderLedger(){
+  $("ledgerList").innerHTML = S.ledger.length ? S.ledger.map(l=>`<li><span class="per">${l.per}:</span> ${esc(l.txt)} <span class="small muted">(${esc(l.src.replace(/ VERIFY_FIRST/,""))})</span></li>`).join("") : "<li>No shipments recorded yet.</li>";
+}
+
+/* ---------- voyage ---------- */
+function voyage(ev, before, logEntry){
+  const T=TURNS[S.turn];
+  const rolls=[];
+  alive().forEach(m=>{ const r=roll(V.voyageDeath); rolls.push(`${m.name.split(" ")[0]} (${V.voyageDeath}%): ${r?"died at sea":"survived"}`); if(r){ m.alive=false; m.h=0; m.died="Died at sea, "+T.season; logEntry.events.push(`${m.name} died at sea`);} });
+  S.port = Math.random()<0.5 ? "New York" : "Boston";
+  ev.push({rule:8,title:"The crossing",text:"The ship is crowded and fever spreads below deck. The voyage takes weeks.",roll:"Chance of death at sea for each person: "+V.voyageDeath+"%. "+rolls.join(" · ")});
+  const survivors = alive();
+  S.ledger.push(...((LEDGER[S.turn]||[]).filter(x=>x.on)));
+  renderMeters();
+  $("choiceArea").innerHTML="";
+  $("resultArea").innerHTML = `<h2>Across the Atlantic</h2>${changeRows(before)}${ev.map(eventHTML).join("")}
+    <div class="ticket"><div class="caps small">Passage ticket · ${T.date}</div><h3 style="margin:.2em 0">Cork to ${S.port}</h3>
+      <div class="small">Steerage. Passengers: the Sands family. Arrived: ${survivors.length} of ${survivors.length + S.members.filter(m=>!m.alive && /sea/.test(m.died||"")).length} who sailed.</div></div>
+    <p>${survivors.length? `${survivors.map(m=>m.name.split(" ")[0]).join(", ")} step${survivors.length>1?"":"s"} onto the docks of ${S.port}. They join more than a million Irish people who left Ireland during the famine years, many of them for the United States.`:"No one in the family survived the crossing."}</p>
+    <p style="text-align:center"><button class="btn big" id="nextBtn">See the ending</button></p>`;
+  $("nextBtn").onclick=ending;
+  $("resultArea").scrollIntoView({behavior:"smooth"});
+}
+
+/* =========================================================
+   ENDING
+   ========================================================= */
+function ending(){
+  $("sGame").classList.add("hidden"); $("sEnd").classList.remove("hidden");
+  const sv=alive(), n=sv.length;
+  let cat, catKey;
+  if(n===0){ cat="No one in the family survived."; catKey="died"; }
+  else if(S.emigrated){ cat=`The family emigrated. ${n} of 5 reached ${S.port}.`; catKey="emigrated"; }
+  else if(S.inWH){ cat=`The family is in the Skibbereen workhouse, split into separate wards. ${n} of 5 are alive.`; catKey="workhouse"; }
+  else if(S.land>0){ cat=`The family survived and stayed on its land. ${n} of 5 are alive.`; catKey="stayed"; }
+  else { cat=`The family is still in Ireland, but it has lost its land${S.cabin?"":" and its home"}. ${n} of 5 are alive.`; catKey="landless"; }
+  const ranges = [
+    ["stayed","Survived and stayed (rare for cottiers)"],
+    ["landless","Lost the land and stayed in Ireland"],
+    ["workhouse","Evicted and went into the workhouse"],
+    ["emigrated","Emigrated (and some died on the way)"],
+    ["died","Died at home"]];
+  const logHtml = S.log.map(l=>`<li><b>${l.date}:</b> ${esc(l.choice)}. <span class="muted small">Rules involved: ${[...new Set(l.rules)].sort((a,b)=>a-b).join(", ")}${l.events.length?". "+l.events.join("; "):""}</span></li>`).join("");
+  $("endArea").innerHTML = `
+   <h1 style="font-size:2rem;margin-top:16px">January 1848</h1>
+   <p class="outcome"><b>${cat}</b></p>
+   <div>${S.members.map(m=>`<div>${esc(m.name)} (${m.role}): ${m.alive?`alive${S.emigrated?" in "+S.port:""}, health ${m.h}`:esc(m.died)}</div>`).join("")}</div>
+   <h2 style="margin-top:22px">Your family compared with the real Great Hunger</h2>
+   <div class="compare">
+     <div class="panel"><h3>What happened to real families like the Sands</h3>
+       <p>Real cottier families in Skibbereen ended up anywhere along this range:</p>
+       <ul>${ranges.map(r=>`<li>${r[0]===catKey?"<b>➤ "+r[1]+" (your family)</b>":r[1]}</li>`).join("")}</ul>
+       <p class="small">Most real cottier families in Skibbereen did far worse than a careful player can.</p></div>
+     <div class="panel"><h3>The whole of Ireland</h3>
+       <ul><li>About <b>1 million</b> people died of starvation and disease.</li>
+       <li>More than <b>1 million</b> emigrated, many of them to the United States.</li>
+       <li>Ireland’s population fell from about <b>8.2 million</b> in 1841 to <b>6.6 million</b> in 1851.</li>
+       <li>Skibbereen was one of the worst-hit places in Ireland.</li></ul></div>
+   </div>
+   <h2 style="margin-top:22px">Three views from the sources</h2>
+   <blockquote>“Supreme Wisdom has educed permanent good out of transient evil.”<cite>— Charles Trevelyan, The Irish Crisis (1848). He saw the famine as part of God’s plan.</cite></blockquote>
+   <blockquote>“The Almighty, indeed, sent the potato blight, but the English created the famine.”<cite>— John Mitchel, Irish nationalist writer, The Last Conquest of Ireland (Perhaps), first published c. 1860</cite></blockquote>
+   <blockquote>“Those who governed in London at the time failed their people through standing by while a crop failure turned into a massive human tragedy.”<cite>— Statement from British Prime Minister Tony Blair, read at a famine commemoration in Millstreet, County Cork, 1 June 1997</cite></blockquote>
+   <h2 style="margin-top:22px">Your family’s record</h2>
+   <p class="small">Use this record as evidence. Look at each hardship and the rule behind it.</p>
+   <ol class="log">${logHtml}</ol>
+   <p><button class="btn ghost" id="endLedger">See everything that left Ireland</button> <button class="btn ghost" id="notesBtn4">Designer’s Notes</button></p>
+   <h2 style="margin-top:22px">Reflection</h2>
+   <p><b>Your family made the best choices it could. Which of its hardships were caused by the blight, and which were caused by decisions made in London? Was the Great Hunger a natural disaster? Use evidence from the game to explain your answer, and explain why so many Irish families ended up in America.</b></p>
+   <textarea id="refl" aria-label="Your answer"></textarea>
+   <p><button class="btn" id="printBtn">Print or save my record and answer</button> <button class="btn ghost" id="againBtn">Play again</button></p>
+   <div class="notice small"><b>Remember:</b> The Sands family is fictional. They are a composite family based on real accounts from the Skibbereen area. The odds, prices, and meter numbers in this game are simplified game values, not historical measurements. The policies, events, quotations, and statistics come from the sources in the Designer’s Notes.</div>`;
+  $("printBtn").onclick=()=>window.print();
+  $("againBtn").onclick=()=>{ $("sEnd").classList.add("hidden"); $("ticker").classList.add("hidden"); $("sTitle").classList.remove("hidden"); window.scrollTo(0,0); };
+  $("endLedger").onclick=()=>{renderLedger();openModal("ledgerModal");};
+  $("notesBtn4").onclick=()=>openModal("notesModal");
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   DESIGNER'S NOTES
+   ========================================================= */
+function buildNotes(){
+  let h = `<h2 id="notesH">Designer’s Notes</h2>
+   <p><b>Compelling question:</b> Was the Great Hunger a natural disaster, or did British government decisions turn a crop failure into a catastrophe for Irish families?</p>
+   <p><b>Designer:</b> Patrick Burke (History lens). <b>Audience:</b> 8th grade U.S. History, TEKS §113.20 (immigration: groups that settled in the United States and their reasons for immigrating).</p>
+   <p>Below is each rule that runs this simulation, the claim it makes, and the evidence behind it, so you can judge the argument for yourself.</p>`;
+  for(let i=1;i<=10;i++){ const R=RULES[i];
+    h+=`<div class="rulecard"><h3>Rule ${i}: ${R.name}<span class="conf">Confidence: ${R.conf}</span></h3>
+      <p><b>Rule:</b> ${R.ifThen}</p><p><b>Claim:</b> ${R.claim}</p><p><b>Evidence:</b> ${R.evidence}</p></div>`; }
+  h+=`<div class="rulecard"><h3>What this simulation leaves out</h3><ul>
+   <li>One family in one place: West Cork was among the worst-hit areas. Conditions in eastern Ireland and Ulster were different.</li>
+   <li>All landlords act alike. In reality, some landlords were generous and some went bankrupt themselves. The game uses a single typical agent to keep the focus on government policy.</li>
+   <li>Food and health are simple meters, not real calorie counts.</li>
+   <li>London politics are mostly offstage (the Corn Laws, Parliament’s debates, the 1848 Young Ireland rising). The player is never put in Trevelyan’s seat, because the point is the Irish experience of his decisions.</li></ul></div>
+   <div class="rulecard"><h3>Whose voices are missing?</h3><p>Most surviving official records were written by British officials, landlords, and visitors, not by the starving poor. Irish-speaking families, women, children, and landless laborers left few written records. The “Voices” cards use folklore collected by Irish schoolchildren from older people in 1937–39 and eyewitness accounts. The British government’s view appears in Charles Trevelyan’s own words.</p></div>
+   <div class="rulecard"><h3>Sources for quotations and added figures</h3><ul class="small">
+   <li>Nicholas Cummins, letter to the Duke of Wellington, The Times (London), 24 December 1846.</li>
+   <li>Elihu Burritt, A Journal of a Visit of Three Days to Skibbereen, and Its Neighbourhood (London: Charles Gilpin, 1847), with preface by Joseph Sturge (Project Gutenberg #25115).</li>
+   <li>National Folklore Collection, University College Dublin, Schools’ Collection (1937–39), via duchas.ie: An Sciobairín (Skibbereen) school; Durrus school (vol. 0285); Tráigh Omna school (vol. 0298).</li>
+   <li>Charles Trevelyan, The Irish Crisis (1848), full text via CELT, University College Cork, and the Internet Archive.</li>
+   <li>Charles Trevelyan, letter to Lord Monteagle, 9 October 1846, quoted in Woodham-Smith, The Great Hunger (1962).</li>
+   <li>Hansard, House of Commons, 9 March 1848, “Poor Law (Ireland): The Quarter-Acre Clause.”</li>
+   <li>Stephen de Vere, report on his 1847 steerage voyage, quoted in the Irish Times “Irish Famine” series (entry for 7 June 1847).</li>
+   <li>Skibbereen workhouse deaths (197 since 5 November): Irish Times “Irish Famine” series, entry for 21 December 1846.</li>
+   <li>Choctaw donation of $170 at Skullyville, 23 March 1847: Smithsonian National Museum of the American Indian; Irish Times. (Some sources give other amounts; $170 is the most often cited.)</li>
+   <li>Quaker Central Relief Committee formed November 1846: Irish Times “Irish Famine” series; RTÉ History.</li>
+   <li>Butter and poultry export figures: Christine Kinealy, “Food Exports from Ireland 1846–47,” History Ireland 5:1 (Spring 1997).</li>
+   <li>John Mitchel, The Last Conquest of Ireland (Perhaps), first published c. 1860.</li>
+   <li>Tony Blair’s statement, 1 June 1997, read at Millstreet, County Cork (Irish Times; The Independent).</li></ul>
+   <p class="small">Treasury news cards summarize policy in plain words. They are not transcriptions of real letters.</p></div>`;
+  $("notesBody").innerHTML=h;
+}
+function openModal(id){ $(id).classList.remove("hidden"); $(id).querySelector(".close").focus(); }
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add("hidden"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".modal").forEach(m=>m.classList.add("hidden")); });
+
+/* =========================================================
+   START
+   ========================================================= */
+function drawStalks(){
+  const g=document.getElementById("stalks"); let d="";
+  for(let i=0;i<22;i++){ const x=20+i*31+(i%3)*4, y=150+(i%4)*8;
+    d+=`<path d="M${x} ${y} q${-4+i%5} -28 ${2-i%4} -${40+i%5*6}"/><path d="M${x+1} ${y-22} q-14 -2 -18 -14"/><path d="M${x+1} ${y-30} q12 -4 16 -16"/><path d="M${x-2} ${y-38} q-8 6 -12 2"/>`; }
+  g.innerHTML=d;
+}
+drawStalks(); buildNotes();
+$("notesBtn1").onclick=()=>openModal("notesModal");
+$("notesBtn2").onclick=()=>openModal("notesModal");
+$("notesBtn3").onclick=()=>openModal("notesModal");
+$("ledgerBtn").onclick=()=>{renderLedger();openModal("ledgerModal");};
+$("startBtn").onclick=()=>{ newGame(); $("sTitle").classList.add("hidden"); $("sOpen").classList.remove("hidden"); $("openFamily").classList.add("hidden"); $("openNextWrap").classList.remove("hidden"); window.scrollTo(0,0); };
+$("openNext").onclick=()=>{
+  $("openNextWrap").classList.add("hidden"); $("openFamily").classList.remove("hidden");
+  $("famGrid").innerHTML = S.members.map((m,i)=>`<div class="fam" style="animation-delay:${i*0.4}s"><b>${m.name.split(" ")[0]}</b>${m.role}</div>`).join("");
+};
+$("toGameBtn").onclick=()=>{ $("sOpen").classList.add("hidden"); $("sGame").classList.remove("hidden"); $("ticker").classList.remove("hidden"); $("tickerLine").textContent="Ships are loading oats, butter, and cattle at Cork harbour."; startTurn(); };
+</script>
+</body>
+</html>

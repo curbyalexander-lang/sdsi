@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDSI: Simulation Design as Social Studies Inquiry</title>
+<meta name="description" content="Students design playable social studies simulations in which every rule is a claim backed by evidence.">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'><rect width='30' height='30' rx='7' fill='%231f4e79'/><path d='M7 21 L15 9 L23 21' fill='none' stroke='%23fff' stroke-width='2' stroke-dasharray='3 2.4'/><circle cx='7' cy='21' r='3' fill='%23fff'/><circle cx='15' cy='9' r='3' fill='%23e0a526'/><circle cx='23' cy='21' r='3' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#1f4e79"/><path d="M7 21 L15 9 L23 21" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 2.4"/><circle cx="7" cy="21" r="3" fill="#fff"/><circle cx="15" cy="9" r="3" fill="#e0a526"/><circle cx="23" cy="21" r="3" fill="#fff"/></svg>SDSI</a>
+    <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="method.html">The method</a><a href="tutorials.html">Tutorials</a><a href="teaching.html">Teaching resources</a><a href="showcase.html">Showcase</a><a class="studio" href="https://claude.ai/artifact/7JEwAUHpmLTHsqPGdEtm9d" target="_blank" rel="noopener">SDSI Studio</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Every rule is a claim. Every claim needs evidence.</h1>
+      <p class="lede">Simulation Design as Social Studies Inquiry (SDSI) asks students to build a playable simulation of a real decision. Before the AI writes any code, they research the situation and turn it into rules they can defend with sources.</p>
+      <div class="btn-row">
+        <a class="btn" href="method.html">Read about the method</a>
+        <a class="btn quiet" href="showcase.html">Play student projects</a>
+      </div>
+    </div>
+    <div>
+      <div class="rulecard" id="ruleCard" aria-live="polite">
+        <div class="src"></div>
+        <dl class="rc-grid"></dl>
+        <div class="rc-foot"><span class="count"></span><button class="btn small quiet" type="button" id="nextRule">Show another rule</button></div>
+      </div>
+      <p class="rc-caption">In SDSI, this is the unit of design: what happens, what that claims about the real world, and the source behind it.</p>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>Where to start</h2></div>
+    <div class="paths">
+      <div class="path">
+        <h3>New to SDSI</h3>
+        <p>Learn why designing a simulation counts as inquiry, and how the seven phases keep the thinking with students instead of the AI.</p>
+        <ul><li><a href="method.html">The method</a></li><li><a href="method.html#rules">How a rule works</a></li></ul>
+      </div>
+      <div class="path">
+        <h3>Designing a simulation</h3>
+        <p>Work through each phase step by step, then plan your design in SDSI Studio and build it with an AI tool.</p>
+        <ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="https://claude.ai/artifact/7JEwAUHpmLTHsqPGdEtm9d" target="_blank" rel="noopener">Open SDSI Studio</a></li></ul>
+      </div>
+      <div class="path">
+        <h3>Teaching with SDSI</h3>
+        <p>Example topics for each lens, playtest and assessment guides, and ways to use the Showcase with your own students.</p>
+        <ul><li><a href="teaching.html">Teaching resources</a></li><li><a href="teaching.html#showcase-activity">Critiquing a classmate's model</a></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From the Showcase</h2>
+      <p>Simulations designed by preservice social studies teachers. Play one, then open its Designer's Notes to see the argument behind every rule.</p>
+    </div>
+    <div class="grid" id="showcasePreview"></div>
+    <div class="btn-row"><a class="btn quiet" href="showcase.html" id="projectCount">See all projects</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Simulation Design as Social Studies Inquiry (SDSI)<br>Developed by Curby Alexander, Texas Christian University<!-- Add co-developer here --></div>
+    <div>Student simulations belong to their designers.<br><a href="https://claude.ai/artifact/7JEwAUHpmLTHsqPGdEtm9d" target="_blank" rel="noopener">SDSI Studio</a>&ensp;<a href="showcase.html">Showcase</a></div>
+  </div>
+</footer>
+<script src="projects.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Faiths, One Port: A Life in Palermo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<!-- Settings built into this copy of the game by Development mode ("Download the game with these settings"). -->
+<script id="baked-settings" type="application/json">{"cfg": {"start": {"wealth": 40, "health": 70, "safety": 60, "family": 70}, "death": {"child": 1, "young": 1, "startAge": 37, "perYear": 1.5, "healthEffect": 50, "max": 75}, "aging": {"age": 40, "loss": 2}, "r1": {"startYear": 1221, "catchPct": 40, "fine": 15, "stayHome": 5}, "r2": {"startYear": 1224, "movePct": 35, "vouchedPct": 25, "checks": 3, "wealthLoss": 20, "safetyLoss": 10}, "r3": {"startYear": 1220, "crossGain": 15, "ownGain": 5, "tax": 6}, "r4": {"winPct": 50, "amount": 10, "otherFaithPct": 70}, "r5": {"turnAwayPct": 60, "bigLoss": 25, "smallLoss": 10, "safetyGain": 10, "notaryBonus": 10}, "chance": {"childPhysician": 75, "childHome": 50, "physician": 70, "home": 50, "childHide": 80, "childStay": 50, "guard": 75, "hide": 50, "soldier": 70}, "weight": {"trade": 5, "court": 3, "blue": 4, "lucera": 6, "revoltnews": 4, "convert": 2, "harvest": 3, "pirates": 2, "illness": 3, "soldier": 5, "clergy": 4, "notary": 4, "quiet": 1}, "mods": {"chance.guard": {"soldier": 20}, "r4.winPct": {"christian": 5, "muslim": -2, "notary": 15, "priest": 10, "rabbi": 5, "cleric": 5}, "r4.otherFaithPct": {"christian": -25, "jewish": 5}, "chance.physician": {"notary": 5, "priest": 10, "rabbi": 10, "cleric": 10}, "chance.home": {"farmer": 5}}, "wmods": {}, "images": {}, "showDevButton": true, "photos": {}}, "custom": []}</script>
+<style>
+  :root{
+    --bg:#f3e9d2;        /* designer: background */
+    --ink:#000000;       /* designer: main text & headings */
+    --accent:#8b1e1e;    /* designer: buttons & highlights */
+    --christian:#ffffff; /* designer: white (shown as a badge with black outline) */
+    --jewish:#1f3f8b;    /* designer: blue */
+    --muslim:#1e6b3a;    /* designer: green */
+    --line:#7a6a4a;
+    --panel:#fbf5e6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+    font-size:18px;line-height:1.5;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,214,140,.35), transparent 60%),
+      radial-gradient(ellipse at 0% 100%, rgba(120,80,30,.12), transparent 50%),
+      radial-gradient(ellipse at 100% 100%, rgba(120,80,30,.12), transparent 50%),
+      var(--bg);
+    min-height:100vh;
+  }
+  h1,h2,h3,h4{font-family:"Caveat","Kalam",cursive;font-weight:700;margin:.2em 0 .3em;line-height:1.1}
+  h1{font-size:2.6rem} h2{font-size:2.1rem} h3{font-size:1.6rem} h4{font-size:1.3rem}
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:14px}
+  header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+  header.top h1{margin:0;font-size:2rem}
+  .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:1.05rem;background:var(--accent);color:#fff;border:2px solid #000;
+    border-radius:10px;padding:10px 16px;cursor:pointer;text-align:left;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+  .btn:hover,.btn:focus-visible{background:#6d1616;outline:3px solid #000;outline-offset:2px}
+  .btn.ghost{background:var(--panel);color:#000}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:#efe2c2}
+  .btn.sm{font-size:.95rem;padding:6px 10px}
+  .panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px;
+    box-shadow:0 2px 10px rgba(80,50,10,.15);margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}.side{order:2}}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;border:2px solid #000;white-space:nowrap}
+  .b-christian{background:var(--christian);color:#000}
+  .b-jewish{background:var(--jewish);color:#fff}
+  .b-muslim{background:var(--muslim);color:#fff}
+  .status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:1.05rem}
+  .status b{font-family:"Caveat",cursive;font-size:1.5rem}
+  .meter{margin:6px 0}
+  .meter .lbl{display:flex;justify-content:space-between;font-weight:700}
+  .bar{height:14px;border:2px solid #000;border-radius:8px;background:#fff;overflow:hidden}
+  .bar>span{display:block;height:100%;background:var(--accent);transition:width .5s}
+  .risk{border:2px dashed var(--accent);border-radius:10px;padding:6px 10px;margin-top:8px;font-size:.98rem}
+  .choices{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .choices .btn{width:100%}
+  .odds{display:block;font-size:.95rem;margin-top:4px;background:rgba(255,255,255,.92);color:#000;border-radius:6px;padding:2px 8px}
+  .news{background:#fff;border-left:6px solid var(--accent);padding:8px 12px;margin:8px 0;border-radius:6px}
+  .fx{list-style:none;padding:0;margin:8px 0}
+  .fx li{padding:4px 0;border-bottom:1px dotted var(--line);font-size:1.1rem}
+  .fx .num{font-weight:700;display:inline-block;min-width:3.2em}
+  .roll{background:#fff;border:2px solid #000;border-radius:8px;padding:6px 10px;margin:8px 0}
+  .faiths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+  .faith-card{border:3px solid #000;border-radius:12px;padding:12px;background:var(--panel);cursor:pointer;font-family:inherit;font-size:1rem;text-align:left;color:#000}
+  .faith-card:hover,.faith-card:focus-visible{outline:4px solid var(--accent)}
+  .faith-card .stripe{height:16px;border:2px solid #000;border-radius:6px;margin-bottom:8px}
+  input[type=text],input[type=number],input[type=url],textarea,select{font-family:inherit;font-size:1rem;border:2px solid #000;border-radius:8px;padding:6px 8px;background:#fff;color:#000;width:100%}
+  .center{text-align:center}
+  .small{font-size:.92rem}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:20;overflow:auto}
+  .modal.open{display:flex}
+  .modal > .panel{max-width:760px;width:100%;background:var(--bg)}
+  .modal.wide > .panel{max-width:980px}
+  .rule{border-bottom:1px dashed var(--line);padding:8px 0}
+  .rule:last-child{border-bottom:0}
+  figure{margin:10px 0}
+  figure img{max-width:100%;max-height:420px;object-fit:contain;border:2px solid #000;border-radius:8px;background:#e8dcc0;min-height:120px;display:block;margin:0 auto}
+  figcaption{font-size:.9rem;word-break:break-all}
+  svg text{font-family:"Kalam",cursive}
+  .log li{margin:3px 0}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.compare{grid-template-columns:1fr}}
+  .devflag{background:#fff;border:2px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.95rem}
+  /* development mode */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+  .tabs .btn[aria-selected=true],.tabs .btn[aria-selected=true]:hover,.tabs .btn[aria-selected=true]:focus-visible{background:var(--accent);color:#fff}
+  .fgrid{display:grid;grid-template-columns:1fr 110px;gap:6px 12px;align-items:center}
+  .fgrid label{font-size:.95rem}
+  .fgrid .def{font-size:.8rem;color:#333}
+  .changed input{background:#fff3c4}
+  fieldset{border:2px solid var(--line);border-radius:10px;margin:10px 0;padding:8px 12px}
+  legend{font-family:"Caveat",cursive;font-size:1.4rem;font-weight:700;padding:0 6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media (max-width:640px){.row2{grid-template-columns:1fr}.row4{grid-template-columns:repeat(2,1fr)}}
+  .row4 label{font-size:.85rem}
+  .checks{display:flex;flex-wrap:wrap;gap:4px 14px}
+  .checks label{font-size:.95rem;white-space:nowrap}
+  .msg{min-height:1.4em;font-weight:700;color:var(--accent)}
+  .card{border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--panel)}
+  .card .btn{margin:4px 4px 0 0}
+  .modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px;margin:6px 0}
+  .modgrid label{font-size:.9rem}
+  .modgrid .changed input,.modgrid label.changed input{background:#fff3c4}
+  .help{font-size:.9rem;background:#fff;border-radius:8px;padding:6px 10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Three Faiths, One Port</h1>
+    <div class="hbtns">
+      <button class="btn ghost" id="devBtn" type="button" hidden>🛠 Development mode</button>
+      <button class="btn ghost" id="notesBtn" type="button">📜 Designer's Notes</button>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<div class="modal" id="notes" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="notesTitle">Designer's Notes</h2>
+      <button class="btn" data-close="notes" type="button">Close</button>
+    </div>
+    <p><b>Designer:</b> Philip &middot; <b>Lens:</b> History</p>
+    <p><b>Compelling question:</b> How did Muslim, Christian, and Jewish communities cooperate and come into conflict in Frederick II's Sicily?</p>
+    <h3>The rules of my model</h3>
+    <div id="rulesList"></div>
+    <h3>What I left out</h3>
+    <p>Global politics, so the game stays focused on Sicily; papal schisms; and changes of kings or popes.</p>
+    <h3>Real-world outcome</h3>
+    <p>Jews were required to wear blue, and many Muslims were relocated to Lucera, or they blended into the local population.
+      <br><span class="small">Source: <a href="https://eprints.whiterose.ac.uk/id/eprint/94544/2/Loud.%20Communities.%20Final.%20version.pdf" target="_blank" rel="noopener">Loud, "Communities" (White Rose eprints)</a></span></p>
+    <h3>Other sources from my research</h3>
+    <ul class="small">
+      <li>Goals: <a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/frederick-ii-hohenstaufendeg" target="_blank" rel="noopener">Encyclopedia.com, "Frederick II Hohenstaufen"</a></li>
+      <li>Choices: Mancuso, J. (2024). <i>The Power of Law Codes, Legal Tradition, and Administrative Institutions and the Rise of the Kingdom of Sicily from Norman to Aragonese Rule</i> [MA thesis, St. John's University]. <a href="https://scholar.stjohns.edu/cgi/viewcontent.cgi?article=1685&context=theses_dissertations" target="_blank" rel="noopener">link</a></li>
+      <li>Constraints: <a href="https://www.electrummagazine.com/2024/03/trade-and-cultural-shifts-in-sicily-under-the-norman-kings-from-1130-to-1189/" target="_blank" rel="noopener">Electrum Magazine (2024), "Trade and cultural shifts in Sicily under the Norman kings"</a></li>
+      <li>Other actors' goals: <a href="https://www.geopolitika.it/en/frederick-ii-hohenstaufen-the-papacy-the-kingdom-of-sicily-and-the-birth-of-the-modern-state/" target="_blank" rel="noopener">Geopolitika, "Frederick II Hohenstaufen, the Papacy, the Kingdom of Sicily…"</a></li>
+      <li>Uncertainty: <a href="https://www.historyhit.com/life-of-medieval-peasants/" target="_blank" rel="noopener">History Hit, "Life of medieval peasants"</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal wide" id="dev" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="devTitle">🛠 Development mode</h2>
+      <button class="btn" data-close="dev" type="button">Close</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="btn ghost sm" role="tab" data-tab="numbers" type="button">Numbers &amp; odds</button>
+      <button class="btn ghost sm" role="tab" data-tab="mods" type="button">Faith &amp; job</button>
+      <button class="btn ghost sm" role="tab" data-tab="addrule" type="button">Add a rule</button>
+      <button class="btn ghost sm" role="tab" data-tab="pics" type="button">Pictures</button>
+      <button class="btn ghost sm" role="tab" data-tab="myrules" type="button">My new rules</button>
+      <button class="btn ghost sm" role="tab" data-tab="save" type="button">Test &amp; save</button>
+    </div>
+    <div class="msg" id="devMsg" aria-live="polite"></div>
+    <div id="devBody"></div>
+  </div>
+</div>
+
+<script>
+/* Copy of this page as it was loaded — used to "Download the game with these settings". */
+const PAGE_SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+/* =========================================================
+   DESIGNER'S RULES (Part 3)
+   ========================================================= */
+const RULES = [
+  {n:1, rule:"If the player is Jewish and goes out in public, then they must wear the blue coat (or blue stripe), or risk a fine.",
+   claim:"The law marked Jews as separate from Christians.",
+   ev:"https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/frederick-ii-hohenstaufendeg", evName:"Encyclopedia.com, \"Frederick II Hohenstaufen\"", conf:"Medium"},
+  {n:2, rule:"If the player is Muslim and the hill revolt grows, then there's a chance their family is forced to move to Lucera on the mainland.",
+   claim:"Frederick responded to the revolt by relocating Muslims. Historians say Frederick transferred an estimated 20,000 Muslims to the city of Lucera in Apulia, and that Lucera dates from 1224.",
+   ev:"https://www.proquest.com/docview/216440888?sourcetype=Scholarly%20Journals", evName:"ProQuest scholarly journal article", conf:"High"},
+  {n:3, rule:"If the player trades with merchants of another faith, then they earn more money but pay royal taxes.",
+   claim:"The Assizes of Capua (1220) created new royal customs duties and tariffs on ports and toll roads.",
+   ev:"https://www.wikiwand.com/en/Assizes_of_Capua", evName:"Wikiwand, \"Assizes of Capua\"", conf:"High"},
+  {n:4, rule:"If the player gets into a legal dispute, then which court hears it depends on their religion and the other person's.",
+   claim:"Courts are separated by religion.",
+   ev:"https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/frederick-ii-hohenstaufendeg", evName:"Encyclopedia.com, \"Frederick II Hohenstaufen\"", conf:"High"},
+  {n:5, rule:"If the player converts, then some doors open and their family and community may turn away.",
+   claim:"Some occupations are limited based on religious affiliation, and family was a major source of support.",
+   ev:"https://historymedieval.com/daily-life-in-medieval-europe-a-world-up-close/", evName:"HistoryMedieval, \"Daily life in medieval Europe\"", conf:"Medium"}
+];
+
+/* =========================================================
+   ADJUSTABLE NUMBERS (Development mode → "Numbers & odds")
+   ========================================================= */
+const DEFAULTS = {
+  start:{wealth:40, health:70, safety:60, family:70},
+  death:{child:1, young:1, startAge:30, perYear:1.5, healthEffect:50, max:75},
+  aging:{age:40, loss:2},
+  r1:{startYear:1221, catchPct:40, fine:15, stayHome:5},
+  r2:{startYear:1224, movePct:35, vouchedPct:25, checks:3, wealthLoss:20, safetyLoss:10},
+  r3:{startYear:1220, crossGain:15, ownGain:5, tax:6},
+  r4:{winPct:50, amount:10, otherFaithPct:70},
+  r5:{turnAwayPct:60, bigLoss:25, smallLoss:10, safetyGain:10, notaryBonus:10},
+  chance:{childPhysician:75, childHome:50, physician:70, home:50, childHide:80, childStay:50, guard:75, hide:50, soldier:70},
+  weight:{trade:5, court:3, blue:4, lucera:6, revoltnews:4, convert:2, harvest:3, pirates:2, illness:3, soldier:5, clergy:4, notary:4, quiet:1},
+  mods:{},   // faith & job changes to chances (points added to a %)
+  wmods:{},  // faith & job changes to how often events happen
+  images:{}, // where pictures appear: {slot: {photo:id}} or {slot: {url, caption, source}}
+  photos:{}, // photo library saved inside the game file: {id: {data, caption, source}}
+  showDevButton:true
+};
+const MOD_COLS = ["christian","jewish","muslim","farmer","dyer","soldier","notary","priest","rabbi","cleric"];
+const MOD_COL_NAME = {christian:"Latin Christian", jewish:"Jewish", muslim:"Muslim"};
+const colName = c => MOD_COL_NAME[c] || c;
+const FIELDS = [
+  ["Starting meters (at birth)", [["start.wealth","Wealth"],["start.health","Health"],["start.safety","Safety"],["start.family","Family & Community"]]],
+  ["Death & aging", [["death.child","Chance of death in each 5-year childhood turn (%)"],["death.young","Chance of death each year, ages 20–29 (%)"],
+    ["death.startAge","Age when the death chance starts to rise"],["death.perYear","Extra death chance for each year of age after that (%)"],
+    ["death.healthEffect","How much Health changes the death chance (0 = none, 100 = a lot)"],["death.max","Highest death chance in one turn (%)"],
+    ["aging.age","Age when Health starts dropping every year"],["aging.loss","Health lost each year after that age"]]],
+  ["Rule 1 – Blue coat", [["r1.startYear","Year the law begins"],["r1.catchPct","Chance of being caught without the coat (%)"],["r1.fine","Fine (Wealth lost)"],["r1.stayHome","Wealth lost by staying home"]]],
+  ["Rule 2 – Lucera", [["r2.startYear","Year the moves begin"],["r2.movePct","Chance the family is moved (%)"],["r2.vouchedPct","Chance the family is moved if a neighbor spoke for you (%)"],
+    ["r2.checks","Most times a family can be checked"],["r2.wealthLoss","Wealth lost when moved"],["r2.safetyLoss","Safety lost when moved"]]],
+  ["Rule 3 – Trade & royal tax", [["r3.startYear","Year the royal port tax begins"],["r3.crossGain","Wealth gained trading across faiths"],["r3.ownGain","Wealth gained trading within your faith"],["r3.tax","Royal port tax (Wealth lost)"]]],
+  ["Rule 4 – Courts", [["r4.winPct","Chance of winning in court (%)"],["r4.amount","Wealth won or lost in court"],["r4.otherFaithPct","Chance the other person is of another faith (%)"]]],
+  ["Rule 5 – Conversion", [["r5.turnAwayPct","Chance family & community turn away (%)"],["r5.bigLoss","Family & Community lost if they turn away"],
+    ["r5.smallLoss","Family & Community lost if they stay close"],["r5.safetyGain","Safety gained (\"some doors open\")"],["r5.notaryBonus","Wealth gained by becoming a notary"]]],
+  ["Other chances", [["chance.childPhysician","Sick child recovers well with a physician (%)"],["chance.childHome","Sick child recovers slowly at home (%)"],
+    ["chance.physician","Sick adult recovers with a physician (%)"],["chance.home","Sick adult recovers slowly at home (%)"],
+    ["chance.childHide","Child's family safe hiding with neighbors (%)"],["chance.childStay","Pirate ships pass by the child's home (%)"],
+    ["chance.guard","Pirates sail away when you guard the harbor (%)"],["chance.hide","Nothing stolen when you hide valuables (%)"],["chance.soldier","Soldier returns unharmed (%)"]]],
+  ["How often each event happens (0 = never; higher = more often)", [["weight.trade","Deal at the harbor (Rule 3)"],["weight.court","Quarrel over a debt (Rule 4)"],
+    ["weight.blue","Going out to the market (Rule 1)"],["weight.lucera","Families are being moved (Rule 2)"],["weight.revoltnews","News from the hills"],
+    ["weight.convert","A preacher's invitation (Rule 5)"],["weight.harvest","A poor harvest"],["weight.pirates","Pirates near the harbor"],["weight.illness","Sickness"],
+    ["weight.soldier","Orders from the royal army (soldiers)"],["weight.clergy","A shared project (clergy)"],["weight.notary","A contract between faiths (notaries)"],["weight.quiet","An ordinary year"]]]
+];
+
+const clone = o => JSON.parse(JSON.stringify(o));
+function getPath(o,p){ return p.split('.').reduce((a,k)=>a[k],o); }
+function setPath(o,p,v){ const k=p.split('.'); const last=k.pop(); k.reduce((a,x)=>a[x],o)[last]=v; }
+function mergeCfg(src){ // only copy known keys with valid values
+  const c = clone(DEFAULTS);
+  if (!src || typeof src!=="object") return c;
+  for (const [, items] of FIELDS) for (const [p] of items){
+    try { const v = Number(getPath(src,p)); if (Number.isFinite(v)) setPath(c,p,v); } catch(e){}
+  }
+  if (typeof src.showDevButton==="boolean") c.showDevButton = src.showDevButton;
+  const DATA_RE = /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+  if (src.photos && typeof src.photos==="object") for (const [id,v] of Object.entries(src.photos)){
+    if (/^[a-z0-9_-]{1,40}$/i.test(id) && v && typeof v.data==="string" && v.data.length < 6000000 && DATA_RE.test(v.data))
+      c.photos[id] = {data:v.data, caption:String(v.caption||"").slice(0,200), source:String(v.source||"").slice(0,500)};
+  }
+  if (src.images && typeof src.images==="object") for (const [k,v] of Object.entries(src.images)){
+    const key = String(k).slice(0,40);
+    if (v && v.photo && c.photos[v.photo]) c.images[key] = {photo:v.photo};
+    else if (v && /^https?:\/\/\S+$/i.test(String(v.url||""))) c.images[key] = {url:String(v.url).slice(0,2000), caption:String(v.caption||"").slice(0,200), source:String(v.source||v.url).slice(0,500)};
+  }
+  for (const t of ["mods","wmods"]) if (src[t] && typeof src[t]==="object"){
+    for (const [key,row] of Object.entries(src[t])){
+      if (!row || typeof row!=="object") continue;
+      const clean = {};
+      for (const col of MOD_COLS){ const v = Math.round(Number(row[col])); if (Number.isFinite(v) && v) clean[col] = Math.max(-100, Math.min(100, v)); }
+      if (Object.keys(clean).length) c[t][key] = clean;
+    }
+  }
+  return c;
+}
+
+/* Load: built-in settings first, then this browser's saved settings on top */
+let BAKED = null;
+try { BAKED = JSON.parse(document.getElementById('baked-settings').textContent); } catch(e){}
+const LS_KEY = "palermoSimDev_v1";
+let CFG = mergeCfg(BAKED && BAKED.cfg);
+let CUSTOM = (BAKED && Array.isArray(BAKED.custom)) ? BAKED.custom : [];
+let localSaved = false;
+try {
+  const raw = localStorage.getItem(LS_KEY);
+  if (raw){ const d = JSON.parse(raw); CFG = mergeCfg(d.cfg); CUSTOM = Array.isArray(d.custom)?d.custom:[]; localSaved = true; }
+} catch(e){}
+function saveLocal(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify({cfg:CFG, custom:CUSTOM})); localSaved = true; return true; }
+  catch(e){ return false; }
+}
+function isModified(){ return JSON.stringify(CFG)!==JSON.stringify(DEFAULTS) || CUSTOM.length>0; }
+
+/* =========================================================
+   SETUP DATA
+   ========================================================= */
+const FAITH = {
+  christian:{name:"Latin Christian", plural:"Latin Christians"},
+  jewish:{name:"Jewish", plural:"Jews"},
+  muslim:{name:"Muslim", plural:"Muslims"}
+};
+const JOBS = { // from the designer's answers
+  christian:["notary","priest","soldier","dyer","farmer"],
+  jewish:["rabbi","soldier","dyer","farmer"],
+  muslim:["cleric","soldier","farmer","dyer"]
+};
+const ALL_JOBS = ["farmer","dyer","soldier","notary","priest","rabbi","cleric"];
+const JOB_START = { // starting nudges for each job (added by builder)
+  farmer:{health:10,wealth:-5}, dyer:{wealth:10,health:-5}, soldier:{wealth:5,safety:-10,health:5},
+  notary:{wealth:10,safety:5}, priest:{family:10,wealth:-5}, rabbi:{family:10,wealth:-5}, cleric:{family:10,wealth:-5}
+};
+const MNAME = {wealth:"Wealth", health:"Health", safety:"Safety", family:"Family & Community"};
+const MKEYS = Object.keys(MNAME);
+const BORN = 1190;
+
+let S = null; // game state
+const $app = document.getElementById('app');
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const age = () => S.year - BORN;
+const span = () => S.turn < 4 ? 5 : 1;
+const badge = f => `<span class="badge b-${f}">${FAITH[f].name}</span>`;
+const otherFaiths = f => Object.keys(FAITH).filter(k=>k!==f);
+const pickOther = () => { const o = otherFaiths(S.rel); return o[Math.floor(Math.random()*o.length)]; };
+const who = f => `a ${badge(f)}`;
+const nm = () => S.name ? esc(S.name) : "you";
+const pct = v => Math.max(0, Math.min(100, Math.round(v)));
+
+function newState(rel, name){
+  return {rel, birthRel:rel, name:(name||"").trim().slice(0,30), job:null, year:BORN, turn:0,
+    m:clone(CFG.start), loc:"Palermo",
+    converted:false, married:false, vouched:false, moved:false,
+    blueWorn:0, blueSkipped:0, fines:0, last:{}, count:{}, log:[], pending:[], stripe:false, test:false};
+}
+
+/* =========================================================
+   FAITH & JOB CHANGES (Development mode → "Faith & job")
+   ========================================================= */
+function modFor(table, key){
+  const row = (CFG[table]||{})[key];
+  const out = {add:0, parts:[]};
+  if (!row || !S) return out;
+  for (const col of [S.rel, S.job]){
+    const v = col && row[col];
+    if (v){ out.add += v; out.parts.push(`${v>0?"+":"−"}${Math.abs(v)} ${colName(col)}`); }
+  }
+  return out;
+}
+// P(key) → {p, note}: the base chance plus any faith/job change for the current character
+function P(key, base){
+  if (base===undefined) base = getPath(CFG, key);
+  const m = modFor("mods", key);
+  return {p:pct(base + m.add), note: m.parts.length ? `base ${pct(base)}%, ${m.parts.join(", ")}` : ""};
+}
+
+/* =========================================================
+   DEATH RISK (builder-added; designer asked for rising risk tied to Health)
+   ========================================================= */
+function deathRisk(){
+  const a = age(), h = S.m.health, d = CFG.death;
+  let base;
+  if (S.turn < 4) base = d.child;
+  else if (a < d.startAge) base = d.young;
+  else base = d.young + (a - d.startAge) * d.perYear;
+  const mult = Math.max(0, 1 + ((50 - h) / 50) * (d.healthEffect / 100));
+  const extra = S.turn < 4 ? 0 : modFor("mods","death").add; // faith/job change (adults only)
+  return Math.max(0, Math.min(d.max, Math.round(base * mult) + extra));
+}
+function deathNote(){ const m = modFor("mods","death"); return (S.turn>=4 && m.parts.length) ? ` · includes ${m.parts.join(", ")}` : ""; }
+
+/* =========================================================
+   PICTURES: portrait, house, map
+   ========================================================= */
+function portraitSVG(){
+  const a = age();
+  const sc = a < 5 ? .55 : a < 12 ? .72 : a < 18 ? .88 : 1;
+  const hair = a >= 55 ? "#d8d8d8" : a >= 45 ? "#8a8a8a" : "#3b2a1a";
+  const fcol = {christian:"#ffffff", jewish:"#1f3f8b", muslim:"#1e6b3a"}[S.rel];
+  const lines = a >= 40 ? `<path d="M88 78 q12 4 24 0" stroke="#7a5a3a" stroke-width="1.5" fill="none"/>` : "";
+  const cane = a >= 60 ? `<line x1="150" y1="120" x2="160" y2="210" stroke="#5a3a1a" stroke-width="5"/>` : "";
+  const stripe = (S.rel==="jewish" && S.stripe) ? `<rect x="66" y="150" width="68" height="12" fill="#1f3f8b" stroke="#000" stroke-width="1.5"/>` : "";
+  return `<svg viewBox="0 0 200 220" width="100%" role="img" aria-label="Portrait of your character, age ${a}">
+    <rect x="4" y="4" width="192" height="212" rx="14" fill="#ead9b0" stroke="#000" stroke-width="3"/>
+    <rect x="12" y="12" width="176" height="196" rx="10" fill="none" stroke="#8b1e1e" stroke-width="2" stroke-dasharray="4 3"/>
+    <g transform="translate(100 214) scale(${sc}) translate(-100 -214)">
+      ${cane}
+      <path d="M52 214 q4 -86 48 -92 q44 6 48 92 z" fill="#8a6a44" stroke="#000" stroke-width="2.5"/>
+      ${stripe}
+      <circle cx="100" cy="82" r="30" fill="#d9a77a" stroke="#000" stroke-width="2.5"/>
+      <path d="M70 80 q2 -36 30 -36 q28 0 30 36 q-6 -18 -30 -20 q-24 2 -30 20z" fill="${hair}" stroke="#000" stroke-width="2"/>
+      <circle cx="90" cy="84" r="3"/><circle cx="110" cy="84" r="3"/>
+      <path d="M92 98 q8 5 16 0" stroke="#000" stroke-width="2" fill="none"/>
+      ${lines}
+      <circle cx="100" cy="180" r="13" fill="${fcol}" stroke="#000" stroke-width="3"/>
+    </g>
+  </svg>`;
+}
+function houseSVG(){
+  const w = S.m.wealth;
+  const tier = w < 30 ? 0 : w < 65 ? 1 : 2;
+  const ground = S.loc === "Palermo"
+    ? `<path d="M0 150 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 v20 h-200z" fill="#5a86a8" stroke="#000" stroke-width="1.5"/>`
+    : `<path d="M0 150 q50 -30 100 -6 q50 -26 100 2 v24 h-200z" fill="#8aa05a" stroke="#000" stroke-width="1.5"/>`;
+  let house;
+  if (tier === 0) house = `
+    <rect x="70" y="92" width="60" height="48" fill="#c9a36a" stroke="#000" stroke-width="2.5"/>
+    <path d="M62 94 l38 -28 l38 28z" fill="#b5893f" stroke="#000" stroke-width="2.5"/>
+    <rect x="92" y="112" width="16" height="28" fill="#5a3a1a" stroke="#000" stroke-width="2"/>`;
+  else if (tier === 1) house = `
+    <rect x="55" y="70" width="90" height="70" fill="#e0c690" stroke="#000" stroke-width="2.5"/>
+    <path d="M48 72 l52 -30 l52 30z" fill="#a8452f" stroke="#000" stroke-width="2.5"/>
+    <rect x="90" y="108" width="20" height="32" rx="10" fill="#5a3a1a" stroke="#000" stroke-width="2"/>
+    <rect x="66" y="84" width="14" height="14" fill="#fbe7a6" stroke="#000" stroke-width="2"/>
+    <rect x="120" y="84" width="14" height="14" fill="#fbe7a6" stroke="#000" stroke-width="2"/>`;
+  else house = `
+    <rect x="30" y="66" width="140" height="74" fill="#efdcae" stroke="#000" stroke-width="2.5"/>
+    <rect x="80" y="40" width="40" height="30" fill="#efdcae" stroke="#000" stroke-width="2.5"/>
+    <path d="M24 68 h152 l-10 -10 h-132z" fill="#a8452f" stroke="#000" stroke-width="2"/>
+    <path d="M50 140 v-24 a10 10 0 0 1 20 0 v24 M90 140 v-30 a10 10 0 0 1 20 0 v30 M130 140 v-24 a10 10 0 0 1 20 0 v24" fill="#5a3a1a" stroke="#000" stroke-width="2"/>
+    <rect x="93" y="48" width="14" height="14" fill="#fbe7a6" stroke="#000" stroke-width="2"/>
+    <circle cx="170" cy="50" r="10" fill="#3f6b2a" stroke="#000" stroke-width="2"/><rect x="167" y="58" width="6" height="20" fill="#5a3a1a"/>`;
+  const label = ["a one-room house","a stone house","a large house with arches"][tier];
+  return `<svg viewBox="0 0 200 170" width="100%" role="img" aria-label="Your home: ${label} in ${S.loc}">
+    <rect x="0" y="0" width="200" height="170" fill="#f6d79a"/>
+    <circle cx="165" cy="30" r="14" fill="#f2b33d"/>
+    ${ground}${house}
+  </svg><div class="center small">Your home: ${label} in ${S.loc}</div>`;
+}
+function mapSVG(){
+  const here = S.loc === "Palermo" ? [75,192] : [240,30];
+  return `<svg viewBox="0 0 320 300" width="100%" role="img" aria-label="Sketch map of Sicily and southern Italy showing Palermo and Lucera">
+    <rect width="320" height="300" fill="#bcd3dc"/>
+    <polygon points="185,182 198,160 195,130 208,105 190,80 170,55 150,30 140,0 250,0 262,15 285,25 270,40 305,60 320,75 320,95 280,95 262,105 245,118 232,140 218,165 200,185" fill="#e3cf9c" stroke="#000" stroke-width="2"/>
+    <polygon points="20,210 45,198 75,192 110,195 140,193 178,186 172,212 165,230 168,258 150,285 128,268 100,258 75,244 48,236 28,228" fill="#e3cf9c" stroke="#000" stroke-width="2"/>
+    <text x="95" y="228" font-size="16" font-weight="700">SICILY</text>
+    <text x="215" y="70" font-size="12">Apulia</text>
+    <text x="30" y="150" font-size="12" fill="#1d3b4a">Mediterranean Sea</text>
+    <circle cx="75" cy="192" r="5" fill="#8b1e1e" stroke="#000" stroke-width="1.5"/>
+    <text x="40" y="184" font-size="13" font-weight="700">Palermo</text>
+    <circle cx="240" cy="30" r="5" fill="#8b1e1e" stroke="#000" stroke-width="1.5"/>
+    <text x="196" y="22" font-size="13" font-weight="700">Lucera</text>
+    <circle cx="${here[0]}" cy="${here[1]}" r="11" fill="none" stroke="#8b1e1e" stroke-width="3">
+      <animate attributeName="r" values="8;14;8" dur="2s" repeatCount="indefinite"/></circle>
+    <text x="8" y="292" font-size="11">Sketch map — circle = where you live</text>
+  </svg>`;
+}
+
+/* =========================================================
+   EFFECT HELPERS  e = {m:'wealth', v:-10, why:'Rule 3: royal port tax'} (why:null = unlabeled)
+   ========================================================= */
+const E = (m,v,why=null) => ({m,v,why});
+function applyEffects(list, out){
+  for (const e of list||[]){
+    if (e.note){ out.push({note:e.note}); continue; }
+    if (!e.v) continue;
+    S.m[e.m] = Math.max(0, Math.min(100, S.m[e.m] + e.v));
+    out.push(e);
+  }
+}
+function fxLine(e){
+  if (e.note) return `<li>${e.note}</li>`;
+  const sign = e.v > 0 ? "+" : "−";
+  return `<li><span class="num">${sign}${Math.abs(e.v)}</span> ${MNAME[e.m]}${e.why ? ` <i>(${esc(e.why)})</i>` : ""}</li>`;
+}
+function oddsText(c){
+  if (!c.odds) return "";
+  return `<span class="odds">🎲 ${c.odds.map(o=>`<b>${o.p}%</b>: ${o.desc}`).join(" &nbsp;|&nbsp; ")}${c.odds.note?`<br><span class="small">(${c.odds.note})</span>`:""}</span>`;
+}
+function two(spec, a, b){
+  if (typeof spec === "number") spec = {p:pct(spec), note:""};
+  const arr = [{...a, p:spec.p}, {...b, p:100-spec.p}];
+  arr.note = spec.note; return arr;
+}
+// resolveImage(place) → {src, caption, source} from the photo library or an internet link
+function resolveImage(key){
+  const v = CFG.images[key]; if (!v) return null;
+  if (v.photo){ const p = CFG.photos[v.photo]; return p ? {src:p.data, caption:p.caption, source:p.source} : null; }
+  return {src:v.url, caption:v.caption, source:v.source || v.url};
+}
+function figureHTML(img){
+  return `<figure><img src="${esc(img.src)}" alt="${esc(img.caption)}" loading="lazy" referrerpolicy="no-referrer">
+    <figcaption>${esc(img.caption)}. Source: ${esc(img.source)}</figcaption></figure>`;
+}
+const pictureFor = key => { const r = resolveImage(key); return r ? figureHTML(r) : ""; };
+function addLog(t){ S.log.push(`<b>${S.year}${span()>1?`–${S.year+span()}`:""}</b> (age ${age()}): ${t}`); }
+
+/* =========================================================
+   RULE 5: CONVERSION (shared by several events)
+   ========================================================= */
+function conversionChoice(label){
+  const r = CFG.r5;
+  return {label, odds:two(P('r5.turnAwayPct'),
+      {desc:`family and community turn away (−${r.bigLoss} Family & Community)`, eff:[E('family',-r.bigLoss,"Rule 5: family and community turn away")]},
+      {desc:`family stays close but is hurt (−${r.smallLoss} Family & Community)`, eff:[E('family',-r.smallLoss,"Rule 5: family and community may turn away")]}),
+    eff:[E('safety',r.safetyGain,"Rule 5: some doors open")],
+    fx:()=>{
+      const old = S.rel;
+      S.rel = "christian"; S.converted = true; S.stripe = false;
+      addLog(`Converted from ${FAITH[old].name} to Latin Christian faith.`);
+      S.pending.push(jobChangeEvent());
+    }};
+}
+function jobChangeEvent(){
+  const wasClergy = ["rabbi","cleric"].includes(S.job);
+  return {id:"jobchange", title:"New doors open", forcedNow:true,
+    text:()=>`Now that you are a ${badge("christian")}, work that was closed to you is open, including the work of a <b>notary</b>.${wasClergy?` You can no longer serve as a ${S.job}, so you must choose new work.`:""}`,
+    choices:()=>{
+      const opts = JOBS.christian.filter(j=>j!=="priest" && j!==S.job).map(j=>({label:`Become a ${j}`,
+        eff:j==="notary"?[E('wealth',CFG.r5.notaryBonus,"Rule 5: some doors open")]:[],
+        fx:()=>{ S.job=j; addLog(`Took up new work as a ${j}.`); }}));
+      if (!wasClergy && S.job) opts.unshift({label:`Keep working as a ${S.job}`, eff:[]});
+      return opts;
+    }};
+}
+
+/* =========================================================
+   CHILDHOOD TURNS (5 years each)
+   ========================================================= */
+const CHILD = [
+  {id:"c_ill", title:"A fever in the house",
+   text:()=>`You are a small child, and you fall ill. Your parents must decide what to do.`,
+   choices:()=>[
+     {label:"Pay a physician from another community to treat you", eff:[E('wealth',-10,"Uncertainty: illness")],
+      odds:two(P('chance.childPhysician'), {desc:"you recover well", eff:[E('health',5,"Uncertainty: illness")]},
+                                          {desc:"you stay weak", eff:[E('health',-15,"Uncertainty: illness")]})},
+     {label:"Care for you at home", odds:two(P('chance.childHome'),
+        {desc:"you recover slowly", eff:[E('health',-5,"Uncertainty: illness")]},
+        {desc:"the illness leaves you weak", eff:[E('health',-20,"Uncertainty: illness")]})}
+   ]},
+  {id:"c_harvest", title:"A bad harvest",
+   text:()=>{ S._o = pickOther(); return `The harvest fails and bread is scarce in Palermo. ${who(S._o)} grain merchant at the port still has grain to sell.`.replace(/^a /,"A "); },
+   choices:()=>[
+     {label:`Your family buys grain from the ${FAITH[S._o].name} merchant`, eff:[E('wealth',-10,"Uncertainty: bad harvest"),E('health',5,"Uncertainty: bad harvest")]},
+     {label:"Your family eats less and waits for the next harvest", eff:[E('health',-10,"Uncertainty: bad harvest")]},
+     {label:"Your family shares what it has with neighbors of every faith", eff:[E('family',10,"Uncertainty: bad harvest"),E('health',-5,"Uncertainty: bad harvest"),E('wealth',-5,"Uncertainty: bad harvest")]}
+   ]},
+  {id:"c_pirates", title:"Sails on the horizon",
+   text:()=>{ S._o = pickOther(); return `Pirate ships are seen off the coast. Your ${FAITH[S._o].name} neighbors are hiding in a strong stone building near your street.`; },
+   choices:()=>[
+     {label:`Hide with your ${FAITH[S._o].name} neighbors`, odds:two(P('chance.childHide'),
+        {desc:"everyone is safe together", eff:[E('safety',5,"Uncertainty: pirate raid"),E('family',5,"Uncertainty: pirate raid")]},
+        {desc:"your empty house is robbed", eff:[E('wealth',-10,"Uncertainty: pirate raid")]})},
+     {label:"Stay home and guard your family's goods", odds:two(P('chance.childStay'),
+        {desc:"the ships pass by", eff:[]},
+        {desc:"raiders take goods", eff:[E('wealth',-15,"Uncertainty: pirate raid"),E('safety',-10,"Uncertainty: pirate raid")]})}
+   ]},
+  {id:"c_job", title:"Choosing your work",
+   text:()=>`You are almost grown. As a ${badge(S.rel)} person in Palermo, these are the kinds of work open to you. Choose one.`,
+   choices:()=>JOBS[S.rel].map(j=>({label:`Become a ${j}`,
+      eff:Object.entries(JOB_START[j]).map(([m,v])=>E(m,v,"Part 2 choice: work in the job your religion allowed")),
+      fx:()=>{ S.job=j; addLog(`Began working as a ${j}.`); }}))}
+];
+
+/* =========================================================
+   ADULT EVENTS (1 year each)
+   when: eligibility; cd: years before repeat; max: most times; wk: weight setting name
+   ========================================================= */
+const EVENTS = [
+  { id:"marriage", max:2,
+    when:()=>!S.married,
+    title:"A marriage is proposed",
+    text:()=>`Your family has found a match for you within the ${badge(S.rel)} community. ${S.rel!=="christian"?`But you have also grown close to a ${badge("christian")} neighbor, and you could not marry them unless you converted.`:""}`,
+    choices:()=>{
+      const c = [
+        {label:"Marry within your faith", eff:[E('family',15,"Part 2 choice: marry the people your religion allowed"),E('wealth',-5)],
+         fx:()=>{S.married=true; addLog("Married within the "+FAITH[S.rel].name+" community.");}},
+        {label:"Wait a few more years", eff:[E('family',-5)]}];
+      if (S.rel!=="christian"){
+        const conv = conversionChoice("Convert to Latin Christianity so you can marry your neighbor");
+        const f = conv.fx; conv.eff = conv.eff.concat([E('family',10,"Part 2 choice: marry the people your religion allowed")]);
+        conv.fx = ()=>{ f(); S.married=true; addLog("Married a Latin Christian after converting."); };
+        c.push(conv);
+      }
+      return c;
+    }},
+  { id:"trade", wk:"trade", cd:2,
+    when:()=>true,
+    title:"A deal at the harbor",
+    text:()=>{ S._o = pickOther();
+      const goods = {dyer:"wants to sell you dye for your cloth", farmer:"wants to buy your crop", notary:"needs contracts written for a shipment", soldier:"wants to buy goods you brought back from duty"}[S.job] || "offers to trade goods with your household";
+      return `A ${badge(S._o)} merchant ${goods}.${S.year>=CFG.r3.startYear?" Under the Assizes of Capua, the king now collects customs duties at the port.":""}`; },
+    choices:()=>{
+      const a = {label:`Trade with the ${FAITH[S._o].name} merchant`, eff:[E('wealth',CFG.r3.crossGain,"Rule 3: more profit trading across faiths")]};
+      if (S.year>=CFG.r3.startYear) a.eff.push(E('wealth',-CFG.r3.tax,"Rule 3: royal port tax"));
+      a.fx = ()=>addLog(`Traded with a ${FAITH[S._o].name} merchant${S.year>=CFG.r3.startYear?" and paid the royal port tax":""}.`);
+      return [a, {label:"Trade only within your own community", eff:[E('wealth',CFG.r3.ownGain)]}];
+    }},
+  { id:"court", wk:"court", cd:3,
+    when:()=>true,
+    title:"A quarrel over a debt",
+    text:()=>{ S._o = Math.random()*100 < P('r4.otherFaithPct').p ? pickOther() : S.rel;
+      const court = S._o===S.rel ? `your own ${FAITH[S.rel].name} community's religious court` : `the royal (secular) court, because you are of different faiths`;
+      S._court = S._o===S.rel ? `your community's religious court` : `the royal court`;
+      return `A ${badge(S._o)} neighbor says you owe money. You say the debt was paid. If you go to law, the case will be heard by <b>${court}</b>.`; },
+    choices:()=>[
+      {label:`Take the case to ${S._court}`, odds:two(P('r4.winPct'),
+        {desc:"you win", eff:[E('wealth',CFG.r4.amount,`Rule 4: case heard in ${S._court}`)]},
+        {desc:"you lose", eff:[E('wealth',-CFG.r4.amount,`Rule 4: case heard in ${S._court}`)]}),
+       fx:()=>addLog(`Went to ${S._court} in a dispute with a ${FAITH[S._o].name} neighbor.`)},
+      {label:"Settle quietly with your neighbor", eff:[E('wealth',-5),E('family',5)]}
+    ]},
+  { id:"blue", wk:"blue", cd:3,
+    when:()=>S.rel==="jewish" && S.year>=CFG.r1.startYear,
+    title:"Going out to the market",
+    text:()=>`You must go to the market today. Under the royal law, Jews in public must wear the <b>blue coat or blue stripe</b>, or risk a fine.`,
+    choices:()=>[
+      {label:"Wear the blue coat", eff:[{note:"No fine. The coat marks you as separate from Christians in the street. <i>(Rule 1)</i>"}],
+       fx:()=>{S.stripe=true; S.blueWorn++; if(S.blueWorn===1) addLog("Wore the blue coat in public for the first time.");}},
+      {label:"Go out without it", odds:two(P('r1.catchPct'),
+        {desc:"an official notices: fined", eff:[E('wealth',-CFG.r1.fine,"Rule 1: fine for not wearing the blue coat")], fx:()=>{S.fines++; addLog("Fined for going out without the blue coat.");}},
+        {desc:"no one stops you", eff:[]}), fx:()=>{S.stripe=false; S.blueSkipped++;}},
+      {label:"Stay home and lose a day's work", eff:[E('wealth',-CFG.r1.stayHome)]}
+    ]},
+  { id:"revoltnews", wk:"revoltnews", cd:1, max:3,
+    when:()=>S.rel==="muslim" && !S.moved && S.year>=CFG.r2.startYear-3 && S.year<CFG.r2.startYear,
+    title:"News from the hills",
+    text:()=>{ S._o = pickOther(); return `People say the Muslim revolt in the hills is growing. Some officials now look at every Muslim family in Palermo with suspicion. Your ${badge(S._o)} neighbor has known your family for years.`; },
+    choices:()=>[
+      {label:"Keep your head down and keep working", eff:[E('safety',-5,"Uncertainty: the Muslim revolt spreading")]},
+      {label:`Ask your ${FAITH[S._o].name} neighbor to speak for your family's good name`, eff:[E('wealth',-5),E('family',5)],
+       fx:()=>{S.vouched=true;}, extra:"May lower your chance of being moved later."}
+    ]},
+  { id:"lucera", wk:"lucera", cd:1, max:()=>CFG.r2.checks,
+    when:()=>S.rel==="muslim" && !S.moved && S.year>=CFG.r2.startYear,
+    title:"Families are being moved",
+    text:()=>`The revolt in the hills has grown. Royal officials are moving Muslim families from Sicily to <b>Lucera</b>, on the mainland in Apulia.`,
+    choices:()=>{
+      const p = S.vouched ? P('r2.vouchedPct') : P('r2.movePct');
+      return [
+        {label:"Stay in Palermo and hope your family is passed over", odds:two(p,
+          {desc:"your family is moved to Lucera", eff:[E('wealth',-CFG.r2.wealthLoss,"Rule 2: forced move to Lucera"),E('safety',-CFG.r2.safetyLoss,"Rule 2: forced move to Lucera")],
+           fx:()=>{S.moved=true; S.loc="Lucera"; addLog("Family forced to move to Lucera on the mainland.");}},
+          {desc:"your family stays — for now", eff:[E('safety',-5,"Rule 2: the revolt grows")]})},
+        conversionChoice("Convert to Latin Christianity and blend into the city")
+      ];
+    }},
+  { id:"convert", wk:"convert", max:1,
+    when:()=>S.rel!=="christian" && S.year>=1215,
+    title:"A preacher's invitation",
+    text:()=>`A Latin Christian preacher urges people of other faiths to convert. The Pope wants the Church to grow, and converts can do work that is closed to ${FAITH[S.rel].plural}.`,
+    choices:()=>[
+      conversionChoice("Convert to Latin Christianity"),
+      {label:"Remain in your faith", eff:[E('family',5)]}
+    ]},
+  { id:"harvest", wk:"harvest", cd:3,
+    when:()=>true,
+    title:"A poor harvest",
+    text:()=>{ S._o = pickOther(); return `The harvest is poor this year. Your ${badge(S._o)} neighbor asks to borrow grain until next season.`; },
+    choices:()=>[
+      {label:"Lend the grain", eff:[E('wealth',-5,"Uncertainty: bad harvest"),E('family',10,"Uncertainty: bad harvest")]},
+      {label:"Refuse — your own family comes first", eff:[E('family',-5,"Uncertainty: bad harvest")]}
+    ]},
+  { id:"pirates", wk:"pirates", cd:4,
+    when:()=>S.loc==="Palermo",
+    title:"Pirates near the harbor",
+    text:()=>{ S._o = pickOther(); return `Pirate ships are seen near the harbor. ${badge(S._o)} and ${badge(S.rel)} neighbors gather to guard the waterfront together.`; },
+    choices:()=>[
+      {label:"Join your neighbors on guard", odds:two(P('chance.guard'),
+        {desc:"the ships sail away", eff:[E('safety',5,"Uncertainty: pirate raid"),E('family',10,"Uncertainty: pirate raid")]},
+        {desc:"you are hurt in the confusion", eff:[E('health',-15,"Uncertainty: pirate raid")]})},
+      {label:"Hide your valuables and stay inside", odds:two(P('chance.hide'),
+        {desc:"nothing is taken", eff:[]},
+        {desc:"goods in your storeroom are stolen", eff:[E('wealth',-10,"Uncertainty: pirate raid")]})}
+    ]},
+  { id:"illness", wk:"illness", cd:3,
+    when:()=>true,
+    title:"Sickness",
+    text:()=>{ S._o = pickOther(); return `You fall ill. A ${badge(S._o)} physician lives nearby.`; },
+    choices:()=>[
+      {label:`Pay the ${FAITH[S._o].name} physician`, eff:[E('wealth',-10,"Uncertainty: illness")], odds:two(P('chance.physician'),
+        {desc:"you recover", eff:[E('health',10,"Uncertainty: illness")]},
+        {desc:"you stay weak", eff:[E('health',-10,"Uncertainty: illness")]})},
+      {label:"Rest at home", odds:two(P('chance.home'),
+        {desc:"you recover slowly", eff:[E('health',-5,"Uncertainty: illness")]},
+        {desc:"the illness lingers", eff:[E('health',-15,"Uncertainty: illness")]})}
+    ]},
+  { id:"soldier", wk:"soldier", cd:2,
+    when:()=>S.job==="soldier" && S.year>=1221 && S.year<=1226,
+    title:"Orders from the royal army",
+    text:()=>`The revolt in the hills is spreading. Your unit is ordered to guard a road near the hills.`,
+    choices:()=>[
+      {label:"Go with your unit", eff:[E('wealth',10),E('safety',-5,"Uncertainty: the Muslim revolt spreading")], odds:two(P('chance.soldier'),
+        {desc:"you return unharmed", eff:[]},
+        {desc:"you are injured", eff:[E('health',-15,"Uncertainty: the Muslim revolt spreading")]})},
+      {label:"Ask for guard duty in the city instead", eff:[E('wealth',-5),E('safety',5)]}
+    ]},
+  { id:"clergy", wk:"clergy", cd:3,
+    when:()=>["priest","rabbi","cleric"].includes(S.job),
+    title:"A shared project",
+    text:()=>{ S._o = pickOther(); return `A ${badge(S._o)} religious leader suggests that your communities share the cost of repairing the street where both live.`; },
+    choices:()=>[
+      {label:"Agree to share the cost", eff:[E('wealth',-5),E('family',10)]},
+      {label:"Decline — your community will pay for its own needs", eff:[E('family',-5)]}
+    ]},
+  { id:"notary", wk:"notary", cd:2,
+    when:()=>S.job==="notary",
+    title:"A contract between faiths",
+    text:()=>`A ${badge("jewish")} dyer and a ${badge("muslim")} merchant ask you to write a contract for their trade.${S.year>=CFG.r3.startYear?" You must record the royal customs duty.":""}`,
+    choices:()=>[
+      {label:"Write the contract for a fee", eff:[E('wealth',10)], fx:()=>addLog("Wrote a contract between a Jewish dyer and a Muslim merchant.")},
+      {label:"Turn the work away", eff:[]}
+    ]},
+  { id:"quiet", wk:"quiet", cd:0,
+    when:()=>true,
+    title:"An ordinary year",
+    text:()=>`No great news this year. How will you spend it?`,
+    choices:()=>[
+      {label:"Work extra hours", eff:[E('wealth',5),E('health',-5)]},
+      {label:"Rest and spend time with family", eff:[E('health',5),E('family',5)]}
+    ]}
+];
+const EV = Object.fromEntries(EVENTS.map(e=>[e.id,e]));
+
+/* =========================================================
+   NEW RULES made in Development mode → events
+   ========================================================= */
+function fillText(t, html){
+  const o = S._o || pickOther();
+  const out = esc(t);
+  return out.replace(/\{other\}/g, html ? badge(o) : FAITH[o].name);
+}
+function metersToEffects(obj, why){
+  return MKEYS.map(k=>E(k, Math.round(Number(obj && obj[k])||0), why)).filter(e=>e.v);
+}
+function customEvent(r){
+  const why = `Rule ${r.n}: ${r.short || "new rule"}`;
+  return {
+    id:"custom-"+r.n, custom:r, wk:null, w:()=>Number(r.weight)||0, cd:Number(r.cd)||0, max:Number(r.max)||0,
+    when:()=>(r.faiths||[]).includes(S.rel)
+      && (!r.jobs || !r.jobs.length || r.jobs.includes(S.job))
+      && S.year >= (Number(r.from)||1210) && S.year <= (Number(r.to)||1300)
+      && (r.loc==="any" || !r.loc || r.loc===S.loc),
+    title:esc(r.title),
+    text:()=>{ S._o = pickOther(); return fillText(r.text, true); },
+    choices:()=>(r.choices||[]).map((c,i)=>({c,i})).filter(({c})=>c && String(c.label||"").trim()).map(({c,i})=>{
+      const ch = {label:fillText(c.label,false), eff:metersToEffects(c.always, why)};
+      const p = Number(c.p)||0;
+      if (p>0) ch.odds = two(P(`custom.${r.n}.${i}`, p),
+        {desc:esc(c.yesDesc||"it happens"), eff:metersToEffects(c.yes, why)},
+        {desc:esc(c.noDesc||"it does not happen"), eff:metersToEffects(c.no, why)});
+      ch.fx = ()=>addLog(`${esc(r.title)}: ${fillText(c.label,false)}.`);
+      return ch;
+    })
+  };
+}
+const activeCustom = () => CUSTOM.filter(r=>r.on!==false).map(customEvent);
+function weightOf(e){
+  const base = e.wk ? (CFG.weight[e.wk]||0) : (typeof e.w==="function" ? e.w() : (e.w||0));
+  if (!e.wk && !e.custom) return base;
+  const key = e.wk || ("custom."+e.custom.n);
+  return Math.max(0, base + modFor("wmods", key).add);
+}
+const maxOf = e => typeof e.max==="function" ? e.max() : (e.max||0);
+
+function eligible(e){
+  if (!e.when()) return false;
+  const n = S.count[e.id]||0;
+  const mx = maxOf(e);
+  if (mx && n>=mx) return false;
+  if (e.cd && S.last[e.id]!==undefined && S.year - S.last[e.id] < e.cd) return false;
+  return true;
+}
+function chooseEvent(){
+  if (S.pending.length) return S.pending.shift();
+  if (S.turn < 4) return CHILD[S.turn];
+  // scheduled moments
+  if ((S.year===1211 || S.year===1215) && eligible(EV.marriage)) return EV.marriage;
+  if (S.year===CFG.r1.startYear && eligible(EV.blue)) return EV.blue;
+  if (S.year===CFG.r2.startYear && eligible(EV.lucera)) return EV.lucera;
+  if (S.year===1226 && S.rel!=="christian" && eligible(EV.convert)) return EV.convert;
+  const custom = activeCustom();
+  const forced = custom.find(e=>Number(e.custom.force)===S.year && eligible(e));
+  if (forced) return forced;
+  const pool = EVENTS.concat(custom).filter(e=>weightOf(e)>0 && eligible(e));
+  const fresh = pool.filter(e=>e.id!==S.lastId);
+  const list = fresh.length ? fresh : pool;
+  if (!list.length) return EV.quiet;
+  let r = Math.random()*list.reduce((a,e)=>a+weightOf(e),0);
+  for (const e of list){ r -= weightOf(e); if (r<=0) return e; }
+  return list[list.length-1];
+}
+
+/* yearly news — when each rule takes effect */
+function newsFor(year){
+  const n = [];
+  if (S.turn>=4){
+    if (year===CFG.r3.startYear) n.push("News from Capua: the Assizes of Capua bring new royal customs duties on ports and toll roads. <i>(Rule 3 now in effect)</i>");
+    if (year===CFG.r1.startYear) n.push("A new royal law: Jews must wear a blue coat or blue stripe in public. <i>(Rule 1 now in effect)</i>");
+    if (year>=CFG.r2.startYear-3 && year<CFG.r2.startYear) n.push("The Muslim revolt in the hills is spreading. <i>(Uncertainty)</i>");
+    if (year===CFG.r2.startYear) n.push("Royal officials begin moving Muslims from Sicily to Lucera in Apulia. <i>(Rule 2 now in effect)</i>");
+  }
+  return n;
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+function screenStart(){
+  $app.innerHTML = `
+  <div class="panel">
+    <h2>Palermo, a port of three faiths</h2>
+    ${isModified()?`<div class="devflag">🛠 This game is using changed settings or new rules from Development mode.</div>`:""}
+    <p>You will live one life in Palermo, Sicily, starting with your birth in ${BORN}. Each turn is a year (the first four turns are five years each).
+    Most years bring you face to face with neighbors, merchants, judges, and officials of another faith. Your choices, your faith, and chance will shape your life.</p>
+    <p class="small">Every chance is shown before you choose. After each choice, you will see which of the designer's rules caused each change.</p>
+    <label for="nameIn"><b>Your character's name</b> (optional):</label>
+    <input type="text" id="nameIn" maxlength="30" placeholder="Leave blank to be called “you”">
+    <h3 style="margin-top:14px">Choose your character's faith</h3>
+    <div class="faiths">
+      ${["christian","jewish","muslim"].map(f=>`
+        <button class="faith-card" type="button" data-f="${f}">
+          <div class="stripe" style="background:${{christian:'#fff',jewish:'#1f3f8b',muslim:'#1e6b3a'}[f]}"></div>
+          <h3 style="margin:0">${FAITH[f].name}</h3>
+          <div class="small">Possible work: ${JOBS[f].join(", ")}</div>
+        </button>`).join("")}
+    </div>
+  </div>`;
+  $app.querySelectorAll('.faith-card').forEach(b=>b.onclick=()=>{
+    S = newState(b.dataset.f, document.getElementById('nameIn').value);
+    screenOpening();
+  });
+}
+
+function screenOpening(){
+  const f = S.rel;
+  $app.innerHTML = `
+  <div class="grid">
+    <div class="side"><div class="panel">${portraitSVG()}</div></div>
+    <div class="panel">
+      <h2>${S.name?esc(S.name):"Your story"} ${badge(f)}</h2>
+      <p>${S.name?esc(S.name)+" was":"You were"} born in <b>Palermo</b> in <b>${BORN}</b> to a ${FAITH[f].name} family.
+      Palermo is a busy Mediterranean port. Latin Christians, Greek Orthodox Christians, Jews, and Muslims live, work, and trade in its streets.</p>
+      <p>By the time ${nm()} ${S.name?"is":"are"} grown, the city will be ruled by <b>Frederick II</b>, King of Sicily and Holy Roman Emperor, who wants to make royal power stronger.
+      The Pope wants the Church to grow. Nobles, merchants, officials, and farmers all want something too.</p>
+      ${pictureFor("opening")}
+      <p>Your goal: a <b>happy, safe, and comfortable</b> life. Watch your four meters: Wealth, Health, Safety, and Family &amp; Community.</p>
+      <button class="btn" id="go" type="button">Begin your life →</button>
+    </div>
+  </div>`;
+  document.getElementById('go').onclick = screenTurn;
+}
+
+function sideHTML(){
+  return `
+    <div class="panel">${portraitSVG()}
+      <div class="center" style="margin-top:4px">${badge(S.rel)} ${S.job?`· ${S.job}`:""}</div>
+    </div>
+    <div class="panel">${meterHTML()}</div>
+    <div class="panel">${houseSVG()}</div>
+    <div class="panel">${mapSVG()}</div>`;
+}
+function meterHTML(){
+  return MKEYS.map(k=>`
+    <div class="meter"><div class="lbl"><span>${MNAME[k]}</span><span>${S.m[k]}</span></div>
+    <div class="bar" role="meter" aria-label="${MNAME[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${S.m[k]}"><span style="width:${S.m[k]}%"></span></div></div>`).join("");
+}
+function statusHTML(){
+  const yrs = span()>1 ? `${S.year}–${S.year+span()}` : `${S.year}`;
+  const ages = span()>1 ? `${age()}–${age()+span()}` : `${age()}`;
+  return `<div class="status"><span><b>${yrs}</b></span><span>Age ${ages}</span><span>📍 ${S.loc}</span>
+    ${S.year>=CFG.r2.startYear-3 && S.year<=CFG.r2.startYear+2?`<span>Hill revolt: <b style="font-size:1.1rem">growing</b></span>`:""}
+    ${S.test?`<span class="badge" style="background:#fff3c4">TEST GAME</span>`:""}</div>`;
+}
+
+let CUR = null;
+function screenTurn(){
+  CUR = chooseEvent();
+  S.lastId = CUR.id;
+  if (!CUR.forcedNow){ S.count[CUR.id]=(S.count[CUR.id]||0)+1; S.last[CUR.id]=S.year; }
+  const text = CUR.text();
+  const choices = CUR.choices();
+  CUR._choices = choices;
+  const news = newsFor(S.year).map(n=>`<div class="news">${n}</div>`).join("");
+  $app.innerHTML = `
+  <div class="grid">
+    <div class="side">${sideHTML()}</div>
+    <div>
+      <div class="panel">${statusHTML()}
+        <div class="risk">⏳ Chance of death ${span()>1?"during these five years":"this year"}: <b>${deathRisk()}%</b>
+        <span class="small">(rises with age, lower when Health is high${deathNote()})</span></div>
+      </div>
+      ${news}
+      <div class="panel">
+        <h2>${CUR.title}</h2>
+        ${pictureFor(CUR.id)}
+        <p>${text}</p>
+        <div class="choices">
+          ${choices.map((c,i)=>`<button class="btn" type="button" data-i="${i}">${c.label}${c.extra?`<span class="odds">${c.extra}</span>`:""}${oddsText(c)}</button>`).join("")}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  $app.querySelectorAll('.choices .btn').forEach(b=>b.onclick=()=>resolve(+b.dataset.i));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resolve(i){
+  const c = CUR._choices[i];
+  const out = [];
+  let rollMsg = "";
+  applyEffects(c.eff, out);
+  if (c.odds){
+    let r = Math.random()*100, pick = c.odds[c.odds.length-1];
+    for (const o of c.odds){ r -= o.p; if (r < 0){ pick = o; break; } }
+    rollMsg = `🎲 The odds were ${c.odds.map(o=>`${o.p}% ${o.desc}`).join(", ")}${c.odds.note?` (${c.odds.note})`:""}. <b>Result: ${pick.desc}.</b>`;
+    applyEffects(pick.eff, out);
+    if (pick.fx) pick.fx();
+  }
+  if (c.fx) c.fx();
+  const extraStep = !!CUR.forcedNow; // follow-up in the same year: no second aging or death roll
+  if (!extraStep && S.turn >= 4 && age() >= CFG.aging.age && CFG.aging.loss) applyEffects([E('health',-CFG.aging.loss)], out);
+
+  const risk = deathRisk();
+  const died = S.m.health <= 0 || (!extraStep && Math.random()*100 < risk);
+  const deathMsg = S.m.health <= 0
+    ? `Your Health has run out. <b>Your life comes to an end.</b>`
+    : extraStep ? `This choice happens in the same year.`
+    : died ? `⏳ The chance of death was ${risk}%. <b>Your life comes to an end.</b>`
+           : `⏳ The chance of death was ${risk}%. <b>You live on.</b>`;
+  if (died){ S.dead = true; S.deathAge = age() + (span()>1 ? Math.floor(Math.random()*5) : 0); S.deathYear = BORN + S.deathAge; }
+
+  $app.innerHTML = `
+  <div class="grid">
+    <div class="side">${sideHTML()}</div>
+    <div>
+      <div class="panel">${statusHTML()}</div>
+      <div class="panel">
+        <h2>${CUR.title}: what happened</h2>
+        <p><b>You chose:</b> ${c.label}</p>
+        ${rollMsg?`<div class="roll">${rollMsg}</div>`:""}
+        ${out.length?`<ul class="fx">${out.map(fxLine).join("")}</ul>`:"<p>No meters changed.</p>"}
+        <div class="roll">${deathMsg}</div>
+        <button class="btn" id="next" type="button">${died?"See the story of your life →":"Continue to the next year →"}</button>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('next').onclick = ()=>{
+    if (S.dead) return screenEnd();
+    if (!(S.pending.length && S.pending[0].forcedNow)){ S.year += span(); S.turn++; }
+    screenTurn();
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function screenEnd(){
+  const avg = Math.round((S.m.wealth+S.m.health+S.m.safety+S.m.family)/4);
+  const verdict = avg>=65 ? "a comfortable and secure life" : avg>=45 ? "a life of ups and downs" : "a hard life";
+  let mine = "";
+  if (S.birthRel==="jewish"){
+    mine = S.converted ? `You were born Jewish but converted, so the blue-coat law no longer applied to you.`
+      : S.deathYear < CFG.r1.startYear ? `Your life ended before the blue-coat law took effect in ${CFG.r1.startYear}.`
+      : `You wore the blue coat ${S.blueWorn} time(s), went without it ${S.blueSkipped} time(s), and were fined ${S.fines} time(s).`;
+  } else if (S.birthRel==="muslim"){
+    mine = S.moved ? `Your family was forced to move from Palermo to Lucera.`
+      : S.converted ? `You converted and blended into the Christian population of Palermo.`
+      : S.deathYear < CFG.r2.startYear ? `Your life ended before the relocations to Lucera began in ${CFG.r2.startYear}.`
+      : `Your family stayed in Palermo, even as others were moved to Lucera.`;
+  } else {
+    mine = `As a Latin Christian, you shared the faith of the king and the Church. The laws about blue coats and the move to Lucera fell on your Jewish and Muslim neighbors, not on you.`;
+  }
+  $app.innerHTML = `
+  <div class="grid">
+    <div class="side"><div class="panel">${portraitSVG()}</div><div class="panel">${houseSVG()}</div><div class="panel">${mapSVG()}</div></div>
+    <div>
+      <div class="panel">
+        <h2>The life of ${S.name?esc(S.name):"your character"}, ${BORN}–${S.deathYear}</h2>
+        ${S.test?`<div class="devflag">This was a test game from Development mode.</div>`:""}
+        <p>Born ${badge(S.birthRel)}${S.converted?`, died ${badge(S.rel)}`:""} · ${S.job||"no trade"} · lived to age ${S.deathAge} in ${S.loc}.</p>
+        <p>Final meters — Wealth ${S.m.wealth}, Health ${S.m.health}, Safety ${S.m.safety}, Family &amp; Community ${S.m.family}. Overall: <b>${verdict}</b> (score ${avg}/100).</p>
+        <h3>Highlights</h3>
+        <ul class="log">${S.log.map(l=>`<li>${l}</li>`).join("") || "<li>A short and quiet life.</li>"}</ul>
+      </div>
+      <div class="panel">
+        <h2>Your life vs. real history</h2>
+        <div class="compare">
+          <div><h3>In your game</h3><p>${mine}</p></div>
+          <div><h3>What really happened</h3><p>Jews were required to wear blue, and many Muslims were relocated to Lucera, or they blended into the local population.</p>
+            <p class="small">Source: <a href="https://eprints.whiterose.ac.uk/id/eprint/94544/2/Loud.%20Communities.%20Final.%20version.pdf" target="_blank" rel="noopener">Loud, "Communities"</a></p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Think it over</h2>
+        ${resolveImage("ending") ? figureHTML(resolveImage("ending")) : `<figure>
+          <img src="IMAGE-1" alt="Greek, Arab and Latin scribes working side by side in Palermo">
+          <figcaption>Greek, Arab and Latin scribes working side by side in Palermo. Source: https://upload.wikimedia.org/wikipedia/commons/a/ae/Bern,_Burgerbibliothek,_Cod._120.II,_f._101r_%E2%80%93_Petrus_de_Ebulo_Liber_ad_honorem_Augusti,_lat.JPG</figcaption>
+        </figure>`}
+        <p><b>Did your character's religion shape their life more than their own choices did? How did the three communities depend on each other, and where did they clash?</b></p>
+        <label for="refl" class="small">Write your answer here (it is not saved, so copy it if you need it):</label>
+        <textarea id="refl" rows="6"></textarea>
+        <p style="margin-top:12px"><button class="btn" id="again" type="button">Live another life ↺</button></p>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('again').onclick = screenStart;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================================
+   DESIGNER'S NOTES (your 5 rules + any new rules)
+   ========================================================= */
+function renderNotes(){
+  const all = RULES.map(r=>({...r, ev:`<a href="${r.ev}" target="_blank" rel="noopener">${r.evName}</a>`}))
+    .concat(CUSTOM.filter(r=>r.on!==false).map(r=>({n:r.n, rule:esc(r.rule), claim:esc(r.claim),
+      ev:/^https?:\/\//i.test(r.ev||"") ? `<a href="${esc(r.ev)}" target="_blank" rel="noopener">${esc(r.ev)}</a>` : esc(r.ev||"(not yet added)"), conf:esc(r.conf||"")})));
+  document.getElementById('rulesList').innerHTML = all.sort((a,b)=>a.n-b.n).map(r=>`
+    <div class="rule"><h3 style="margin:0">Rule ${r.n}</h3>
+    <div><b>Rule:</b> ${r.rule}</div>
+    <div><b>Claim:</b> ${r.claim}</div>
+    <div><b>Evidence:</b> ${r.ev} &middot; <b>Confidence:</b> ${r.conf}</div></div>`).join('');
+}
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.getElementById('notesBtn').onclick = ()=>{ renderNotes(); openModal('notes'); };
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open')); });
+
+/* =========================================================
+   DEVELOPMENT MODE
+   ========================================================= */
+const devBtn = document.getElementById('devBtn');
+function updateDevButton(){ devBtn.hidden = !(CFG.showDevButton || location.hash==="#dev"); }
+window.addEventListener('hashchange', updateDevButton);
+devBtn.onclick = ()=>{ openModal('dev'); showTab(currentTab); };
+const devBody = document.getElementById('devBody');
+const devMsg = document.getElementById('devMsg');
+let currentTab = "numbers";
+let editing = null; // rule number being edited
+function say(t){ devMsg.textContent = t; clearTimeout(say._t); say._t = setTimeout(()=>devMsg.textContent="", 6000); }
+function persist(){ if (!saveLocal()) say("⚠ This browser would not save your changes. Use “Download the game with these settings” on the Test & save tab."); }
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function showTab(t){
+  currentTab = t;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t));
+  ({numbers:tabNumbers, mods:tabMods, pics:tabPictures, addrule:tabAddRule, myrules:tabMyRules, save:tabSave})[t]();
+}
+
+/* --- Tab 1: Numbers & odds --- */
+function tabNumbers(){
+  devBody.innerHTML = `<p class="help">Change any number below. Changes save right away and apply to the next game you start. Yellow boxes are different from the original. Percentages are kept between 0 and 100, and the other outcome is always 100 minus your number.</p>` +
+    FIELDS.map(([g, items])=>`<fieldset><legend>${g}</legend><div class="fgrid">` + items.map(([p,l])=>{
+      const v = getPath(CFG,p), d = getPath(DEFAULTS,p);
+      return `<label for="f-${p}" class="${v!==d?'changed':''}">${l} <span class="def">(original: ${d})</span></label>
+              <span class="${v!==d?'changed':''}"><input type="number" id="f-${p}" data-p="${p}" value="${v}" step="${String(d).includes('.')?'0.1':'1'}"></span>`;
+    }).join("") + `</div></fieldset>`).join("") +
+    `<p><button class="btn ghost" id="resetNums" type="button">Reset all numbers to the original values</button></p>`;
+  devBody.querySelectorAll('input[data-p]').forEach(inp=>inp.addEventListener('change',()=>{
+    const p = inp.dataset.p; let v = Number(inp.value);
+    if (!Number.isFinite(v)){ inp.value = getPath(CFG,p); return; }
+    if (/\(%\)/.test(inp.labels[0].textContent) || p.startsWith('chance.')) v = Math.max(0, Math.min(100, v));
+    if (p.startsWith('weight.') || p.startsWith('start.')) v = Math.max(0, Math.min(p.startsWith('start.')?100:50, Math.round(v)));
+    setPath(CFG,p,v); inp.value = v; persist();
+    const changed = v!==getPath(DEFAULTS,p);
+    inp.parentElement.classList.toggle('changed',changed); inp.labels[0].classList.toggle('changed',changed);
+    say("Saved.");
+  }));
+  document.getElementById('resetNums').onclick = ()=>{
+    const keep = {showDevButton:CFG.showDevButton, mods:CFG.mods, wmods:CFG.wmods, images:CFG.images, photos:CFG.photos}; CFG = Object.assign(clone(DEFAULTS), keep); persist(); tabNumbers(); say("All numbers are back to the original values.");
+  };
+}
+
+/* --- Tab: Faith & job --- */
+/* --- Tab: Pictures (photo library + where photos appear) --- */
+const IMAGE1_SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ae/Bern,_Burgerbibliothek,_Cod._120.II,_f._101r_%E2%80%93_Petrus_de_Ebulo_Liber_ad_honorem_Augusti,_lat.JPG";
+const IMAGE1_CAPTION = "Greek, Arab and Latin scribes working side by side in Palermo";
+function pictureSlots(){
+  const slots = [
+    {key:"opening", label:"Opening scene (with the portrait and character story)"},
+    {key:"ending", label:"Ending — IMAGE-1 (shown with the reflection question)"}];
+  CHILD.forEach(e=>slots.push({key:e.id, label:`Childhood event: ${e.title}`}));
+  EVENTS.forEach(e=>slots.push({key:e.id, label:`Event: ${e.title}`}));
+  slots.push({key:"jobchange", label:"Event: New doors open (after converting)"});
+  CUSTOM.forEach(r=>slots.push({key:"custom-"+r.n, label:`Rule ${r.n} event: ${r.title}`}));
+  return slots;
+}
+const kb = data => Math.round(data.length*0.75/1024);
+function loadImg(src, cors){
+  return new Promise((res, rej)=>{
+    const im = new Image();
+    if (cors) im.crossOrigin = "anonymous";
+    im.onload = ()=>res(im); im.onerror = ()=>rej(new Error("load"));
+    im.src = src;
+  });
+}
+function shrink(im){ // at most 1200 px wide or tall, saved as JPEG
+  const max = 1200, s = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(im.naturalWidth*s)); c.height = Math.max(1, Math.round(im.naturalHeight*s));
+  const x = c.getContext('2d'); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg', 0.82); // throws if the website does not allow copying
+}
+function fileToPhoto(file){
+  return new Promise((res, rej)=>{
+    if (!file.type.startsWith("image/")) return rej(new Error("That file is not a picture."));
+    const rd = new FileReader();
+    rd.onload = ()=>loadImg(rd.result,false).then(im=>res(shrink(im))).catch(()=>rej(new Error("This picture type could not be opened. Try a .jpg or .png.")));
+    rd.onerror = ()=>rej(new Error("The file could not be read."));
+    rd.readAsDataURL(file);
+  });
+}
+async function urlToPhoto(url){
+  let im;
+  try { im = await loadImg(url, true); }
+  catch(e){ throw new Error("This link did not load a picture. Check that you copied the image address (not the page address) and that you are online."); }
+  try { return shrink(im); }
+  catch(e){ throw new Error("This website does not allow its pictures to be copied. Save the picture to your computer (right-click → “Save image as”), then add it with “Upload a photo”."); }
+}
+function addPhoto(data, caption, source){
+  const id = "p" + Date.now().toString(36) + Math.floor(Math.random()*1000);
+  CFG.photos[id] = {data, caption, source};
+  persist(); return id;
+}
+function photoUses(id){
+  const lab = Object.fromEntries(pictureSlots().map(s=>[s.key,s.label]));
+  return Object.entries(CFG.images).filter(([,v])=>v.photo===id).map(([k])=>lab[k]||k);
+}
+let picSel = "ending";
+function tabPictures(){
+  const slots = pictureSlots();
+  if (!slots.some(s=>s.key===picSel)) picSel = "ending";
+  const photos = Object.entries(CFG.photos);
+  const total = photos.reduce((a,[,p])=>a+kb(p.data),0);
+  const cur = CFG.images[picSel] || null;
+  const choice = !cur ? "" : cur.photo ? cur.photo : "__url";
+  devBody.innerHTML = `
+  <p class="help"><b>Step 1:</b> save photos into the game's <b>photo library</b>. Saved photos are stored inside the game file, so they show up without internet and are included when you click “Download the game with these settings.”
+  <b>Step 2:</b> choose where each photo appears. One photo can be used in more than one place.
+  <br>Only add pictures you are allowed to use. Wikimedia Commons (commons.wikimedia.org) has many free medieval images.</p>
+
+  <fieldset><legend>Step 1 · Photo library</legend>
+    <div class="row2">
+      <div><h4 style="margin:0">Upload a photo</h4>
+        <span class="small">From your computer or phone.</span>
+        <input type="file" id="phFile" accept="image/*"></div>
+      <div><h4 style="margin:0">…or copy an online picture</h4>
+        <span class="small">Right-click the picture → “Copy image address,” then paste.</span>
+        <input type="url" id="phUrl" placeholder="https://…"></div>
+    </div>
+    <label style="display:block;margin-top:8px">Caption — what the photo shows (also read aloud by screen readers)<input type="text" id="phCap" maxlength="200"></label>
+    <label style="display:block;margin-top:8px">Source — where the photo came from (website link, book, or museum). Shown under the photo.<input type="text" id="phSrc" maxlength="500" placeholder="For an online picture, leave blank to use its link"></label>
+    <p><button class="btn" id="phAdd" type="button">Save to photo library</button>
+       <button class="btn ghost" id="phDesign" type="button">Fill in IMAGE-1 from my design</button></p>
+    <div id="phPreview"></div>
+    <h4>Saved photos (${photos.length}) <span class="small">— about ${total} KB in all</span></h4>
+    ${total>3500?`<p class="small">⚠ The library is getting large. Browsers keep only about 5,000 KB for this page, so if saving stops working, use “Download the game with these settings” (that copy can hold more).</p>`:""}
+    <div id="phList">${photos.length ? photos.map(([id,p])=>{
+      const uses = photoUses(id);
+      return `<div class="card" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+        <img src="${esc(p.data)}" alt="${esc(p.caption)}" style="width:110px;height:80px;object-fit:cover;border:2px solid #000;border-radius:6px">
+        <div style="flex:1;min-width:200px"><b>${esc(p.caption)}</b><div class="small">Source: ${esc(p.source)}</div>
+          <div class="small">${kb(p.data)} KB · ${uses.length?`Used in: ${esc(uses.join("; "))}`:"Not used yet"}</div>
+          <button class="btn ghost sm" type="button" data-del="${id}">Delete</button></div></div>`;
+    }).join("") : `<p class="small">No saved photos yet.</p>`}</div>
+  </fieldset>
+
+  <fieldset><legend>Step 2 · Where photos appear</legend>
+    <label>Place in the game <span class="small">(★ = has a photo)</span>
+      <select id="picSlot">${slots.map(s=>`<option value="${esc(s.key)}" ${s.key===picSel?"selected":""}>${CFG.images[s.key]?"★ ":""}${esc(s.label)}</option>`).join("")}</select></label>
+    <label style="display:block;margin-top:8px">Photo
+      <select id="picChoice">
+        <option value="">No photo${picSel==="ending"?" (show the IMAGE-1 placeholder)":""}</option>
+        ${photos.map(([id,p])=>`<option value="${id}" ${choice===id?"selected":""}>Saved photo: ${esc(p.caption)}</option>`).join("")}
+        <option value="__url" ${choice==="__url"?"selected":""}>Internet link (needs internet to show)</option>
+      </select></label>
+    <div id="urlBox" ${choice==="__url"?"":"hidden"} style="margin-top:8px">
+      <label>Image link<input type="url" id="picUrl" value="${esc(cur&&cur.url||"")}" placeholder="https://…"></label>
+      <label>Caption<input type="text" id="picCap" maxlength="200" value="${esc(cur&&cur.caption||"")}"></label>
+      <p><button class="btn" id="picSave" type="button">Use this link</button>
+         <button class="btn ghost" id="picCopy" type="button">Save a copy into the library instead</button></p>
+    </div>
+    <div id="slotPreview">${resolveImage(picSel) ? `<p class="small"><b>Shown in this place:</b></p>` + figureHTML(resolveImage(picSel)) : ""}</div>
+  </fieldset>`;
+
+  // Step 1
+  const fIn = document.getElementById('phFile'), uIn = document.getElementById('phUrl'),
+        cIn = document.getElementById('phCap'), sIn = document.getElementById('phSrc'), pv = document.getElementById('phPreview');
+  fIn.onchange = ()=>{ const f = fIn.files[0]; if (!f) return; uIn.value = "";
+    pv.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="" style="max-height:160px;border:2px solid #000;border-radius:6px">`; };
+  uIn.oninput = ()=>{ if (uIn.value.trim()) fIn.value = ""; pv.innerHTML = ""; };
+  document.getElementById('phDesign').onclick = ()=>{ fIn.value=""; uIn.value = IMAGE1_SOURCE; cIn.value = IMAGE1_CAPTION; sIn.value = IMAGE1_SOURCE; say("Filled in. Click “Save to photo library.”"); };
+  document.getElementById('phAdd').onclick = async ()=>{
+    const file = fIn.files[0], url = uIn.value.trim(), caption = cIn.value.trim();
+    let source = sIn.value.trim();
+    if (!file && !url){ say("⚠ Choose a photo to upload, or paste an image link."); return; }
+    if (!caption){ say("⚠ Add a caption that says what the photo shows."); return; }
+    if (url && !/^https?:\/\/\S+$/i.test(url)){ say("⚠ The link must start with https://"); return; }
+    if (file && !source){ say("⚠ Add the source: where did this photo come from?"); return; }
+    if (!source) source = url;
+    const btn = document.getElementById('phAdd'); btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const data = file ? await fileToPhoto(file) : await urlToPhoto(url);
+      addPhoto(data, caption, source);
+      tabPictures(); say("Saved to the photo library. Now choose where it appears in Step 2.");
+    } catch(e){ say("⚠ " + e.message); btn.disabled = false; btn.textContent = "Save to photo library"; }
+  };
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const id = b.dataset.del;
+    if (!b.dataset.sure){ b.dataset.sure="1"; b.textContent = photoUses(id).length ? "Click again — it will be removed from the game too" : "Click again to delete"; return; }
+    delete CFG.photos[id];
+    for (const [k,v] of Object.entries(CFG.images)) if (v.photo===id) delete CFG.images[k];
+    persist(); tabPictures(); say("Photo deleted.");
+  });
+
+  // Step 2
+  document.getElementById('picSlot').onchange = e=>{ picSel = e.target.value; tabPictures(); };
+  document.getElementById('picChoice').onchange = e=>{
+    const v = e.target.value;
+    if (v === "__url"){ document.getElementById('urlBox').hidden = false; return; }
+    if (v) CFG.images[picSel] = {photo:v}; else delete CFG.images[picSel];
+    persist(); tabPictures(); say(v ? "Photo placed." : "Photo removed from this place.");
+  };
+  const saveBtn = document.getElementById('picSave');
+  if (saveBtn) saveBtn.onclick = ()=>{
+    const url = document.getElementById('picUrl').value.trim(), caption = document.getElementById('picCap').value.trim();
+    if (!/^https?:\/\/\S+$/i.test(url)){ say("⚠ Paste a full web address that starts with https://"); return; }
+    if (!caption){ say("⚠ Add a caption."); return; }
+    CFG.images[picSel] = {url, caption, source:url}; persist(); tabPictures(); say("Link saved. It needs internet to show.");
+  };
+  const copyBtn = document.getElementById('picCopy');
+  if (copyBtn) copyBtn.onclick = async ()=>{
+    const url = document.getElementById('picUrl').value.trim(), caption = document.getElementById('picCap').value.trim();
+    if (!/^https?:\/\/\S+$/i.test(url) || !caption){ say("⚠ Fill in both the link and the caption first."); return; }
+    copyBtn.disabled = true; copyBtn.textContent = "Saving…";
+    try { const id = addPhoto(await urlToPhoto(url), caption, url); CFG.images[picSel] = {photo:id}; persist(); tabPictures(); say("Saved a copy into the library and placed it here."); }
+    catch(e){ say("⚠ " + e.message); copyBtn.disabled = false; copyBtn.textContent = "Save a copy into the library instead"; }
+  };
+}
+
+const fieldLabel = {}; FIELDS.forEach(([,items])=>items.forEach(([p,l])=>fieldLabel[p]=l));
+function chanceKeys(){
+  const keys = ["r1.catchPct","r2.movePct","r2.vouchedPct","r4.winPct","r4.otherFaithPct","r5.turnAwayPct",
+    "chance.childPhysician","chance.childHome","chance.childHide","chance.childStay","chance.physician","chance.home","chance.guard","chance.hide","chance.soldier"]
+    .map(k=>({key:k, label:fieldLabel[k], base:()=>getPath(CFG,k)}));
+  keys.push({key:"death", label:"Chance of death each year, adults (%) — points added after age and Health", base:null});
+  CUSTOM.forEach(r=>(r.choices||[]).forEach((c,i)=>{ if (c && c.label && Number(c.p)>0)
+    keys.push({key:`custom.${r.n}.${i}`, label:`Rule ${r.n}, choice ${i+1}: “${c.label}” — chance ${c.yesDesc||"it happens"} (%)`, base:()=>Number(c.p)}); }));
+  return keys;
+}
+function weightKeys(){
+  const keys = FIELDS.find(f=>f[0].startsWith("How often"))[1].map(([p,l])=>({key:p.split(".")[1], label:l, base:()=>getPath(CFG,p)}));
+  CUSTOM.forEach(r=>keys.push({key:`custom.${r.n}`, label:`Rule ${r.n}: ${r.title}`, base:()=>Number(r.weight)||0}));
+  return keys;
+}
+let modSel = {mods:null, wmods:null};
+function tabMods(){
+  devBody.innerHTML = `
+  <p class="help">Make a character's faith or job change the odds. Type a number of <b>points</b> to add (use a minus sign to subtract).
+  For example, if the base chance is 40% and you put <b>+10</b> under Jewish and <b>−5</b> under dyer, a Jewish dyer gets 45%.
+  Players always see the final odds and what changed them, like “(base 40%, +10 Jewish, −5 dyer)”. Leave a box empty for no change.
+  Faith changes follow the character if they convert. Job changes start once the character chooses work (age 15–20).</p>
+  <fieldset><legend>Change the odds</legend><div id="ed-mods"></div></fieldset>
+  <fieldset><legend>Change how often events happen</legend>
+    <p class="small">Same idea, but for an event's “how often” number. For example, you could make court cases come up more often for notaries.</p>
+    <div id="ed-wmods"></div></fieldset>
+  <fieldset><legend>All your faith &amp; job changes</legend><div id="modSummary"></div>
+    <p><button class="btn ghost sm" id="clearMods" type="button">Clear all faith &amp; job changes</button></p></fieldset>`;
+  modEditor("mods", chanceKeys(), true);
+  modEditor("wmods", weightKeys(), false);
+  modSummary();
+  const cm = document.getElementById('clearMods');
+  cm.onclick = ()=>{ if (!cm.dataset.sure){ cm.dataset.sure="1"; cm.textContent="Click again to clear them all"; return; }
+    CFG.mods = {}; CFG.wmods = {}; persist(); tabMods(); say("All faith & job changes cleared."); };
+}
+function modEditor(table, keys, isPct){
+  const box = document.getElementById("ed-"+table);
+  if (!keys.some(k=>k.key===modSel[table])) modSel[table] = keys[0].key;
+  const k = keys.find(x=>x.key===modSel[table]);
+  const row = CFG[table][k.key] || {};
+  const hasAny = key => CFG[table][key] && Object.keys(CFG[table][key]).length;
+  box.innerHTML = `
+    <label>Which ${isPct?"chance":"event"}? <span class="small">(★ = already changed)</span>
+      <select data-sel="${table}">${keys.map(x=>`<option value="${esc(x.key)}" ${x.key===k.key?"selected":""}>${hasAny(x.key)?"★ ":""}${esc(x.label)}</option>`).join("")}</select></label>
+    <div class="small" style="margin-top:4px">${k.base?`Base ${isPct?"chance":"“how often” number"}: <b>${k.base()}${isPct?"%":""}</b>`:"Base: worked out from age and Health each year"}</div>
+    <div><b>Faith</b></div>
+    <div class="modgrid">${MOD_COLS.slice(0,3).map(c=>cell(c,row[c])).join("")}</div>
+    <div><b>Job</b></div>
+    <div class="modgrid">${MOD_COLS.slice(3).map(c=>cell(c,row[c])).join("")}</div>
+    <div class="small" id="prev-${table}"></div>`;
+  box.querySelector('select').onchange = e=>{ modSel[table] = e.target.value; modEditor(table, keys, isPct); };
+  box.querySelectorAll('input[data-col]').forEach(inp=>inp.addEventListener('change',()=>{
+    let v = Math.round(Number(inp.value)); if (!Number.isFinite(v)) v = 0;
+    v = Math.max(-100, Math.min(100, v));
+    const r = CFG[table][k.key] = CFG[table][k.key] || {};
+    if (v) r[inp.dataset.col] = v; else delete r[inp.dataset.col];
+    if (!Object.keys(r).length) delete CFG[table][k.key];
+    inp.value = v || ""; inp.parentElement.classList.toggle('changed', !!v);
+    const opt = box.querySelector('select').selectedOptions[0];
+    opt.textContent = (hasAny(k.key) ? "★ " : "") + k.label;
+    persist(); modPreview(table, k, isPct); modSummary(); say("Saved.");
+  }));
+  modPreview(table, k, isPct);
+}
+function cell(col, v){
+  return `<label class="${v?"changed":""}">${colName(col)}<input type="number" data-col="${col}" value="${v||""}" placeholder="0" min="-100" max="100"></label>`;
+}
+function modPreview(table, k, isPct){
+  const el = document.getElementById("prev-"+table); if (!el) return;
+  const row = CFG[table][k.key] || {};
+  if (!Object.keys(row).length){ el.innerHTML = ""; return; }
+  if (!k.base){ el.innerHTML = "These points are added to each adult's yearly death chance."; return; }
+  const base = k.base();
+  el.innerHTML = "<b>Result for each character:</b><br>" + Object.keys(JOBS).map(f=>
+    `${colName(f)}: ` + JOBS[f].map(j=>{ const v = base + (row[f]||0) + (row[j]||0); return `${j} ${isPct?pct(v)+"%":Math.max(0,v)}`; }).join(", ")
+  ).join("<br>") + `<br><span class="small">(Childhood events use only the faith change, because children have no job yet.)</span>`;
+}
+function modSummary(){
+  const el = document.getElementById('modSummary'); if (!el) return;
+  const lab = {}; chanceKeys().forEach(k=>lab["mods|"+k.key]=k.label); weightKeys().forEach(k=>lab["wmods|"+k.key]="How often: "+k.label);
+  const lines = [];
+  for (const t of ["mods","wmods"]) for (const [key,row] of Object.entries(CFG[t]))
+    lines.push(`<li>${esc(lab[t+"|"+key]||key)}: ${Object.entries(row).map(([c,v])=>`${v>0?"+":"−"}${Math.abs(v)} ${colName(c)}`).join(", ")}</li>`);
+  el.innerHTML = lines.length ? `<ul class="small">${lines.join("")}</ul>` : `<p class="small">No changes yet. Every faith and job uses the base numbers.</p>`;
+}
+
+/* --- Tab 2: Add a rule --- */
+function blankRule(){
+  const used = RULES.map(r=>r.n).concat(CUSTOM.map(r=>r.n));
+  return {n:Math.max(...used)+1, short:"", rule:"", claim:"", ev:"", conf:"Medium", on:true,
+    title:"", text:"", faiths:["christian","jewish","muslim"], jobs:[], from:1210, to:1260, loc:"any", weight:3, max:0, cd:2, force:"",
+    choices:[0,1,2].map(()=>({label:"", always:{}, p:"", yesDesc:"", yes:{}, noDesc:"", no:{}}))};
+}
+function meterRow(prefix, obj){
+  return `<div class="row4">` + MKEYS.map(k=>`<label>${MNAME[k]}<input type="number" data-k="${prefix}.${k}" value="${obj && obj[k] ? obj[k] : ""}" placeholder="0"></label>`).join("") + `</div>`;
+}
+function tabAddRule(){
+  const r = editing!=null ? clone(CUSTOM.find(x=>x.n===editing)) : blankRule();
+  while (r.choices.length<3) r.choices.push({label:"", always:{}, p:"", yesDesc:"", yes:{}, noDesc:"", no:{}});
+  devBody.innerHTML = `
+  <p class="help">${editing!=null?`<b>Editing Rule ${r.n}.</b> `:""}Write the rule the same way as Part 3 of your design. Then build the event the player sees and its choices.
+  Every meter change from this event is labeled on screen as <b>“Rule ${r.n}: (short label)”</b>. In the story or a choice, type <b>{other}</b> to mean “a neighbor of another faith”; the game fills in Jewish, Muslim, or Latin Christian.</p>
+  <form id="ruleForm" autocomplete="off">
+  <fieldset><legend>The rule</legend>
+    <div class="row2">
+      <label>Rule number<input type="number" name="n" value="${r.n}" min="6" required></label>
+      <label>Short label shown after changes (e.g. “guild fee”)<input type="text" name="short" value="${esc(r.short)}" maxlength="40" required></label>
+    </div>
+    <label>Rule (If…, then…)<textarea name="rule" rows="2" required>${esc(r.rule)}</textarea></label>
+    <label>Claim<textarea name="claim" rows="2">${esc(r.claim)}</textarea></label>
+    <div class="row2">
+      <label>Evidence (link or citation)<input type="text" name="ev" value="${esc(r.ev)}"></label>
+      <label>Confidence<select name="conf">${["Low","Medium","High"].map(c=>`<option ${r.conf===c?"selected":""}>${c}</option>`).join("")}</select></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>The event</legend>
+    <label>Event title<input type="text" name="title" value="${esc(r.title)}" maxlength="60" required></label>
+    <label>Story the player reads<textarea name="text" rows="3" required>${esc(r.text)}</textarea></label>
+    <div><b>Who can get this event?</b></div>
+    <div class="checks">${Object.keys(FAITH).map(f=>`<label><input type="checkbox" name="faith" value="${f}" ${r.faiths.includes(f)?"checked":""}> ${FAITH[f].name}</label>`).join("")}</div>
+    <div class="small">Only these jobs (leave all unchecked for any job, including childhood):</div>
+    <div class="checks">${ALL_JOBS.map(j=>`<label><input type="checkbox" name="job" value="${j}" ${r.jobs.includes(j)?"checked":""}> ${j}</label>`).join("")}</div>
+    <div class="row2" style="margin-top:6px">
+      <label>From year<input type="number" name="from" value="${r.from}" min="1210" max="1300"></label>
+      <label>To year<input type="number" name="to" value="${r.to}" min="1210" max="1300"></label>
+      <label>Where<select name="loc">${[["any","Anywhere"],["Palermo","Palermo only"],["Lucera","Lucera only"]].map(([v,t])=>`<option value="${v}" ${r.loc===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label>How often (0 = never, 1 = rare, 5 = common)<input type="number" name="weight" value="${r.weight}" min="0" max="50"></label>
+      <label>Most times in one life (0 = no limit)<input type="number" name="max" value="${r.max}" min="0" max="50"></label>
+      <label>Always happens in this year (optional)<input type="number" name="force" value="${r.force}" min="1210" max="1300" placeholder="e.g. 1222"></label>
+    </div>
+    <p class="small">Yearly events begin in 1210 (age 20). The first four turns cover childhood.</p>
+  </fieldset>
+  ${r.choices.slice(0,3).map((c,i)=>`
+  <fieldset><legend>Choice ${i+1}${i===2?" (optional)":""}</legend>
+    <label>What the player can choose${i<2?"":" (leave blank for only 2 choices)"}<input type="text" name="c${i}.label" value="${esc(c.label)}" maxlength="120"></label>
+    <div class="small"><b>Always changes</b> (use minus for a loss):</div>${meterRow(`c${i}.always`, c.always)}
+    <label style="display:block;margin-top:6px">Chance something happens (%) <span class="small">— leave blank for no chance</span><input type="number" name="c${i}.p" value="${c.p}" min="0" max="100"></label>
+    <div class="row2">
+      <div><label>If it happens, it reads:<input type="text" name="c${i}.yesDesc" value="${esc(c.yesDesc)}" maxlength="80" placeholder="e.g. you are fined"></label>${meterRow(`c${i}.yes`, c.yes)}</div>
+      <div><label>If it does not happen, it reads:<input type="text" name="c${i}.noDesc" value="${esc(c.noDesc)}" maxlength="80" placeholder="e.g. no one notices"></label>${meterRow(`c${i}.no`, c.no)}</div>
+    </div>
+  </fieldset>`).join("")}
+  <p>
+    <button class="btn" type="submit">${editing!=null?"Save changes to this rule":"Add this rule to the game"}</button>
+    <button class="btn ghost" type="button" id="clearForm">${editing!=null?"Cancel editing":"Clear the form"}</button>
+  </p>
+  </form>`;
+  document.getElementById('clearForm').onclick = ()=>{ editing=null; tabAddRule(); };
+  document.getElementById('ruleForm').onsubmit = e=>{ e.preventDefault(); saveRuleFromForm(e.target, r); };
+}
+function saveRuleFromForm(form, base){
+  const fd = new FormData(form);
+  const g = k => String(fd.get(k)||"").trim();
+  const num = k => { const v = g(k); return v==="" ? "" : Number(v); };
+  const meters = prefix => { const o={}; MKEYS.forEach(k=>{ const v = Number(form.querySelector(`[data-k="${prefix}.${k}"]`).value); if (v) o[k]=Math.max(-100,Math.min(100,Math.round(v))); }); return o; };
+  const r = {n:Number(g("n")), short:g("short"), rule:g("rule"), claim:g("claim"), ev:g("ev"), conf:g("conf"), on: base.on!==false,
+    title:g("title"), text:g("text"), faiths:fd.getAll("faith"), jobs:fd.getAll("job"),
+    from:Number(g("from"))||1210, to:Number(g("to"))||1260, loc:g("loc")||"any",
+    weight:Math.max(0,Number(g("weight"))||0), max:Math.max(0,Number(g("max"))||0), cd:base.cd||2, force:num("force"),
+    choices:[0,1,2].map(i=>({label:g(`c${i}.label`), always:meters(`c${i}.always`), p:num(`c${i}.p`)===""?"":pct(num(`c${i}.p`)),
+      yesDesc:g(`c${i}.yesDesc`), yes:meters(`c${i}.yes`), noDesc:g(`c${i}.noDesc`), no:meters(`c${i}.no`)}))};
+  const problems = [];
+  if (!Number.isInteger(r.n) || r.n < 6) problems.push("Rule number must be 6 or higher (Rules 1–5 are already yours).");
+  if (CUSTOM.some(x=>x.n===r.n && x.n!==editing)) problems.push(`There is already a Rule ${r.n}.`);
+  if (!r.short) problems.push("Add a short label.");
+  if (!r.rule) problems.push("Write the rule.");
+  if (!r.title || !r.text) problems.push("Give the event a title and a story.");
+  if (!r.faiths.length) problems.push("Check at least one faith.");
+  if (r.from > r.to) problems.push("“From year” must be before “To year”.");
+  if (r.choices.filter(c=>c.label).length < 2) problems.push("Write at least 2 choices.");
+  if (problems.length){ say("⚠ " + problems.join(" ")); devMsg.scrollIntoView({block:"nearest"}); return; }
+  if (editing!=null) CUSTOM = CUSTOM.map(x=>x.n===editing?r:x); else CUSTOM.push(r);
+  CUSTOM.sort((a,b)=>a.n-b.n);
+  editing = null; persist();
+  say(`Rule ${r.n} saved. It is now in the game and in Designer's Notes.`);
+  showTab("myrules");
+}
+
+/* --- Tab 3: My new rules --- */
+function tabMyRules(){
+  if (!CUSTOM.length){ devBody.innerHTML = `<p>You have not added any rules yet. Use the <b>Add a rule</b> tab.</p>`; return; }
+  devBody.innerHTML = `<p class="help">Turn a rule off to test the game without it. “Test this rule” starts a test game where this event happens on the first turn.</p>` +
+    CUSTOM.map(r=>`<div class="card">
+      <h4 style="margin:0">Rule ${r.n}: ${esc(r.short)} ${r.on===false?"<i>(off)</i>":""}</h4>
+      <div class="small">${esc(r.rule)}</div>
+      <div class="small">Event “${esc(r.title)}” · ${r.faiths.map(f=>FAITH[f].name).join(", ")} · ${r.jobs.length?r.jobs.join(", "):"any job"} · ${r.from}–${r.to} · how often: ${r.weight}${r.force?` · always in ${r.force}`:""}</div>
+      <button class="btn sm" type="button" data-act="test" data-n="${r.n}">▶ Test this rule</button>
+      <button class="btn ghost sm" type="button" data-act="edit" data-n="${r.n}">Edit</button>
+      <button class="btn ghost sm" type="button" data-act="toggle" data-n="${r.n}">${r.on===false?"Turn on":"Turn off"}</button>
+      <button class="btn ghost sm" type="button" data-act="del" data-n="${r.n}">Delete</button>
+      <span class="msg" data-confirm="${r.n}"></span>
+    </div>`).join("");
+  devBody.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const n = Number(b.dataset.n), r = CUSTOM.find(x=>x.n===n);
+    if (b.dataset.act==="edit"){ editing = n; showTab("addrule"); }
+    if (b.dataset.act==="toggle"){ r.on = r.on===false; persist(); tabMyRules(); }
+    if (b.dataset.act==="del"){
+      if (b.dataset.sure){ CUSTOM = CUSTOM.filter(x=>x.n!==n); persist(); tabMyRules(); say(`Rule ${n} deleted.`); }
+      else { b.dataset.sure="1"; b.textContent="Click again to delete"; }
+    }
+    if (b.dataset.act==="test"){
+      const faith = r.faiths[0];
+      const job = (r.jobs.find(j=>JOBS[faith].includes(j))) || JOBS[faith][JOBS[faith].length-1];
+      startTest(faith, job, Math.max(1210, Number(r.force)||Number(r.from)||1210), customEvent({...r, on:true}));
+    }
+  });
+}
+
+/* --- Tab 4: Test & save --- */
+function tabSave(){
+  devBody.innerHTML = `
+  <fieldset><legend>Start a test game</legend>
+    <p class="small">Skip childhood and start as any character in any year. Useful for testing rules that start in the 1220s.</p>
+    <div class="row2">
+      <label>Faith<select id="tFaith">${Object.keys(FAITH).map(f=>`<option value="${f}">${FAITH[f].name}</option>`).join("")}</select></label>
+      <label>Job<select id="tJob"></select></label>
+      <label>Start in year<input type="number" id="tYear" value="1220" min="1210" max="1300"></label>
+    </div>
+    <p><button class="btn" id="tGo" type="button">▶ Start test game</button></p>
+  </fieldset>
+  <fieldset><legend>Simulate many games</legend>
+    <p class="small">Plays 300 lives with random choices and reports how long games last. Use it to check that games still take 10–15 minutes (about 20–30 turns).</p>
+    <p><button class="btn ghost" id="simGo" type="button">Run 300 games</button></p>
+    <div id="simOut"></div>
+  </fieldset>
+  <fieldset><legend>Save and share</legend>
+    <p class="small">Your changes are saved in <b>this browser only</b>${localSaved?"":" (nothing saved here yet)"}. To give the changed game to your teacher or classmates, download a new copy of the game with your settings built in.</p>
+    <p><button class="btn" id="dlGame" type="button">⬇ Download the game with these settings</button></p>
+    <p><label><input type="checkbox" id="showDev" ${CFG.showDevButton?"checked":""}> Show the Development mode button to players in the downloaded copy</label>
+      <br><span class="small">If you hide it, you can still open Development mode by adding <b>#dev</b> to the end of the page's address.</span></p>
+    <p><button class="btn ghost" id="dlJson" type="button">⬇ Download settings only (.json)</button>
+       <label class="btn ghost" style="display:inline-block">⬆ Load settings (.json)<input type="file" id="upJson" accept=".json,application/json" hidden></label></p>
+    <p><button class="btn ghost" id="resetAll" type="button">Erase all changes and new rules</button></p>
+  </fieldset>`;
+  const tf = document.getElementById('tFaith'), tj = document.getElementById('tJob');
+  const fillJobs = ()=>{ tj.innerHTML = JOBS[tf.value].map(j=>`<option>${j}</option>`).join(""); };
+  tf.onchange = fillJobs; fillJobs();
+  document.getElementById('tGo').onclick = ()=>startTest(tf.value, tj.value, Number(document.getElementById('tYear').value)||1220, null);
+  document.getElementById('simGo').onclick = runSim;
+  document.getElementById('showDev').onchange = e=>{ CFG.showDevButton = e.target.checked; persist(); updateDevButton(); say("Saved."); };
+  document.getElementById('dlGame').onclick = downloadGame;
+  document.getElementById('dlJson').onclick = ()=>download("palermo-settings.json", JSON.stringify({cfg:CFG, custom:CUSTOM}, null, 2), "application/json");
+  document.getElementById('upJson').onchange = e=>{
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{ try { const d = JSON.parse(rd.result); CFG = mergeCfg(d.cfg); CUSTOM = Array.isArray(d.custom)?d.custom:[]; persist(); updateDevButton(); say("Settings loaded."); }
+      catch(err){ say("⚠ That file is not a settings file from this game."); } };
+    rd.readAsText(f);
+  };
+  const ra = document.getElementById('resetAll');
+  ra.onclick = ()=>{
+    if (!ra.dataset.sure){ ra.dataset.sure="1"; ra.textContent="Click again to erase everything"; return; }
+    CFG = clone(DEFAULTS); CUSTOM = []; try{ localStorage.removeItem(LS_KEY); }catch(e){} localSaved=false;
+    updateDevButton(); tabSave(); say("Everything is back to the original game.");
+  };
+}
+function startTest(faith, job, year, forcedEvent){
+  year = Math.max(1210, Math.min(1300, Math.round(year)));
+  S = newState(faith, "");
+  S.test = true; S.job = job; S.year = year; S.turn = 4 + (year - 1210);
+  S.married = year > 1215;
+  if (forcedEvent) S.pending.push(forcedEvent);
+  closeModal('dev');
+  screenTurn();
+}
+function runSim(){
+  const out = document.getElementById('simOut');
+  out.textContent = "Running…";
+  setTimeout(()=>{
+    const saved = S, turns = [], ages = [];
+    const realScreens = {turn:screenTurn};
+    for (let g=0; g<300; g++){
+      S = newState(["christian","jewish","muslim"][g%3], "");
+      let n = 0;
+      while (!S.dead && n < 150){
+        CUR = chooseEvent(); S.lastId = CUR.id;
+        if (!CUR.forcedNow){ S.count[CUR.id]=(S.count[CUR.id]||0)+1; S.last[CUR.id]=S.year; }
+        CUR.text(); const ch = CUR.choices(); const c = ch[Math.floor(Math.random()*ch.length)];
+        const tmp = []; applyEffects(c.eff, tmp);
+        if (c.odds){ let r=Math.random()*100, pick=c.odds[c.odds.length-1]; for (const o of c.odds){ r-=o.p; if(r<0){pick=o;break;} } applyEffects(pick.eff,tmp); if(pick.fx) pick.fx(); }
+        if (c.fx) c.fx();
+        n++;
+        if (!CUR.forcedNow){
+          if (S.turn>=4 && age()>=CFG.aging.age && CFG.aging.loss) applyEffects([E('health',-CFG.aging.loss)], tmp);
+          if (S.m.health<=0 || Math.random()*100 < deathRisk()){ S.dead = true; break; }
+        }
+        if (!(S.pending.length && S.pending[0].forcedNow)){ S.year += span(); S.turn++; }
+      }
+      turns.push(n); ages.push(age());
+    }
+    S = saved;
+    const sorted = a => a.slice().sort((x,y)=>x-y), med = a => sorted(a)[Math.floor(a.length/2)];
+    const short = turns.filter(t=>t<10).length;
+    out.innerHTML = `<div class="card">Median game: <b>${med(turns)} turns</b> (shortest ${Math.min(...turns)}, longest ${Math.max(...turns)}).
+      Median age at death: <b>${med(ages)}</b>. Games under 10 turns: ${short} of 300.
+      <br><span class="small">At about 30 seconds a turn, 20–30 turns is 10–15 minutes.</span></div>`;
+  }, 30);
+}
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function downloadGame(){
+  const open = '<scr'+'ipt id="baked-settings" type="application/json">', close = '</scr'+'ipt>';
+  const i = PAGE_SOURCE.indexOf(open);
+  if (i < 0){ say("⚠ Could not build the file. Use “Download settings only” instead."); return; }
+  const j = PAGE_SOURCE.indexOf(close, i);
+  const json = JSON.stringify({cfg:CFG, custom:CUSTOM}).replace(/</g, "\\u003c");
+  const html = PAGE_SOURCE.slice(0, i + open.length) + json + PAGE_SOURCE.slice(j);
+  download("palermo-life.html", html, "text/html");
+  say("Downloaded. Anyone who opens that file plays with your settings and new rules.");
+}
+
+updateDevButton();
+screenStart();
+</script>
+</body>
+</html>
