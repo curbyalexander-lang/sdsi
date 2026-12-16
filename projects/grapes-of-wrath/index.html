@@ -1,0 +1,783 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grapes of Wrath Trail</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An Oregon Trail-style survival game based on The Grapes of Wrath. Lead the Joad family from Oklahoma to California along Route 66, managing food, gas, truck health, morale and money. Features branching story choices, work opportunities, interactive family member status cards, random events from the novel, and a sepia dust-bowl visual style.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap">
+<style>
+  /* ── Single-theme: deliberate dust-bowl sepia ── */
+  :root {
+    --bg: #F5E6C8;
+    --bg-grad: linear-gradient(180deg, #F5E6C8 0%, #E8D5B0 50%, #DCC8A0 100%);
+    --fg: #4A3728;
+    --heading: #3A2515;
+    --muted: #8B7355;
+    --muted2: #6B5B45;
+    --muted3: #B8A88A;
+    --border: #C4B8A0;
+    --card: rgba(255,255,255,0.35);
+    --card2: rgba(255,255,255,0.45);
+    --bar-bg: #D4C5A9;
+    --bar-border: #B8A88A;
+    --brown: #8B4513;
+    --brown-dark: #5C2E0A;
+    --brown-mid: #6B5B45;
+    --brown-dark2: #4A3728;
+    --green: #2E7D32;
+    --red: #C62828;
+    --orange: #E65100;
+    --work-bg: #5C6B45;
+    --work-border: #3A4728;
+    --overlay: rgba(58,37,21,0.6);
+    --family-red: #8B2500;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+    font-family: 'Special Elite', serif;
+  }
+  * { box-sizing: border-box; }
+  #app {
+    max-width: 680px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg-grad);
+  }
+  .h { font-family: 'Playfair Display', serif; font-weight: 900; }
+  .btn {
+    font-family: 'Special Elite', serif;
+    background: var(--brown);
+    color: var(--bg);
+    border: 2px solid var(--brown-dark);
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    letter-spacing: 1px;
+  }
+  .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .btn-s {
+    font-family: 'Special Elite', serif;
+    background: var(--brown-mid);
+    color: var(--bg);
+    border: 1px solid var(--brown-dark2);
+    padding: 8px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .btn-s:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .center-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 100vh; padding: 30px; text-align: center;
+  }
+  .progress-wrap { margin-bottom: 5px; }
+  .progress-label {
+    display: flex; justify-content: space-between; font-size: 10px;
+    color: var(--muted); margin-bottom: 1px;
+  }
+  .progress-track {
+    height: 8px; background: var(--bar-bg); border-radius: 2px;
+    overflow: hidden; border: 1px solid var(--bar-border);
+  }
+  .progress-fill {
+    height: 100%; border-radius: 2px; transition: width 0.5s ease;
+  }
+  .family-btn {
+    font-size: 10px; padding: 3px 7px; border-radius: 3px; cursor: pointer;
+    font-family: 'Special Elite', serif; transition: all 0.15s; display: inline-flex;
+    align-items: center; gap: 3px;
+  }
+  .modal-overlay {
+    position: fixed; inset: 0; background: var(--overlay); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-card {
+    background: linear-gradient(180deg, #F5E6C8, #E8D5B0);
+    border: 2px solid var(--muted); border-radius: 6px; padding: 22px;
+    max-width: 320px; width: 100%; position: relative;
+    box-shadow: 0 8px 32px rgba(58,37,21,0.3);
+  }
+  .modal-close {
+    position: absolute; top: 8px; right: 12px; background: none;
+    border: none; font-size: 20px; color: var(--muted); cursor: pointer;
+    font-family: 'Special Elite', serif;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.3); border: 1px solid var(--border);
+    border-radius: 3px; padding: 5px 8px;
+  }
+  .stat-label {
+    font-size: 8px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; font-family: 'Special Elite', serif;
+  }
+  .stat-val {
+    font-size: 15px; font-family: 'Playfair Display', serif;
+    font-weight: 900; color: var(--heading);
+  }
+  .log-box {
+    margin: 5px 14px 12px; padding: 8px; background: rgba(0,0,0,0.04);
+    border: 1px solid var(--border); border-radius: 3px; max-height: 90px;
+    overflow-y: auto; font-size: 10px; line-height: 1.6; color: var(--muted2);
+  }
+</style>
+
+<div id="app"></div>
+
+<script>
+(function() {
+"use strict";
+
+// ── DATA ──
+const LOCATIONS = [
+  { name: "Sallisaw, Oklahoma", mile: 0, desc: "The Joad homestead. The bank has taken the land. Time to load up the Hudson Super Six and head west.", hasStore: true, hasWork: false },
+  { name: "Oklahoma City", mile: 180, desc: "The capital city. Route 66 stretches ahead like a dusty ribbon. Other families are heading west too.", hasStore: true, hasWork: true },
+  { name: "Amarillo, Texas", mile: 440, desc: "The Texas Panhandle. Flat land stretches to the horizon. The wind carries dust and broken dreams.", hasStore: true, hasWork: true },
+  { name: "Tucumcari, New Mexico", mile: 620, desc: "A small town on Route 66. Handbills promising work in California are posted everywhere.", hasStore: true, hasWork: true },
+  { name: "Albuquerque, New Mexico", mile: 800, desc: "The Rio Grande valley. A brief respite from the endless plains. Granma is looking weaker.", hasStore: true, hasWork: true },
+  { name: "Gallup, New Mexico", mile: 940, desc: "Near the Arizona border. The landscape grows harsh and beautiful. The truck groans under its load.", hasStore: true, hasWork: true },
+  { name: "Flagstaff, Arizona", mile: 1100, desc: "Pine forests at elevation. A welcome change from the desert. But California still lies ahead.", hasStore: true, hasWork: true },
+  { name: "Needles, California", mile: 1300, desc: "The California border. The desert crossing awaits — the most dangerous stretch of the journey.", hasStore: true, hasWork: true },
+  { name: "Barstow, California", mile: 1450, desc: "Through the Mojave. Agricultural inspection stations ahead. They don't want Okies here.", hasStore: true, hasWork: true },
+  { name: "Weedpatch, California", mile: 1600, desc: "The government camp. You've made it to the promised land — but the promise may be hollow.", hasStore: false, hasWork: false }
+];
+
+const FAMILY_INIT = [
+  { id: "tom", name: "Tom Joad", role: "Son (paroled)", health: 100, strength: 9, skill: "labor", trait: "Determined and hot-tempered. On parole from McAlester. The family’s backbone.", statusNote: "Strong and able" },
+  { id: "ma", name: "Ma Joad", role: "Mother", health: 100, strength: 7, skill: "cooking", trait: "The citadel of the family. She holds everyone together through sheer will.", statusNote: "Strong and steady" },
+  { id: "pa", name: "Pa Joad", role: "Father", health: 100, strength: 8, skill: "labor", trait: "A tenant farmer without a tenant. Losing the land broke something in him.", statusNote: "Weary but able" },
+  { id: "rosasharn", name: "Rose of Sharon", role: "Daughter (pregnant)", health: 90, strength: 4, skill: "cooking", trait: "Pregnant and dreaming of a life in the city. Her husband Connie came along — for now.", statusNote: "Expecting, needs rest" },
+  { id: "grampa", name: "Grampa Joad", role: "Grandfather", health: 50, strength: 2, skill: "none", trait: "Didn’t want to leave. Had to be dosed with medicine to get in the truck. His spirit is in the Oklahoma dirt.", statusNote: "Frail and confused" },
+  { id: "granma", name: "Granma Joad", role: "Grandmother", health: 45, strength: 2, skill: "none", trait: "Deeply religious and fading. She calls out for Grampa in the night.", statusNote: "Weak, needs care" },
+  { id: "al", name: "Al Joad", role: "Son (mechanic)", health: 100, strength: 8, skill: "mechanic", trait: "Sixteen, proud of his knowledge of engines. The truck’s survival depends on him.", statusNote: "Energetic, focused on the truck" },
+  { id: "casy", name: "Jim Casy", role: "Preacher", health: 95, strength: 6, skill: "labor", trait: "Former preacher who lost the spirit but not the soul. Searching for a new kind of holy.", statusNote: "Thoughtful, restless" },
+];
+
+const WORK_OPPORTUNITIES = [
+  { id: "cotton", name: "Pick Cotton", desc: "A farmer needs hands for a day. Backbreaking work under the sun.", pay: 4, foodCost: 2, healthCost: 5, moraleCost: -3, minWorkers: 2, skill: "labor" },
+  { id: "ditch", name: "Dig Ditches", desc: "The county is hiring ditch diggers. A dollar a day if you’re lucky.", pay: 3, foodCost: 2, healthCost: 8, moraleCost: -5, minWorkers: 2, skill: "labor" },
+  { id: "cook", name: "Cook for a Camp", desc: "A roadside camp needs someone to cook for 30 families. They’ll pay in food and a little cash.", pay: 2, foodCost: 0, foodGain: 4, healthCost: 2, moraleCost: 5, minWorkers: 1, skill: "cooking" },
+  { id: "fix_cars", name: "Fix Cars", desc: "Other migrants need mechanical help. Al can charge for his skill.", pay: 5, foodCost: 1, healthCost: 3, moraleCost: 3, minWorkers: 1, skill: "mechanic", truckBonus: 5 },
+  { id: "fruit", name: "Pick Fruit", desc: "An orchard owner needs pickers. ‘Five cents a box. Take it or leave it.’", pay: 5, foodCost: 2, healthCost: 6, moraleCost: -2, minWorkers: 3, skill: "labor" },
+  { id: "wash", name: "Laundry & Odd Jobs", desc: "Ma and Rose of Sharon take in washing from a motor court. Honest work for honest pay.", pay: 2, foodCost: 1, healthCost: 2, moraleCost: 2, minWorkers: 1, skill: "cooking" },
+  { id: "road_crew", name: "Road Crew", desc: "A highway crew needs extra hands to lay gravel. Dangerous but pays well.", pay: 6, foodCost: 3, healthCost: 10, moraleCost: -4, minWorkers: 3, skill: "labor" },
+  { id: "sell_belongings", name: "Sell Belongings", desc: "Pawn some of the family’s remaining possessions. Each sale cuts deeper.", pay: 4, foodCost: 0, healthCost: 0, moraleCost: -12, minWorkers: 0, skill: "none" },
+];
+
+const CHOICE_EVENTS = [
+  { id:"hooverville_fight", title:"Trouble in the Hooverville", text:"A deputy is harassing a migrant woman. Her husband tries to intervene and the deputy draws his gun. Tom’s fists are clenching.", minMile:300, maxMile:1200, optionA:{label:"Tom steps in",desc:"Tom knocks the deputy down. It’s the right thing — but there will be consequences.",effects:{morale:12,tomHealth:-10},risk:{chance:0.3,text:"Word spreads about Tom. A warrant may follow him to California."}}, optionB:{label:"Keep your heads down",desc:"The family looks away. Self-preservation. But it eats at the soul.",effects:{morale:-15}} },
+  { id:"share_food", title:"Hungry Children", text:"At a roadside camp, a woman sits with two gaunt children. They stare at the Joads’ pot of stew with hollow eyes. There’s barely enough for your own family.", minMile:100, maxMile:1500, optionA:{label:"Share the stew",desc:"Ma ladles out stew for the children. ‘I can’t help it,’ she says. ‘I can’t see ’em hungry.’",effects:{food:-4,morale:15}}, optionB:{label:"Save it for your family",desc:"You keep the food. The children watch you eat. No one speaks for a long time.",effects:{morale:-10}} },
+  { id:"connie_leaves", title:"Connie Wants to Leave", text:"Rose of Sharon’s husband Connie has been talking about going back. ‘I coulda studied tractors,’ he mutters. He’s standing at the edge of camp, looking east.", minMile:400, maxMile:900, once:true, optionA:{label:"Let him go",desc:"Some men aren’t made for this road. Connie walks east into the darkness. Rose of Sharon weeps.",effects:{morale:-10,rosasharnHealth:-15}}, optionB:{label:"Tom talks to him",desc:"Tom takes Connie aside. ‘You got a baby comin. You think running helps?’",effects:{morale:-5},risk:{chance:0.5,text:"Connie stays — for now. But his eyes are still looking east."}} },
+  { id:"sell_or_fix", title:"The Truck Needs Major Repair", text:"The connecting rod is shot. A garage owner offers $50 for the truck as scrap. Al thinks he can fix it, but it’ll take parts and a full day.", minMile:400, maxMile:1300, truckHealthMax:35, optionA:{label:"Al fixes the truck",desc:"Al spends a day under the hood. If it works, the family rolls on.",effects:{money:-4},risk:{chance:0.7,text:"Al wipes his hands. ‘She’ll run.’ The Hudson coughs to life.",truckBonus:25},riskFail:{text:"Al can’t get it running. Hours wasted and parts burned. But he won’t give up — he tries again.",effects:{truckHealth:5}}}, optionB:{label:"Sell and walk",desc:"The money helps, but now you’re on foot. Progress will be much slower.",effects:{money:20,truckHealth:-999,morale:-20}} },
+  { id:"scab_work", title:"A Man Offers Work", text:"A contractor in a fine car pulls up. ‘Need pickers at Hooper ranch. Dollar fifty a day.’ A migrant whispers: ‘That’s scab wages. There’s a strike on.’", minMile:800, maxMile:1500, optionA:{label:"Take the scab work",desc:"The family is hungry. Principles don’t fill bellies. But other migrants glare.",effects:{money:8,food:3,morale:-12}}, optionB:{label:"Honor the strike",desc:"The family goes hungry another day. But Tom thinks of Casy’s words about one big soul.",effects:{morale:10,food:-3}} },
+  { id:"river_crossing", title:"Flooded Road", text:"Heavy rains have flooded a low section of Route 66. The water is muddy and rising. Another family turned back. You could wait, or risk the crossing.", minMile:200, maxMile:1200, optionA:{label:"Risk the crossing",desc:"Gun it through the flood. The Hudson roars into the brown water...",effects:{},risk:{chance:0.5,text:"The truck lurches and groans but makes it through! Soaked but moving.",milesBonus:40},riskFail:{text:"Water floods the engine. It takes hours to dry out. Parts are damaged.",effects:{truckHealth:-20,food:-2}}}, optionB:{label:"Wait it out",desc:"The family camps by the road and waits for the water to recede. A day lost, but safe.",effects:{food:-2}} },
+  { id:"government_camp", title:"Government Camp or Hooverville", text:"A sign points two ways: a federal government camp with sanitation and rules, or a free Hooverville by the creek with no one telling you what to do.", minMile:600, maxMile:1400, optionA:{label:"Government camp",desc:"Clean water, toilets, and dignity. But there are committees and rules. And the growers don’t like it.",effects:{morale:18,food:2},memberHeal:8}, optionB:{label:"Hooverville",desc:"Freedom and squalor. No one bosses you. But disease and deputies are constant threats.",effects:{morale:-5},risk:{chance:0.4,text:"Deputies raid the camp in the night. ‘Move on, Okies.’ They burn the shelters.",effects:{morale:-15}}} },
+  { id:"rosasharn_sick", title:"Rose of Sharon Is Unwell", text:"Rose of Sharon has a fever and can’t keep food down. A woman at camp says she needs a doctor, but the nearest one charges $2 and is off the route.", minMile:500, maxMile:1400, requiresMember:"rosasharn", optionA:{label:"See the doctor",desc:"Ma insists. ‘She’s carryin’ a baby. We ain’t losing her too.’",effects:{money:-3},memberHealTarget:"rosasharn",memberHealAmt:25}, optionB:{label:"Ma tends to her",desc:"Ma brews willow bark tea and keeps Rose of Sharon cool with wet cloths.",effects:{},risk:{chance:0.4,text:"Ma’s care pulls her through. Rose of Sharon’s color returns by morning.",memberHealTarget:"rosasharn",memberHealAmt:15},riskFail:{text:"The fever gets worse before it gets better. Rose of Sharon is weakened.",effects:{rosasharnHealth:-20}}} },
+  { id:"hitchhiker", title:"A Man on the Road", text:"A thin man stands by the road with a cardboard suitcase. He raises a hand. The truck is already overloaded. But his eyes are desperate.", minMile:100, maxMile:1000, optionA:{label:"Pick him up",desc:"He climbs in back. Says he’s a carpenter headed to Bakersfield.",effects:{food:-1,morale:8},risk:{chance:0.6,text:"The hitchhiker helps with camp chores and shares news from the road ahead.",foodBonus:2,moneyBonus:1}}, optionB:{label:"Drive on",desc:"There’s no room. Tom waves apologetically as the Hudson rolls past.",effects:{morale:-5}} },
+  { id:"pawn_tools", title:"A Pawnbroker’s Offer", text:"A pawnbroker eyes Pa’s tools — the ones he used to farm back home. ‘I’ll give you $8 for the lot.’ Those tools are all that’s left of the old life.", minMile:200, maxMile:1100, once:true, optionA:{label:"Sell the tools",desc:"Pa’s hands shake as he hands them over. ‘Ain’t gonna farm no more anyway,’ he says.",effects:{money:8,morale:-15}}, optionB:{label:"Keep them",desc:"Pa clutches the tool bag. ‘A man without tools ain’t a man.’ The money would’ve helped.",effects:{morale:5}} },
+];
+
+const EVENTS = [
+  { type:"dust_storm", title:"Dust Storm!", text:"A wall of dust rolls across the plains. The family huddles in the truck as visibility drops to nothing.", effects:{food:-2,truckHealth:-8,morale:-10}, minMile:0, maxMile:600 },
+  { type:"flat_tire", title:"Flat Tire", text:"The overloaded Hudson blows a tire on the rough road. Al crawls underneath to patch it.", effects:{money:-3,truckHealth:-5}, minMile:0, maxMile:1600 },
+  { type:"price_gouging", title:"Price Gouging", text:"A roadside gas station charges double. ‘You Okies can pay or walk,’ says the owner.", effects:{money:-8,morale:-8}, minMile:100, maxMile:1400 },
+  { type:"kind_stranger", title:"A Kind Stranger", text:"A fellow migrant shares food and water. ‘We’re all in this together,’ he says quietly.", effects:{food:3,morale:12}, minMile:0, maxMile:1600 },
+  { type:"breakdown", title:"Engine Trouble", text:"The truck’s connecting rod bearing burns out. Al and Tom search a junkyard for parts.", effects:{money:-5,truckHealth:-15}, minMile:200, maxMile:1400 },
+  { type:"police", title:"Police Harassment", text:"‘Keep moving, Okies. We don’t want your kind here.’ The deputy’s hand rests on his gun.", effects:{morale:-15}, minMile:400, maxMile:1600 },
+  { type:"camp_community", title:"Roadside Camp", text:"You find a Hooverville along the river. Families share stories and what little food they have.", effects:{morale:8,food:1}, minMile:100, maxMile:1400 },
+  { type:"rain", title:"Heavy Rain", text:"Rain turns the road to mud. The truck slides and fishtails. Progress slows to a crawl.", effects:{truckHealth:-6}, minMile:0, maxMile:1600 },
+  { type:"heat", title:"Desert Heat", text:"The Mojave sun is merciless. The radiator boils over. Water is dangerously low.", effects:{food:-3,truckHealth:-10,morale:-12}, minMile:1200, maxMile:1500 },
+  { type:"handbill", title:"Handbills", text:"More handbills promising 800 pickers needed. ‘They print 5000 of these,’ mutters a man. ‘Drives wages down.’", effects:{morale:-8}, minMile:300, maxMile:1200 },
+  { type:"mechanic_help", title:"Friendly Mechanic", text:"A one-eyed junkyard worker helps Al fix the truck for cheap. ‘Wish I could go with you,’ he says.", effects:{truckHealth:15,money:-2}, minMile:200, maxMile:1200 },
+  { type:"theft", title:"Theft in the Night", text:"Someone stole food and a blanket from the truck while the family slept.", effects:{food:-4,morale:-10}, minMile:100, maxMile:1500 },
+  { type:"good_road", title:"Good Road Ahead", text:"A smooth stretch of Route 66. The truck hums along and spirits lift as miles pass quickly.", effects:{morale:8}, minMile:0, maxMile:1600 },
+  { type:"dog", title:"A Dog on the Road", text:"The family dog runs into the road and is struck by a passing car. The children weep.", effects:{morale:-15}, minMile:0, maxMile:400, once:true },
+  { type:"casy_speech", title:"Casy Speaks", text:"‘Maybe all men got one big soul where everybody’s a part.’ Casy’s words bring a strange comfort.", effects:{morale:10}, minMile:0, maxMile:1600, requiresMember:"casy" },
+  { type:"inspection", title:"Agricultural Inspection", text:"California border agents search the truck. ‘Any produce? Any plants?’ They eye the family with suspicion.", effects:{morale:-5,food:-2}, minMile:1250, maxMile:1400 },
+  { type:"water_found", title:"River Camp", text:"A clear stream near the road. The family bathes, fills water jugs, and rests in the shade of cottonwoods.", effects:{morale:15,food:1}, minMile:0, maxMile:1300 },
+  { type:"truck_overheats", title:"Radiator Boils Over", text:"Steam erupts from the hood. The family waits by the roadside while the engine cools.", effects:{truckHealth:-8}, minMile:600, maxMile:1500 },
+];
+
+const FAMILY_EVENTS = [
+  { memberId:"grampa", minMile:100, maxMile:300, title:"Grampa Has Passed", text:"Grampa Joad has died. He couldn’t leave Oklahoma — not really. His heart gave out on the road. The family buries him by the roadside with a note in a jar.", morale:-20 },
+  { memberId:"granma", minMile:700, maxMile:1100, title:"Granma Has Passed", text:"Granma Joad has died in the night. Ma lay beside her through the desert crossing, keeping it secret so the family wouldn’t stop. She carried that weight alone.", morale:-18 },
+  { memberId:"casy", minMile:900, maxMile:1400, title:"Casy Is Arrested", text:"Jim Casy steps forward to take the blame when a deputy attacks a migrant. ‘Somebody got to take the blame,’ he says. They drag him away.", morale:-15 },
+];
+
+const STORE_ITEMS = [
+  { id:"food", name:"Provisions", desc:"Flour, beans, salt pork", cost:3, effect:{food:5} },
+  { id:"gas", name:"Gasoline", desc:"5 gallons for the Hudson", cost:2, effect:{gas:5} },
+  { id:"parts", name:"Truck Parts", desc:"Belts, hoses, bearings", cost:5, effect:{truckHealth:20} },
+  { id:"medicine", name:"Medicine", desc:"Aspirin and liniment", cost:4, effect:{familyHealth:15} },
+];
+
+const PACE_OPTIONS = [
+  { id:"steady", name:"Steady", miles:60, gasUse:3, foodUse:2, desc:"40 mi/day — conserve the truck" },
+  { id:"normal", name:"Normal", miles:100, gasUse:5, foodUse:3, desc:"70 mi/day — a fair pace" },
+  { id:"grueling", name:"Grueling", miles:150, gasUse:7, foodUse:4, desc:"100 mi/day — hard on everyone" },
+];
+
+// ── STATE ──
+let S = {};
+function initState() {
+  S = {
+    screen: "title", day: 1, mile: 0, money: 40, food: 30, gas: 25,
+    truckHealth: 100, morale: 75, pace: "normal",
+    family: FAMILY_INIT.map(f => ({...f})),
+    eventLog: [], locationIndex: 0, gameOver: null,
+    currentEvent: null, currentChoice: null,
+    usedOnce: new Set(), usedChoices: new Set(),
+    triggeredFamilyEvents: new Set(),
+    selectedMember: null, workedToday: false,
+    animateTruck: false,
+  };
+}
+initState();
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function addLog(msg) {
+  S.eventLog.push({ day: S.day, text: msg });
+  if (S.eventLog.length > 40) S.eventLog = S.eventLog.slice(-40);
+}
+
+function getRandomEvent() {
+  const m = S.mile;
+  const avail = EVENTS.filter(e => {
+    if (m < e.minMile || m > e.maxMile) return false;
+    if (e.once && S.usedOnce.has(e.type)) return false;
+    if (e.requiresMember && !S.family.find(f => f.id === e.requiresMember && f.health > 0)) return false;
+    return true;
+  });
+  if (!avail.length || Math.random() > 0.5) return null;
+  return avail[Math.floor(Math.random() * avail.length)];
+}
+
+function getChoiceEvent() {
+  const m = S.mile;
+  const avail = CHOICE_EVENTS.filter(e => {
+    if (m < e.minMile || m > e.maxMile) return false;
+    if (e.once && S.usedChoices.has(e.id)) return false;
+    if (S.usedChoices.has(e.id)) return false;
+    if (e.requiresMember && !S.family.find(f => f.id === e.requiresMember && f.health > 0)) return false;
+    if (e.truckHealthMax && S.truckHealth > e.truckHealthMax) return false;
+    return true;
+  });
+  if (!avail.length || Math.random() > 0.35) return null;
+  return avail[Math.floor(Math.random() * avail.length)];
+}
+
+function checkFamilyEvent() {
+  const m = S.mile;
+  for (const fe of FAMILY_EVENTS) {
+    if (S.triggeredFamilyEvents.has(fe.memberId)) continue;
+    if (m < fe.minMile || m > fe.maxMile) continue;
+    const member = S.family.find(f => f.id === fe.memberId && f.health > 0);
+    if (!member) continue;
+    const chance = (m - fe.minMile) / (fe.maxMile - fe.minMile);
+    if (Math.random() < chance * 0.4) return fe;
+  }
+  return null;
+}
+
+function checkGameOver() {
+  if (S.mile >= 1600) return "win";
+  if (S.food <= 0 && S.mile < 1600) return "starvation";
+  if (S.gas <= 0 && S.truckHealth > 0 && S.mile < 1600) return "no_gas";
+  if (S.truckHealth <= 0) return "breakdown";
+  if (S.morale <= 0) return "despair";
+  const alive = S.family.filter(f => f.health > 0);
+  if (!alive.find(f => f.id === "tom") && !alive.find(f => f.id === "ma")) return "family_lost";
+  return null;
+}
+
+function applyMemberEffects(effects) {
+  if (effects.tomHealth) S.family = S.family.map(f => f.id === "tom" && f.health > 0 ? {...f, health: clamp(f.health + effects.tomHealth, 0, 100)} : f);
+  if (effects.rosasharnHealth) S.family = S.family.map(f => f.id === "rosasharn" && f.health > 0 ? {...f, health: clamp(f.health + effects.rosasharnHealth, 0, 100)} : f);
+}
+
+// ── ACTIONS ──
+function travel() {
+  const p = PACE_OPTIONS.find(po => po.id === S.pace);
+  const newMile = Math.min(1600, S.mile + p.miles);
+  S.food -= p.foodUse;
+  S.gas -= p.gasUse;
+  S.truckHealth -= S.pace === "grueling" ? 5 : S.pace === "steady" ? 1 : 2;
+  S.morale += S.pace === "grueling" ? -5 : S.pace === "steady" ? 2 : 0;
+  S.workedToday = false;
+
+  let newLocIdx = S.locationIndex;
+  for (let i = S.locationIndex + 1; i < LOCATIONS.length; i++) { if (newMile >= LOCATIONS[i].mile) newLocIdx = i; }
+
+  if (S.pace === "grueling") S.family = S.family.map(f => f.health > 0 ? {...f, health: Math.max(0, f.health - 3), statusNote: f.health - 3 < 30 ? "Exhausted" : f.statusNote} : f);
+  if (S.food <= 3) S.family = S.family.map(f => f.health > 0 ? {...f, health: Math.max(0, f.health - 4), statusNote: "Hungry"} : f);
+
+  S.mile = newMile;
+  S.day++;
+
+  // Choice event?
+  const choiceEvt = getChoiceEvent();
+  if (choiceEvt) {
+    S.food = clamp(S.food, 0, 50); S.gas = clamp(S.gas, 0, 40);
+    S.truckHealth = clamp(S.truckHealth, 0, 100); S.morale = clamp(S.morale, 0, 100);
+    S.locationIndex = newLocIdx;
+    S.currentChoice = {...choiceEvt, pending: true};
+    render(); return;
+  }
+
+  // Random event
+  const evt = getRandomEvent();
+  if (evt) {
+    if (evt.effects.food) S.food += evt.effects.food;
+    if (evt.effects.money) S.money += evt.effects.money;
+    if (evt.effects.gas) S.gas += evt.effects.gas;
+    if (evt.effects.truckHealth) S.truckHealth += evt.effects.truckHealth;
+    if (evt.effects.morale) S.morale += evt.effects.morale;
+    if (evt.once) S.usedOnce.add(evt.type);
+    S.currentEvent = evt;
+    addLog(evt.title);
+  }
+
+  // Family event
+  if (!evt) {
+    const fe = checkFamilyEvent();
+    if (fe) {
+      S.family = S.family.map(f => f.id === fe.memberId ? {...f, health: 0, statusNote: f.id === "casy" ? "Arrested" : "Passed away"} : f);
+      S.morale += fe.morale;
+      S.triggeredFamilyEvents.add(fe.memberId);
+      S.currentEvent = { title: fe.title, text: fe.text, type: "family", effects: {} };
+      addLog("⚰ " + fe.title);
+    } else if (newLocIdx > S.locationIndex) {
+      addLog("Arrived at " + LOCATIONS[newLocIdx].name);
+    }
+  }
+
+  S.food = clamp(S.food, 0, 50); S.gas = clamp(S.gas, 0, 40);
+  S.truckHealth = clamp(S.truckHealth, 0, 100); S.morale = clamp(S.morale, 0, 100);
+  S.money = Math.max(0, S.money);
+  S.locationIndex = newLocIdx;
+
+  const result = checkGameOver();
+  if (result) S.gameOver = result;
+  render();
+}
+
+function handleChoiceSelect(option, choiceEvt) {
+  S.food += option.effects.food || 0;
+  S.gas += option.effects.gas || 0;
+  S.truckHealth += option.effects.truckHealth || 0;
+  S.morale += option.effects.morale || 0;
+  S.money += option.effects.money || 0;
+  applyMemberEffects(option.effects);
+  let resultText = option.desc;
+
+  if (option.memberHeal) S.family = S.family.map(f => f.health > 0 ? {...f, health: clamp(f.health + option.memberHeal, 0, 100)} : f);
+  if (option.memberHealTarget) S.family = S.family.map(f => f.id === option.memberHealTarget && f.health > 0 ? {...f, health: clamp(f.health + (option.memberHealAmt || 0), 0, 100), statusNote: "Recovering"} : f);
+
+  if (option.risk) {
+    if (Math.random() < option.risk.chance) {
+      resultText += "\n\n" + option.risk.text;
+      if (option.risk.effects) { S.food += option.risk.effects.food || 0; S.gas += option.risk.effects.gas || 0; S.truckHealth += option.risk.effects.truckHealth || 0; S.morale += option.risk.effects.morale || 0; S.money += option.risk.effects.money || 0; applyMemberEffects(option.risk.effects); }
+      if (option.risk.truckBonus) S.truckHealth += option.risk.truckBonus;
+      if (option.risk.milesBonus) S.mile = Math.min(1600, S.mile + option.risk.milesBonus);
+      if (option.risk.foodBonus) S.food += option.risk.foodBonus;
+      if (option.risk.moneyBonus) S.money += option.risk.moneyBonus;
+      if (option.risk.memberHealTarget) S.family = S.family.map(f => f.id === option.risk.memberHealTarget && f.health > 0 ? {...f, health: clamp(f.health + (option.risk.memberHealAmt || 0), 0, 100), statusNote: "Recovering"} : f);
+    } else if (option.riskFail) {
+      resultText += "\n\n" + option.riskFail.text;
+      if (option.riskFail.effects) { S.food += option.riskFail.effects.food || 0; S.gas += option.riskFail.effects.gas || 0; S.truckHealth += option.riskFail.effects.truckHealth || 0; S.morale += option.riskFail.effects.morale || 0; S.money += option.riskFail.effects.money || 0; applyMemberEffects(option.riskFail.effects); }
+    }
+  }
+
+  S.food = clamp(S.food, 0, 50); S.gas = clamp(S.gas, 0, 40);
+  S.truckHealth = clamp(S.truckHealth, 0, 100); S.morale = clamp(S.morale, 0, 100);
+  S.money = Math.max(0, S.money);
+  S.usedChoices.add(choiceEvt.id);
+  addLog(choiceEvt.title + ": " + option.label);
+  S.currentChoice = {...choiceEvt, resultText, pending: false};
+  const result = checkGameOver();
+  if (result) setTimeout(() => { S.gameOver = result; render(); }, 1500);
+  render();
+}
+
+function doWork(work) {
+  const alive = S.family.filter(f => f.health > 0);
+  const workers = alive.filter(f => f.skill === work.skill || work.skill === "none" || (work.skill === "labor" && f.strength >= 6));
+  if (workers.length < work.minWorkers) return;
+
+  S.food = clamp(S.food - work.foodCost + (work.foodGain || 0), 0, 50);
+  S.morale = clamp(S.morale + work.moraleCost, 0, 100);
+  S.truckHealth = clamp(S.truckHealth + (work.truckBonus || 0), 0, 100);
+  S.family = S.family.map(f => {
+    if (f.health <= 0) return f;
+    if (workers.find(w => w.id === f.id)) return {...f, health: clamp(f.health - work.healthCost, 1, 100), statusNote: "Tired from work"};
+    return f;
+  });
+  S.money += work.pay;
+  S.workedToday = true;
+  addLog("Worked: " + work.name + " — earned $" + work.pay);
+  render();
+}
+
+function buyItem(item) {
+  if (S.money < item.cost) return;
+  S.money -= item.cost;
+  if (item.effect.food) S.food = Math.min(50, S.food + item.effect.food);
+  if (item.effect.gas) S.gas = Math.min(40, S.gas + item.effect.gas);
+  if (item.effect.truckHealth) S.truckHealth = Math.min(100, S.truckHealth + item.effect.truckHealth);
+  if (item.effect.familyHealth) S.family = S.family.map(f => f.health > 0 ? {...f, health: Math.min(100, f.health + item.effect.familyHealth), statusNote: "Medicated"} : f);
+  addLog("Bought " + item.name + " — $" + item.cost);
+  render();
+}
+
+// ── RENDERING HELPERS ──
+function truckSVG(bounce) {
+  return `<svg width="56" height="28" viewBox="0 0 80 40" style="transform:${bounce ? "translateY(-2px)" : "none"};transition:transform 0.3s;flex-shrink:0">
+    <rect x="5" y="12" width="50" height="20" rx="2" fill="#8B7355" stroke="#5C4A32" stroke-width="1.5"/>
+    <rect x="55" y="8" width="22" height="24" rx="2" fill="#6B5B45" stroke="#5C4A32" stroke-width="1.5"/>
+    <rect x="58" y="11" width="8" height="8" rx="1" fill="#C4B8A0" opacity="0.6"/>
+    <rect x="68" y="11" width="6" height="8" rx="1" fill="#C4B8A0" opacity="0.6"/>
+    <circle cx="18" cy="35" r="5" fill="#3A3A3A" stroke="#222" stroke-width="1"/><circle cx="18" cy="35" r="2" fill="#666"/>
+    <circle cx="62" cy="35" r="5" fill="#3A3A3A" stroke="#222" stroke-width="1"/><circle cx="62" cy="35" r="2" fill="#666"/>
+  </svg>`;
+}
+
+function progressBar(value, max, color, label, icon) {
+  const pct = clamp((value / max) * 100, 0, 100);
+  return `<div class="progress-wrap">
+    <div class="progress-label"><span>${icon} ${label}</span><span>${Math.round(value)}/${max}</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+  </div>`;
+}
+
+function routeMap() {
+  const pct = (S.mile / 1600) * 100;
+  let marks = "";
+  LOCATIONS.forEach((loc, i) => {
+    const lp = (loc.mile / 1600) * 100;
+    const c = (i === 0 || i === LOCATIONS.length - 1) ? "#8B4513" : "#C4B8A0";
+    marks += `<div style="position:absolute;left:${lp}%;top:0;bottom:0;width:1.5px;background:${c};z-index:1"></div>`;
+  });
+  return `<div style="padding:4px 0"><div style="position:relative;height:22px;background:#D4C5A9;border-radius:3px;border:1px solid #B8A88A">
+    ${marks}
+    <div style="position:absolute;top:50%;left:0;right:0;height:5px;transform:translateY(-50%);background:#B8A88A;border-radius:3px">
+      <div style="height:100%;width:${pct}%;background:#8B4513;border-radius:3px;transition:width 0.8s ease"></div>
+    </div>
+    <div style="position:absolute;left:${pct}%;top:50%;transform:translate(-50%,-50%);font-size:13px;z-index:5">🚛</div>
+  </div></div>`;
+}
+
+// ── RENDER ──
+const app = document.getElementById("app");
+
+function render() {
+  // TITLE
+  if (S.screen === "title") {
+    app.innerHTML = `<div class="center-screen">
+      <div style="margin-bottom:16px;opacity:0.4;font-size:10px;letter-spacing:6px;text-transform:uppercase">─── A Game of Survival ───</div>
+      <h1 class="h" style="font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 6px 0;color:var(--heading)">THE GRAPES<br/>OF WRATH</h1>
+      <div style="font-size:clamp(13px,3vw,17px);color:var(--muted);margin-bottom:20px;letter-spacing:3px;text-transform:uppercase">Trail to California</div>
+      ${truckSVG(false)}
+      <div style="max-width:380px;font-size:12px;line-height:1.7;color:var(--muted2);margin:16px 0;font-style:italic">
+        The year is 1936. The banks have taken your land. The dust has taken everything else. Load the family onto the Hudson and follow Route 66 to California — where they say there’s work, and oranges grow on every tree.
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:16px;padding:6px 14px;border:1px solid var(--border);border-radius:3px;background:var(--card)">
+        <strong>Sallisaw, OK → Weedpatch, CA</strong> · 1,600 miles · 8 souls
+      </div>
+      <button class="btn" style="font-size:18px;padding:14px 40px" onclick="startGame()">HEAD WEST</button>
+      <div style="margin-top:16px;font-size:9px;color:var(--muted3);letter-spacing:2px;text-transform:uppercase">Based on the novel by John Steinbeck</div>
+    </div>`;
+    return;
+  }
+
+  // GAME OVER
+  if (S.gameOver) {
+    const E = {
+      win: { t:"You’ve Reached California", x:"The Joads arrive at the Weedpatch government camp. The journey is over, but the struggle is just beginning. But Ma says: ‘We’re the people — we go on.’", i:"🍇" },
+      starvation: { t:"The Family Starves", x:"With no food left and miles of empty road ahead, the Joads can go no further.", i:"💀" },
+      no_gas: { t:"Stranded", x:"The Hudson sputters and dies. No gas, no money, nowhere to go.", i:"⛽" },
+      breakdown: { t:"The Truck Gives Out", x:"The old Hudson has finally died.", i:"🔧" },
+      despair: { t:"The Spirit Breaks", x:"The weight of it all has broken the family’s will.", i:"💔" },
+      family_lost: { t:"Family Falls Apart", x:"With Tom and Ma both gone, there’s no one to hold the family together.", i:"👥" }
+    };
+    const end = E[S.gameOver];
+    const survived = S.family.filter(f => f.health > 0).length;
+    app.innerHTML = `<div class="center-screen">
+      <div style="font-size:44px;margin-bottom:12px">${end.i}</div>
+      <h2 class="h" style="font-size:26px;margin:0 0 12px 0;color:var(--heading)">${esc(end.t)}</h2>
+      <p style="max-width:380px;font-size:13px;line-height:1.8;color:var(--muted2);margin-bottom:10px">${esc(end.x)}</p>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:20px;padding:8px 14px;background:var(--card);border-radius:3px;border:1px solid var(--border)">
+        Day ${S.day} · ${S.mile} mi · $${S.money} · Survived: ${survived}/${S.family.length}
+      </div>
+      <button class="btn" onclick="resetGame()">TRY AGAIN</button>
+    </div>`;
+    return;
+  }
+
+  // CHOICE EVENT
+  if (S.currentChoice) {
+    const c = S.currentChoice;
+    if (c.pending) {
+      app.innerHTML = `<div class="center-screen">
+        <div style="max-width:440px;width:100%;padding:22px;background:var(--card2);border:2px solid var(--muted);border-radius:6px;box-shadow:0 4px 24px rgba(58,37,21,0.2)">
+          <div style="font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px">A Decision Must Be Made</div>
+          <h3 class="h" style="font-size:19px;margin:0 0 10px 0;color:var(--heading)">${esc(c.title)}</h3>
+          <p style="font-size:12px;line-height:1.8;color:var(--fg);margin-bottom:16px;white-space:pre-line">${esc(c.text)}</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn" style="text-align:left;padding:11px 14px" onclick="chooseA()">
+              <div style="font-size:13px;margin-bottom:3px">${esc(c.optionA.label)}</div>
+              <div style="font-size:10px;opacity:0.85;line-height:1.5;font-weight:normal">${esc(c.optionA.desc)}</div>
+            </button>
+            <button class="btn" style="text-align:left;padding:11px 14px;background:var(--brown-mid);border-color:var(--brown-dark2)" onclick="chooseB()">
+              <div style="font-size:13px;margin-bottom:3px">${esc(c.optionB.label)}</div>
+              <div style="font-size:10px;opacity:0.85;line-height:1.5;font-weight:normal">${esc(c.optionB.desc)}</div>
+            </button>
+          </div>
+        </div>
+      </div>`;
+    } else {
+      app.innerHTML = `<div class="center-screen">
+        <div style="max-width:440px;width:100%;padding:22px;background:var(--card2);border:2px solid var(--muted);border-radius:6px;box-shadow:0 4px 24px rgba(58,37,21,0.2)">
+          <div style="font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px">The Outcome</div>
+          <h3 class="h" style="font-size:19px;margin:0 0 10px 0;color:var(--heading)">${esc(c.title)}</h3>
+          <p style="font-size:12px;line-height:1.8;color:var(--fg);margin-bottom:16px;white-space:pre-line">${esc(c.resultText)}</p>
+          <button class="btn" style="width:100%" onclick="dismissChoice()">PRESS ON</button>
+        </div>
+      </div>`;
+    }
+    return;
+  }
+
+  // EVENT MODAL
+  if (S.currentEvent) {
+    const isF = S.currentEvent.type === "family";
+    const bc = isF ? "var(--family-red)" : "var(--bar-border)";
+    const hc = isF ? "var(--family-red)" : "var(--heading)";
+    let effectsHtml = "";
+    if (!isF && S.currentEvent.effects) {
+      const parts = [];
+      for (const [k,v] of Object.entries(S.currentEvent.effects)) {
+        if (v !== 0) parts.push(`<span style="margin-right:8px;color:${v > 0 ? "var(--green)" : "var(--red)"}">${k}: ${v > 0 ? "+" : ""}${v}</span>`);
+      }
+      if (parts.length) effectsHtml = `<div style="font-size:10px;color:var(--muted);margin-bottom:12px">${parts.join("")}</div>`;
+    }
+    app.innerHTML = `<div class="center-screen">
+      <div style="max-width:420px;padding:24px;background:var(--card2);border:2px solid ${bc};border-radius:5px">
+        <h3 class="h" style="font-size:19px;margin:0 0 10px 0;color:${hc}">${esc(S.currentEvent.title)}</h3>
+        <p style="font-size:12px;line-height:1.8;color:var(--fg);margin-bottom:14px">${esc(S.currentEvent.text)}</p>
+        ${effectsHtml}
+        <button class="btn" style="width:100%" onclick="dismissEvent()">PRESS ON</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // WORK SCREEN
+  if (S.screen === "work") {
+    const loc = LOCATIONS[S.locationIndex];
+    const alive = S.family.filter(f => f.health > 0);
+    const avail = WORK_OPPORTUNITIES.filter(w => {
+      if (w.skill === "none") return true;
+      return alive.filter(f => f.skill === w.skill || (w.skill === "labor" && f.strength >= 6)).length >= w.minWorkers;
+    }).slice(0, 4);
+
+    let workCards = "";
+    if (S.workedToday) {
+      workCards = `<div style="text-align:center;padding:24px;color:var(--muted);font-style:italic;font-size:12px">The family has already worked today. Rest and travel tomorrow.</div>`;
+    } else if (!avail.length) {
+      workCards = `<div style="text-align:center;padding:24px;color:var(--muted);font-style:italic;font-size:12px">No work available right now.</div>`;
+    } else {
+      workCards = `<div style="display:flex;flex-direction:column;gap:7px">` + avail.map((w, i) => {
+        let extras = "";
+        if (w.foodCost > 0) extras += `<span style="margin-right:6px">🌾-${w.foodCost}</span>`;
+        extras += `<span style="margin-right:6px">❤️-${w.healthCost}</span>`;
+        if (w.moraleCost !== 0) extras += `<span style="margin-right:6px">💪${w.moraleCost > 0 ? "+" : ""}${w.moraleCost}</span>`;
+        if (w.foodGain) extras += `<span style="color:var(--green);margin-right:6px">🌾+${w.foodGain}</span>`;
+        if (w.truckBonus) extras += `<span style="color:var(--green)">🔧+${w.truckBonus}</span>`;
+        return `<div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:3px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+            <div><div style="font-size:13px;font-weight:bold;color:var(--heading)">${esc(w.name)}</div>
+            <div style="font-size:10px;color:var(--muted2);line-height:1.5;margin-top:1px">${esc(w.desc)}</div></div>
+            <div class="h" style="font-size:16px;color:var(--green);white-space:nowrap;margin-left:8px">+$${w.pay}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div style="font-size:9px;color:var(--muted)">${extras}</div>
+            <button class="btn-s" style="padding:5px 12px;font-size:11px" onclick="doWorkAction(${i})">WORK</button>
+          </div>
+          <div style="font-size:8px;color:var(--muted3);margin-top:3px">Needs: ${w.minWorkers > 0 ? w.minWorkers + "+ " + w.skill : "anyone"}</div>
+        </div>`;
+      }).join("") + `</div>`;
+    }
+
+    app.innerHTML = `<div style="padding:18px">
+      <h3 class="h" style="font-size:19px;margin:0 0 3px 0;color:var(--heading)">Find Work</h3>
+      <p style="font-size:10px;color:var(--muted);margin:0 0 12px 0">${esc(loc.name)} · Day ${S.day}${S.workedToday ? " · Already worked today" : ""}</p>
+      ${workCards}
+      <button class="btn" style="margin-top:12px;width:100%" onclick="backToRoad()">BACK TO ROAD</button>
+    </div>`;
+    // Store avail for onclick
+    window._workAvail = avail;
+    return;
+  }
+
+  // STORE SCREEN
+  if (S.screen === "store") {
+    const storeCards = STORE_ITEMS.map((item, i) => {
+      const dis = S.money < item.cost;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:3px">
+        <div><div style="font-size:13px;font-weight:bold">${esc(item.name)}</div>
+        <div style="font-size:10px;color:var(--muted)">${esc(item.desc)}</div></div>
+        <button class="btn-s" style="padding:5px 12px;font-size:11px;opacity:${dis ? 0.4 : 1}" ${dis ? "disabled" : ""} onclick="buyAction(${i})">$${item.cost}</button>
+      </div>`;
+    }).join("");
+
+    app.innerHTML = `<div style="padding:18px">
+      <h3 class="h" style="font-size:19px;margin:0 0 3px 0;color:var(--heading)">General Store</h3>
+      <p style="font-size:10px;color:var(--muted);margin:0 0 12px 0">${esc(LOCATIONS[S.locationIndex].name)} · $${S.money}</p>
+      <div style="display:flex;flex-direction:column;gap:7px">${storeCards}</div>
+      <button class="btn" style="margin-top:12px;width:100%" onclick="backToRoad()">BACK TO ROAD</button>
+    </div>`;
+    return;
+  }
+
+  // MAIN GAME
+  const loc = LOCATIONS[S.locationIndex];
+  const alive = S.family.filter(f => f.health > 0);
+
+  // Family buttons
+  const familyBtns = S.family.map((f, i) => {
+    const a = f.health > 0, crit = a && f.health < 30, warn = a && f.health >= 30 && f.health < 60;
+    const bg = !a ? "rgba(0,0,0,0.08)" : crit ? "rgba(198,40,40,0.2)" : warn ? "rgba(230,81,0,0.12)" : "rgba(255,255,255,0.4)";
+    const bc = !a ? "#999" : crit ? "var(--red)" : warn ? "var(--orange)" : "var(--border)";
+    const col = a ? "var(--fg)" : "#999";
+    const td = !a ? "line-through" : "none";
+    const dot = a ? `<span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:${crit ? "var(--red)" : warn ? "var(--orange)" : "var(--green)"};vertical-align:middle"></span>` : "";
+    return `<button class="family-btn" style="background:${bg};border:1.5px solid ${bc};color:${col};text-decoration:${td}" onclick="showMember(${i})">${esc(f.name.split(" ")[0])} ${dot}</button>`;
+  }).join("");
+
+  // Pace buttons
+  const paceBtns = PACE_OPTIONS.map(p => {
+    const sel = S.pace === p.id;
+    return `<button style="flex:1;padding:5px 3px;font-size:10px;font-family:'Special Elite',serif;background:${sel ? "var(--brown)" : "var(--card)"};color:${sel ? "var(--bg)" : "var(--fg)"};border:1px solid ${sel ? "var(--brown-dark)" : "var(--border)"};border-radius:3px;cursor:pointer" onclick="setPace('${p.id}')">${p.name}</button>`;
+  }).join("");
+  const paceDesc = PACE_OPTIONS.find(p => p.id === S.pace)?.desc || "";
+
+  // Actions
+  let storeBtn = loc.hasStore ? `<button class="btn-s" style="flex:1;text-align:center;font-size:10px;padding:8px 4px" onclick="openStore()">🏪<br/>Store</button>` : "";
+  let workBtn = loc.hasWork ? `<button class="btn-s" style="flex:1;text-align:center;font-size:10px;padding:8px 4px;background:var(--work-bg);border-color:var(--work-border)" onclick="openWork()">💪<br/>Work</button>` : "";
+
+  // Log
+  let logHtml = "";
+  if (!S.eventLog.length) {
+    logHtml = `<span style="font-style:italic">The journey begins...</span>`;
+  } else {
+    logHtml = S.eventLog.map(l => `<div><strong>Day ${l.day}:</strong> ${esc(l.text)}</div>`).join("");
+  }
+
+  app.innerHTML = `
+    <div style="padding:9px 14px;border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:rgba(139,69,19,0.06)">
+      <div><div class="h" style="font-size:14px;color:var(--heading)">Day ${S.day}</div>
+      <div style="font-size:10px;color:var(--muted)">${esc(loc.name)}</div></div>
+      <div style="text-align:right"><div class="h" style="font-size:16px;color:var(--heading)">$${S.money}</div>
+      <div style="font-size:10px;color:var(--muted)">${S.mile} / 1,600 mi</div></div>
+    </div>
+    <div style="padding:6px 14px 2px">${routeMap()}</div>
+    <div style="padding:4px 14px">
+      ${progressBar(S.food, 50, "#8B6914", "Food", "🌾")}
+      ${progressBar(S.gas, 40, "#5C4A32", "Gas", "⛽")}
+      ${progressBar(S.truckHealth, 100, "#8B4513", "Truck", "🔧")}
+      ${progressBar(S.morale, 100, S.morale < 25 ? "var(--red)" : "var(--brown-mid)", "Morale", "💪")}
+    </div>
+    <div style="margin:2px 14px;padding:7px 10px;background:var(--card);border:1px solid var(--border);border-radius:3px;font-size:11px;line-height:1.6;font-style:italic;color:var(--muted2)">${esc(loc.desc)}</div>
+    <div style="padding:5px 14px">
+      <div style="font-size:10px;color:var(--muted);margin-bottom:3px;letter-spacing:1px;text-transform:uppercase">Family · tap for status (${alive.length} alive)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:3px">${familyBtns}</div>
+    </div>
+    <div style="padding:3px 14px">
+      <div style="font-size:9px;color:var(--muted);margin-bottom:3px;letter-spacing:1px;text-transform:uppercase">Pace</div>
+      <div style="display:flex;gap:4px">${paceBtns}</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:1px">${esc(paceDesc)}</div>
+    </div>
+    <div style="padding:5px 14px;display:flex;gap:5px">
+      <button class="btn" style="flex:3;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;font-size:13px" onclick="travel()">${truckSVG(S.animateTruck)}<span>TRAVEL</span></button>
+      ${storeBtn}${workBtn}
+    </div>
+    <div class="log-box" id="logBox">${logHtml}</div>
+  `;
+
+  // Scroll log to bottom
+  const lb = document.getElementById("logBox");
+  if (lb) lb.scrollTop = lb.scrollHeight;
+}
+
+// ── GLOBAL HANDLERS ──
+window.startGame = function() { S.screen = "game"; addLog("The Joad family departs Sallisaw. Route 66 stretches west."); render(); };
+window.resetGame = function() { initState(); render(); };
+window.travel = travel;
+window.openStore = function() { S.screen = "store"; render(); };
+window.openWork = function() { S.screen = "work"; render(); };
+window.backToRoad = function() { S.screen = "game"; render(); };
+window.setPace = function(p) { S.pace = p; render(); };
+window.dismissEvent = function() { S.currentEvent = null; render(); };
+window.dismissChoice = function() { S.currentChoice = null; render(); };
+window.chooseA = function() { handleChoiceSelect(S.currentChoice.optionA, S.currentChoice); };
+window.chooseB = function() { handleChoiceSelect(S.currentChoice.optionB, S.currentChoice); };
+window.buyAction = function(i) { buyItem(STORE_ITEMS[i]); };
+window.doWorkAction = function(i) { if (window._workAvail && window._workAvail[i]) doWork(window._workAvail[i]); render(); };
+
+window.showMember = function(i) {
+  const m = S.family[i];
+  S.selectedMember = m;
+  // Show modal
+  const existing = document.getElementById("memberModal");
+  if (existing) existing.remove();
+
+  const hc = m.health > 60 ? "var(--green)" : m.health > 30 ? "var(--orange)" : "var(--red)";
+  const hw = m.health > 75 ? "Good" : m.health > 50 ? "Fair" : m.health > 25 ? "Poor" : m.health > 0 ? "Critical" : "Gone";
+
+  let body = "";
+  if (m.health > 0) {
+    body = `
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'Special Elite',serif;color:var(--muted);margin-bottom:2px">
+          <span>Health</span><span style="color:${hc};font-weight:bold">${hw} (${m.health}/100)</span>
+        </div>
+        <div style="height:10px;background:var(--bar-bg);border-radius:3px;overflow:hidden;border:1px solid var(--bar-border)">
+          <div style="height:100%;width:${m.health}%;background:${hc};border-radius:3px"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+        <div class="stat-box"><div class="stat-label">Strength</div><div class="stat-val">${m.strength}/10</div></div>
+        <div class="stat-box"><div class="stat-label">Skill</div><div class="stat-val" style="font-size:13px;text-transform:capitalize">${m.skill === "none" ? "—" : esc(m.skill)}</div></div>
+      </div>
+      <div style="font-size:11px;line-height:1.7;color:var(--muted2);font-style:italic;padding:8px 10px;background:rgba(0,0,0,0.04);border-radius:3px;border:1px solid var(--border);margin-bottom:6px;font-family:'Special Elite',serif">${esc(m.trait)}</div>
+      <div style="font-size:10px;color:var(--muted);font-family:'Special Elite',serif;text-align:center">Status: ${esc(m.statusNote)}</div>`;
+  } else {
+    const gone = m.id === "casy" ? "Taken away by the law." : m.name.split(" ")[0] + " has passed on. Their spirit remains with the family.";
+    body = `<div style="text-align:center;padding:16px;font-size:13px;color:var(--muted);font-style:italic;font-family:'Special Elite',serif">${esc(gone)}</div>`;
+  }
+
+  const modal = document.createElement("div");
+  modal.id = "memberModal";
+  modal.className = "modal-overlay";
+  modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
+  modal.innerHTML = `<div class="modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="document.getElementById('memberModal').remove()">×</button>
+    <div class="h" style="font-size:18px;color:var(--heading);margin-bottom:2px">${esc(m.name)}</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-family:'Special Elite',serif">${esc(m.role)}</div>
+    ${body}
+  </div>`;
+  document.body.appendChild(modal);
+};
+
+// Initial render
+render();
+})();
+</script>
+
+</body></html>
