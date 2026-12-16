@@ -145,5 +145,6 @@ window.SDSI_PROJECTS = [
   gameType: "Branching story",
   playTime: "10 to 15 minutes",
   rules: ["Choose your pace", "Try to preserve resources", "Find work and help others"],
+  }
 }
 ];
