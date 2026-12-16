@@ -131,20 +131,5 @@ window.SDSI_PROJECTS = [
       evidence: "VCU Social Welfare History Project, “The American Era of Child Labor”; Library of Congress photograph",
       confidence: "Medium"
     }
-  },
-  {
-  id: "grapes-of-wrath",          // must match the folder name exactly
-  title: "The Grapes of Wrath: Trail to California",
-  designer: "Curby Alexander",
-  lens: "History",                   // History, Civics & government, Politics, Economics, or Geography
-  cohort: "Fall 2026",
-  setting: "Route 66, 1936",
-  role: "The Joad Family",
-  question: "What forces — economic, political, and social — shaped the experience of Dust Bowl migrants, and how did those forces limit their choices?",
-  summary: "The Grapes of Wrath Trail is an Oregon Trail-style survival game based on John Steinbeck's novel, where the player leads the Joad family on a 1,600-mile journey from Oklahoma to California along Route 66 during the Dust Bowl. Players manage food, gas, truck health, morale, and money while facing random hardships, scripted story events from the novel, and branching moral choices — like whether to share scarce food with hungry children or take scab wages during a strike. Along the way, family members can fall ill, die, or be arrested, and the player must find work and make difficult decisions to keep the family together and moving west.",
-  gameType: "Branching story",
-  playTime: "10 to 15 minutes",
-  rules: ["Choose your pace", "Try to preserve resources", "Find work and help others"],
   }
-}
 ];
